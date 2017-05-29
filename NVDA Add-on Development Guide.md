@@ -852,7 +852,7 @@ If you want to keep in touch with your add-on users or want to learn from or con
 
 To download or learn more about various add-ons created by NVDA users, visit [NVDA Community Add-ons web site][5]. You can browse currently available add-ons, view add-ons under development and read add-on development guidelines.
 
-For developers wishing to read the code that powers various add-ons, you can search for add-on repositories stored on GitHub. The NVDA community add-on developers use [Git][7] for version control.
+For developers wishing to read the code that powers various add-ons, you can search for add-on repositories stored on GitHub. The NVDA community add-on developers use [Git][6] for version control.
 
 Some of the useful and educational add-on repositories are:
 
@@ -914,7 +914,9 @@ A chapter devoted to driver development.
 
 
 
-[1]: http://community.nvda-project.org/wiki/Development
-[2]: http://community.nvda-project.org/documentation/developerGuide.html
+[1]: https://community.nvda-project.org/wiki/Development
+[2]: https://community.nvda-project.org/documentation/developerGuide.html
 [3]: https://bitbucket.org/nvdaaddonteam/addontemplate/get/master.zip
 [4]: http://www.zlotowicz.pl/nvda/winapi.mdwn
+[5]: https://addons.nvda-project.org
+[6]: https://www.git-scm.com/josephsl/stationPlaylist
