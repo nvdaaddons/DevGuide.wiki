@@ -227,7 +227,7 @@ Here are a few useful tips passed on by add-on writers:
 
 Throughout the life of add-on development, you'll come across some useful modules from NVDA core that would be helpful in your add-on code. This section explains them and some functions in those modules that would be useful, along iwth examples that utilize some of them.
 
-Note: for readers who are scripters for other screen readers, see Appendix C on equivalent functions betwene screen reader scripting facilities.
+Note: for readers who are scripters for other screen readers, see Appendix D on equivalent functions betwene screen reader scripting facilities.
 
 ### List of useful NVDA core modules and methods
 
@@ -895,10 +895,24 @@ In NVDA, drivers refer to modules that NVDA can use to communicate with a speech
 
 ### Driver components
 
-All drivers (regardless of target device or software to be supported) imports appropriate modules such as `synthDriverHandler`. All drivers, at a minimum, must contain:
+All drivers (regardless of target device or software to be supported) imports appropriate modules such as `synthDriverHandler`. For most drivers, majority of the driver code deals with communicating with the target device or software, and all drivers must define the driver class (synthDriverHandler.SynthDriver or braille.BrailleDisplayDriver).
+
+All driver classes, at a minimum, must contain:
 
 * Driver identifier: a camel-case string such as "oneCore" that uniquely identifies a given driver.
+* Friendly name: the name that'll appear under synthesizer or braille settings dialogs.
+* Availability flag: a class method named `check` that tells NVDA that the driver is ready for use.
+* Connection manager: a set of routines that instructs NVDA as to how to locate a given synthesizer or a braille display.
+* Output handler: a function that'll perform the actual output processing. For synthesizers, `speak` method must be present; for braille displays, `display` method is needed.
 
+For speech synthesizers, they need to have:
+
+* Synth settings ring options: a list of synthesizer settings users can adjust via synth settings ring.
+
+For braille displays:
+
+* Input handlers: if input from the braille display is desirable, the driver author must implement resonders for commands such as braille keys, routing buttons and additional hardware.
+* Command set: a map that identifies NVDA command assignments for various display hardware buttons.
 
 ### Few important things to remember before, during and after driver development
 
@@ -910,10 +924,6 @@ All drivers (regardless of target device or software to be supported) imports ap
 ### Typical driver development steps
 
 When writing drivers, you may wish to follow the recommended steps for app module development (planning, talking to vendors, user test, etc.). However, since drivers require intimate knowledge of hardware and/or software, you should spend more time on testing your driver. This is more so if you are writing a driver for a braille display which can send arbitrary commands (braille commands, routing buttons, etc.).
-
-
-
-
 
 ## Sharing your add-on and experience with others
 
@@ -944,52 +954,23 @@ Some of the useful and educational add-on repositories are:
 
 Please add additional material to this guide. We at NVDA Add-on Team welcome contributions from other add-on developers and users around the world.
 
+## Appendicies
 
+### Appendix A: add-on terms dictionary (coming soon)
 
+The below terms are used throughout this development guide as well as in the add-ons community to refer to add-ons, development processes and so on.
 
+### Appendix B: Programming and Python concepts every add-on developer needs to know (coming soon)
 
+The below list summarizes concepts all add-on developers will need to know when writing add-ons.
 
-# Future sections #
+### Appendix C: Add-on type comparison (coming soon)
 
-Please delete this notice when appropriate sections are done.
+The following table compares various add-on types and when to use them.
 
-## Add-on components and development tips ##
+### Appendix D: notes and references for scripters of other screen readers (coming soon)
 
-Includes introductions to input and scripts, output systems, objects, events, configuration, add-on settings and reloading plug-ins. Also includes some tips on add-on development such as debugging. It concludes with some useful examples and do's and don'ts.
-
-Planned sections (please feel free to contribute your knowledge in this section):
-
-* Events and list of available events (not quite done).
-* Script lookup process and conflicts (done, may need additional tips from others).
-* Debugging add-ons.
-* If something goes wrong (common errors and exceptions).
-* Few working and non-working examples for each topic.
-* These plan sections may change.
-
-## Global Plugins ##
-
-A chapter devoted to global plugins.
-
-Planned sections:
-
-* A few worked out examples (few more needed).
-* These sections may change.
-
-## App Modules ##
-
-A chapter devoted to app modules.
-
-Planned sections:
-
-* How app developers can help NVDA users through accessible app designs (not written yet).
-* A few worked out examples and examples from existing app modules from NVDA core and from community (more examples needed).
-* These topics may change.
-
-## Drivers ##
-
-A chapter devoted to driver development.
-
-
+If you write scripts for screen readers such as JAWS for Windows or Window-Eyes, be sure to go over this section as it introduces you to common tasks you can do with NVDA and other notes.
 
 [1]: https://community.nvda-project.org/wiki/Development
 [2]: https://community.nvda-project.org/documentation/developerGuide.html
