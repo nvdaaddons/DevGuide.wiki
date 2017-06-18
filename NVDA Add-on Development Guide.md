@@ -1,6 +1,6 @@
 # NVDA Add-on Development Guide
 
-* Latest version: May 2017 for NVDA 2017.2
+* Latest version: June 2017 for NVDA 2017.2
 
 ## Authors, Contributions, and Copyright
 
@@ -61,16 +61,18 @@ Follow these steps to prepare your computer for writing NVDA add-ons.
 
 To create an add-on for NVDA, please make sure your system meets the following requirements:
 
-* A version of NVDA is available on your computer (either a portable or installed version will work, but we strongly recommend that you install a copy of NVDA on your development computer). Download NVDA from the NV Access page at http://www.nvaccess.org.
-* We recommend installing the latest master development version to keep up to date with core API changes. You can download the latest snapshots at http://community.nvda-project.org/wiki/Snapshots.
-* Python 2.7 series, version 2.7.13 32-bit for Windows: <http://www.python.org/download/releases/2.7.10/>.
+* A version of NVDA is available on your computer (either a portable or installed version will work, but we strongly recommend that you install a copy of NVDA on your development computer). Download NVDA from the NV Access page at https://www.nvaccess.org.
+	* We recommend installing the latest master development version to keep up to date with core API changes. You can download the latest snapshots at https://community.nvda-project.org/wiki/Snapshots.
+* Python 2.7 series, version 2.7.13 32-bit for Windows: <https://www.python.org/download/releases/2.7.10/>.
 * SCons 2, version 2.3.0 or later for generating add-on packages: <http://www.scons.org/>.
 * Markdown 2.0.1 or later for generating add-on documentation: <https://pypi.python.org/pypi/Markdown/2.0.1>.
 * The GNU Gettext package for Windows for message localization support. The build can be found at: <http://gnuwin32.sourceforge.net/downlinks/gettext.php>.
-* Once downloaded, copy both exe files to your add-on development folder. See the next section for a description of the add-on folder structure.
+	* Once downloaded, copy both exe files to your add-on development folder. See the next section for a description of the add-on folder structure.
 * Git 1.7.9 or later if you wish to upload the add-on to a repository such as Bitbucket (optional. See below). You can use various Git clients, such as Git Bash, Cygwin's Git, and Tortoise Git.
 * The NVDA Community Add-on Template for ease of add-on file and folder packaging and management (optional. [Download the add-on template)][3] .
 * If you are developing support for a program, speech synthesizer, or braille display, install the needed software and hardware.
+
+Note: if using Windows 10 Anniversary Update or later and wish to use Ubuntu on Windows (aka Windows Subsystem for Linux), you can use Advanced Packaging Tool (APT) to obtain SCons and Gettext. You can then use pip to download and install Markdown.
 
 ### Add-on Development Folder Structure
 
@@ -92,7 +94,7 @@ If you are using the add-on template, the folder structure will automatically be
 There are two ways of packaging add-ons:
 
 1. To package your add-on manually, zip up (compress) your add-on folder as a .zip file, then rename the file extension to .nvda-addon.
-2. To use the add-on template with SCons, open Command Prompt with administrator mode (Windows Vista or later), change to your add-on folder and type `scons~.
+2. To use the add-on template with SCons, open Command Prompt with administrator mode (Windows Vista or later) or Bash on Ubuntu on Windows (Windows 10 Anniversary Update with WSL enabled), change to your add-on folder and type `scons~.
 
 For more information on add-on management, see the management chapter in this guide.
 
@@ -223,7 +225,9 @@ Here are a few useful tips passed on by add-on writers:
 
 ## Useful modules from NVDA core
 
-Throughout the life of add-on development, you'll come across some useful modules from NVDA core that would be helpful in your add-on code. This section explains them and some functions in those modules that would be useful.
+Throughout the life of add-on development, you'll come across some useful modules from NVDA core that would be helpful in your add-on code. This section explains them and some functions in those modules that would be useful, along iwth examples that utilize some of them.
+
+Note: for readers who are scripters for other screen readers, see Appendix C on equivalent functions betwene screen reader scripting facilities.
 
 ### List of useful NVDA core modules and methods
 
@@ -284,6 +288,68 @@ The following lists available NVDA core modules and some useful methods and clas
 
 The modules without .py extension are directories, containing specialist modules. There are other useful methods out there in addition to the list above, but the above are the most useful ones. See the NVDA source code documentation for other methods, or see the examples below on how these methods and others are used throughout the life of an add-on.
 
+### Example 1: am I on the right app where the focus is located?
+
+The below code checks whether the navigator object is located somewhere on the same app or not.
+
+	import api
+	import ui
+	
+	def sameApp(obj=None):
+		if obj is None:
+			obj = api.getNavigatorObject()
+		return api.getFocusObject().appModule == obj.appModule
+
+The `api.getNavigatorObject()` function returns the current navigator object, the object you are interested in as opposed to focused object. Each NVDA object includes `appModule` member which records on which app an object is located.
+
+### Example 2: Display a message on a browse mode document
+
+In NVDA 2015.2 and later, it became possible to display a message on a browse mode window so people can use browse mode commands to review the message content. The below code displays "Hello world" on a document window.
+
+	import ui
+	
+	ui.browsableMessage("Hello World!", isHtml=False)
+
+The isHtml flag tells NVDA to treat the message as an HTML text.
+
+### Example 3: Announce the automation ID of a UIA object
+
+In UI Automation, automation ID is used to identify different screen elements. The following code displays this information on a browsable window.
+
+	import ui
+	from NVDAObjects.UIA import UIA
+	
+def announceUIAId():
+	obj = api.getFocusObject()
+	if isinstance(obj, UIA):
+		UIAElement = obj.UIAElement
+		ui.browsableMessage(UIAElement.cachedAutomationId, isHtml=True)
+
+### Example 4: Send keystrokes
+
+You can ask NvDA to send specific keystrokes by instantiating a keyboard gesture object.
+
+	import keyboardHandler
+	
+	def sendApplicationsKey():
+		keyboardHandler.KeyboardInputGesture.fromName("kb:applications").send()
+
+### Example 5: Stop speech whenever screen content changes if dynamic content change announcement is off
+
+The below code is a handler for a name change event that stops speech whenever screen content changes if dynamic content change announcement is off.
+
+	import appModuleHandler
+	import config
+	import speech
+	
+	class AppModule(appModuleHandler.AppModule):
+	
+		def event_nameChange(self, obj, nextHandler):
+			if not config.conf["presentation"]["reportDynamicContentChanges"]:
+				speech.cancelSpeech()
+
+This is just a sample of what various NVDA modules and functions can do in your add-on. We'll tour add-on components and meet more functions throughout this guide.
+
 ## Add-on module components and development tips
 
 An add-on module consists of a number of components. This includes handling input and output, working with different NVDA objects, reacting to events, storing configuration and more.
@@ -319,7 +385,7 @@ If you wish to see a more detailed description about the navigator object, while
 
 In your add-on, you might wish to work with various objects and manipulate them. These may include changing the focused object, synchronizing navigator and focus objects, changing the role of an object and so on.
 
-A focus object is the currently focused control. These are linked to keyboard focus - that is, it follows the highlighted control. In contrast, a navigator object is the object you're interested in. Since navigator objects can move anywhere, you can examine two objects at once: the focused object and the navigator object. For instance, you might be focused on an edit field while examining the title bar as the navigator object.
+A focus object is the currently focused control. These are linked to keyboard focus - that is, it follows the highlighted control. In contrast, a navigator object is the object you're interested in. Since navigator objects can move anywhere, you can examine two objects at once: the focused object and the navigator object. For instance, you might be focused on an edit field while examining the title bar as the navigator object. We already saw an example above where we can check if we're on two different apps by checking for app modules for focus versus navigator object.
 
 In your add-on, to fetch the object with focus, write `someObj = api.getFocusObject()`. The someObj can be named differently - the convention is to use the name "obj". To fetch the navigator object (which might be different from the focused object), use `obj = api.getNavigatorObject()`.
 
@@ -330,7 +396,7 @@ Here are some other methods which works with NVDA objects, all located in api.py
 * If you wish to obtain the foreground object (useful if you wish to look at some child object of the foreground window), use `obj = api.getForegroundObject()`. The name of the foreground object, usually the top-level window of an application is treated as a title by NVDA and can be obtained by pressing NVDA+T.
 * From Python Console, to see the number of child objects that an object contains (for instance, the children, or widgets of a foreground window), type `obj.childCount`. The value 0 means that there are no more child objects.
 * To set some object as the new focus or navigator object, use `api.setFocusObject(obj)` or `api.setNavigatorObject(obj)`. These do not change what Windows views as focused object, as these change what NVDA thinks is the focus and navigator object.
-* You can fetch various properties of an object by specifying obj.property where property is the attribute you wish to see (e.g. obj.value).
+* You can fetch various properties of an object by specifying obj.property where property is the attribute you wish to see (e.g. obj.value). Common properties include name, value, states, role, app module, window class name and so on.
 
 ### Example 1: Finding the value of a slider in a program
 
@@ -377,9 +443,9 @@ For real-life examples on objects in NVDA, consult the NVDA source code or sourc
 
 Sometimes, it is not enough to work with default behavior for a control. For example, some parts of a program may need custom gestures, or one may need to change the role of a window to that of a button.
 
-NVDA provides two methods for creating specialist, or overlay objects (or classes), each suited for different needs:
+NVDA provides two methods for creating or manipulating specialist, or overlay objects (or classes), each suited for different needs:
 
-* `event_NVDAObject_init(self, object we're dealing with)`: If you wish to override certain attributes of a control such as its role or label (name), you can use this method to ask NVDA to take your "input" to account when meeting objects for the first time (or initialized). For instance, if the control has the window class name of TForm (seen on many Delphi applications), you can ask NVDA to treat this control as a standard window by assigning obj.role = ROLE_WINDOW (see control types dictionary for list of available roles).
+* `event_NVDAObject_init(self, object we're dealing with)`: If you wish to override certain attributes of a control such as its role or label (name), you can use this method to ask NVDA to take your "input" into account when meeting objects for the first time (or initialized). For instance, if the control has the window class name of TForm (seen on many Delphi applications), you can ask NVDA to treat this control as a standard window by assigning obj.role = ROLE_WINDOW (see control types dictionary for list of available roles).
 * `chooseNVDAObjectOverlayClasses(self, object, list of classes)`: This allows NVDA to use your own logic when dealing with certain objects. For example, this is useful if you wish to assign custom gestures for certain parts of a program in your app module (in fact, many app modules creates objects to deal with certain parts of a program, then uses chooseNVDAObjectOverlayClasses to select the correct object when certain conditions are met). These custom objects must be based on a solid object that we wish to deal with (mostly IAccessible is enough, thus most overlay objects inherit from, or is the child or specialist class of IAccessible objects). In certain situations, you can use this method to drop a property from an object, such as telling NVDA to not treat this object as a progress bar by removing progress bar behavior from this object.
 
 Note that in case of the second method, the class(s) with the given name must be present in the file, which is/are inherited from a known base object (in Python, the syntax for the inheritence is `childClass(baseClass)`, and is usually read as, "this child class inherits from this base class". We'll see code like this later).
@@ -550,9 +616,13 @@ The above section described event routines from an add-on's perspective. This is
 
 ### Other components
 
-Besides objects, scripts and events, you can add other components in your add-on for working with specific controls. For example, you can use a textInfo module (such as NVDAObjects.NVDAObjectTextInfo) for working with text in edit fields and other controls, or use external modules from third-party developers for specialized tasks such as windows registry access (_winreg) and others. You can also use Python's built-in modules (such as time, functools, etc.) for advanced operations.
+Besides objects, scripts and events, you can add other components in your add-on for working with specific controls. For example, you can use a textInfo module (such as NVDAObjects.NVDAObjectTextInfo) for working with text and text offsets in edit fields and other controls, or use external modules from third-party developers for specialized tasks such as windows registry access (_winreg) and others. You can also use Python's built-in modules (such as time, functools, etc.) for advanced operations.
 
-If you wish to store settings for your add-on, use ConfigObj to store configuration files and settings.
+One notable component is text infos, a way to let add-ons gain access to text located on objects. You can access text, move around in it (such as via lines and words), and manipulate portions via marking ranges and offsets. For most add-ons, it isn't required to define custom text infos, as the underlying accessibility API will provide suitable information.
+
+Another useful component is mathematical text presentation library (mathPres). This is used to allow NVDA to access math content in places such as web browsers, as well as for add-ons to define custom math presentation layers and ways to access math content in various applications. So far, math content retrieval is done on text marked with MathML with MathPlayer installed.
+
+If you wish to store settings for your add-on, use ConfigObj or NVDA's built-in configuration manager to store configuration files and settings. ConfigObj defines settings as a collection of dictionaries that can be updated in real time. You can also pass in validation map to allow NVDA's configuration manager (config.conf)to validate settings for your add-on and let add-on settings become profile-specific settings.
 
 Finally, you can ask NVDA to perform some routines while the add-on is loading or being terminated. This is done by defining `__init__` and `terminate` method for the add-on. Depending on the plugin type, use:
 
@@ -798,6 +868,7 @@ Once defined, even if focused in another app, new messages (values) will be anno
 * productName: Records the actual product name for the app.
 * productVersion: Records the version of the app.
 * is64BitProcess: if true, the app is a 64-bit process (only true if you're using a 64-bit app under 64-bit Windows versions).
+* dumpOnCrash: if you are debugging apps that crashes often, you can call this function to let NVDA save a crash dump of this app in the temp files directory so you can retrieve it later.
 
 And other properties. Type dir(obj.appModule) from Python Console for the complete list.
 
@@ -807,10 +878,10 @@ Here are other remarks regarding app modules:
 
 * If you find that different versions of the program are laid out differently e.g. locations for controls are different, then you can write code which can handle these cases. There are a number of options you can choose from: adding some constants in your app module to handle different object locations, writing code for these controls (one per version) in custom objects which will be chosen in overlay class method and so on.
 * If possible, try working with services that the app provides, such as COM (Component Object Model) methods (for example, Outlook app module), API's the app provides (such as Winamp) and so on.
-* To support an application that works the same as another program (especially if you're writing app module for a 64-bit version of a 32-bit program for which you wrote an app module for), use the following code fragment:  
+* To support an application that works the same as another program (especially if you're writing app module for a 64-bit version of a 32-bit program for which you wrote an app module for), use the following code fragment (called aliasing):
 	from appName import *
 where appName is the name of the app module and * (asterisk or star) means import everything. For an example of this, look at NVDA's app modules for Miranda32 and Miranda64.
-* If you wish to extend an app module that comes with NVDA, use the following code fragment:  
+* If you wish to extend an app module that comes with NVDA, use the following code fragment (this is called overriding the built-in module):
 	from nvdaBuiltin.appModules.appName import *
 Where appName is the app module you wish to extend. For example, if you wish to support different controls in Windows calculator (calc.py), use:  
 	from nvdaBuiltin.appModules.calc import *
@@ -821,6 +892,13 @@ Where appName is the app module you wish to extend. For example, if you wish to 
 A driver allows a software such as NvDA to communicate with hardware or use functionality provided by another software. Typically, when people speak of drivers, they usually refer to a program installed on a computer that allows software to communicate with a specific hardware, such as video cards, keyboards and so on.
 
 In NVDA, drivers refer to modules that NVDA can use to communicate with a speech synthesizer or a braille display. For instance, you can write a braille display driver that sends braille output to your braille display, or ask your synthesizer to switch languages and provide configurable settings.
+
+### Driver components
+
+All drivers (regardless of target device or software to be supported) imports appropriate modules such as `synthDriverHandler`. All drivers, at a minimum, must contain:
+
+* Driver identifier: a camel-case string such as "oneCore" that uniquely identifies a given driver.
+
 
 ### Few important things to remember before, during and after driver development
 
@@ -833,7 +911,6 @@ In NVDA, drivers refer to modules that NVDA can use to communicate with a speech
 
 When writing drivers, you may wish to follow the recommended steps for app module development (planning, talking to vendors, user test, etc.). However, since drivers require intimate knowledge of hardware and/or software, you should spend more time on testing your driver. This is more so if you are writing a driver for a braille display which can send arbitrary commands (braille commands, routing buttons, etc.).
 
-### Braille display drivers
 
 
 

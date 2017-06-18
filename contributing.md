@@ -18,19 +18,18 @@ The first repo is the home page (readme.md), and the second is the wiki where th
 3. You need your GitHub credentials (user name and password) to commit changes.
 4. When adding a new documentation into the wiki repo, use git add command. Push to the wiki repo first, then modify the main readme.md (first repo) to point to the wiki link then do a git push.
 5. When adding a new documentation entry for an add-on, please write the following information:
-
-* Add-on author name.
-* Where to download the add-on and/or its source code
-* Link to the add-on wiki documentation in the wiki repo.
+	* Add-on author name.
+	* Where to download the add-on and/or its source code
+	* Link to the add-on wiki documentation in the wiki repo.
 
 ### If you don’t have access to Git or don’t have commit access to NVDA Add-ons organization
 
 1. Write your documentation using a text editor. Try using Markdown syntax.
-2. Send your documentation to the NVDA Add-ons list (nvda-addons@freelists.org). You can send it as an attachment to that list or you can leave the URL from where add-ons list members can read your documentation (if you have a website; in case you’ve uploaded your docs to a service such as Dropbox or OneDrive, please let the add-ons list know the URL to download your file).
+2. Send your documentation to the NVDA Add-ons list (nvda-addons@groups.io). You can send it as an attachment to that list or you can leave the URL from where add-ons list members can read your documentation (if you have a website; in case you’ve uploaded your docs to a service such as Dropbox or OneDrive, please let the add-ons list know the URL to download your file).
 
 ### If you want to submit pull requests
 
-1. Fork the one or both repositories from above (if you want to work on the wiki, it is best to modify the wiki direclty via the web interface).
+1. Fork the one or both repositories from above (if you want to work on the wiki, it is best to modify the wiki directly via the web interface).
 2. After writing changes, send a pull request for review.
 
 ## Documentation guidelines
