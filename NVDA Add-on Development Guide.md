@@ -956,13 +956,51 @@ Please add additional material to this guide. We at NVDA Add-on Team welcome con
 
 ## Appendicies
 
-### Appendix A: add-on terms dictionary (coming soon)
+### Appendix A: add-on terms dictionary
 
 The below terms are used throughout this development guide as well as in the add-ons community to refer to add-ons, development processes and so on.
 
-### Appendix B: Programming and Python concepts every add-on developer needs to know (coming soon)
+* Add-on: an extension for a program. In NVDA world, an add-on refers to additional packages users can install to extend NVDA's functionality, improve support for an app, or add new speech synthesizers or braille displays.
+* Application: synonymous with program.
+* App module: a module that adds or improves support for a program.
+* API: Application Programming Interface.
+* Base class: parent class of an object.
+* Braille display: a hardware or software that outputs text via tactile braille output and/or allows users to enter text via a braille keyboard or other input mechanisms.
+* Built-in module: a module that comes with NVDA that add-ons can optionally override or extend.
+* Caret: cursor shown on screen, usually seen when editing text or navigating documents.
+* Class: definition of an object.
+* Event: a routine called when certain things happen such as character input, changes to text on screen, a checkbox being checked and so on.
+* Function: a piece of code that performs something given one or more input parameters and optionally returns something.
+* Gesture: a piece of input such as key presses, touchscreen flicks, braille keys and so on.
+* Global plugin: a module that adds features everywhere.
+* Module: collection of variables, functions, classes and others inside a file.
+* Object: a class definition coming to life.
+* Script: a function that is attached (assigned) to a gesture.
+* Speech synthesizer: a software or hardware that converts text and various speech commands sent to it into voice output.
+* Variable: a temporary placeholder for some data.
+
+### Appendix B: Programming and Python concepts every add-on developer needs to know
 
 The below list summarizes concepts all add-on developers will need to know when writing add-ons.
+
+* API: a set of documentation and code samples used to let a program or hardware interface with other software or hardware.
+* Base class: a class that provides base methods, attributes and properties for other objects to inherit and extend. Synonymous with superclass and parent class.
+* Child class: a class that derives its power from one or more base classes.
+* Class: definition of objects, including methods, attributes and expected behaviors. All Python classes and attributes are public; they can "ecome private" through use of naming conventions such as prefixing a variable name with underscores (_).
+* Code block: collection of code.
+* Compiling: translating a high-level programming language into a low-level language suitable for machine execution.
+* Event-driven programming: a programming paradigm based on following, reacting to and handling events.
+* Exception: one or more runtime circumstances that prevent normal operation of a program such as being denied access to a resource, name usage problem in code and other cases.
+* GUI: Graphical User Interface.
+* Handle: an opaque reference to a resource such as a file, TCP socket, window and so on.
+* Has versus is relationship: former refering to attributes of a single class, the latter refering to inherited classes.
+* Indentation-based syntax: use of indentations such as tabs to denote code blocks.
+* Inheritance: ability for one or more parent classes to provide base methods and attributes for child classes to override or extend as the need arises.
+* Interpreting: running a program written in a high-level language without compiling it first.
+* Object: runtime instance of one or more classes.
+* Object hierarchy: how screen elements are organized via parent-child (container-contained) relationship.
+* Object-oriented programming: a programming paradigm that defines solutions to problems or represent real-life things via classes and objects.
+* Scope: where variables, functions, classes and objects are defined in code.
 
 ### Appendix C: Add-on type comparison (coming soon)
 
