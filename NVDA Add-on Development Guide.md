@@ -319,11 +319,11 @@ In UI Automation, automation ID is used to identify different screen elements. T
 	import ui
 	from NVDAObjects.UIA import UIA
 	
-def announceUIAId():
-	obj = api.getFocusObject()
-	if isinstance(obj, UIA):
-		UIAElement = obj.UIAElement
-		ui.browsableMessage(UIAElement.cachedAutomationId, isHtml=True)
+	def announceUIAId():
+		obj = api.getFocusObject()
+		if isinstance(obj, UIA):
+			UIAElement = obj.UIAElement
+			ui.browsableMessage(UIAElement.cachedAutomationId, isHtml=True)
 
 ### Example 4: Send keystrokes
 
@@ -457,8 +457,9 @@ Below examples illustrate the uses of the two overlay and attribute modification
 An example of the first case: modifying an atribute.
 
 	# Reassign some Delphi forms as window.
-		def event_NVDAObject_init(self, obj):
-			if obj.windowClassName == "TForm": obj.role = ROLE_WINDOW
+	from controlTypes import ROLE_WINDOW
+	def event_NVDAObject_init(self, obj):
+		if obj.windowClassName == "TForm": obj.role = ROLE_WINDOW
 
 This means that whenever we encounter a window with the class name of "TForm", NVDA will treat this as a normal window.
 
@@ -491,6 +492,8 @@ A script is a method run when the user performs certain commands. For example, w
 Typically, an add-on which accepts scripts will have a list of command:function map somewhere in the module. The simplest is a gestures (commands) dictionary, a python dictionary (typically named __gestures) which holds commands as keys and scripts as values for these keys (more than one key, or command can be bound to scripts). These dictionaries are loaded when add-on loads and is cleared when either NVDA exits or the app for the app module loses focus (that is, the user has switched to another program).
 
 Another way to bind scripts is via runtime insertion. This is done by creating another gestures dictionary apart from __gestures dictionary which holds context-sensitive gestures such as manipulating a single control. Then the developer would use inputCore.bindGesture (or inputCore.bindGestures if more than one gestures/scripts are defined) to define certain gestures for a time, then using inputCore.clearGestures then inputCore.bindGestures(__gestures) to remove the added gestures. A more elegant way, which involves scripts for specific objects, will be covered when we talk about app modules and assigning gestures to specific parts of a program.
+
+For most scripts, you don't have to worry about sending the command to the application. However, in case the script performs additional tasks while sending the key to the active application, you can use `gesture.send()` to send the command first before performing additional work.
 
 In a similar manner to scripts, the UI module allows you to say or braille what your add-on is doing. This is done by using `ui.message(something to say)` where `something to say` is replaced by a string for NVDA to say. Alternativley, you can call speech and braille handler methods directly if you want speech to say one thing and the braille display to show something else. We'll not go over `ui.message` here (you'll see examples of those), but what's more important is scripts, so we'll focus on that in this section.
 
@@ -555,8 +558,10 @@ Because of the above rule, one should be careful when defining a script for an a
 
 ### Few other remarks on scripts
 
+* You can use any modifiers as parts of commands for scripts (for example, Alt+NVDA+letter). However, in order to avoid command conflicts, try minimizing use of commands that programs might use such as Control+letter, Alt+Shift+letter and so on.
+* When assigning keyboard commands, keyboard key labels are case insensitive.
 * You can define a script category to show the user where your add-on script will be used (shown in Input Gestures dialog in NVDA 2013.3 or later). There are two ways of doing this: module level via `scriptCategory` attribute from the add-on module, or designating the category for each script via `script_name.category` attribute. It is recommended that you name your script category the same as the add-on name.
-* You can define the input help mode message for a script by using `__doc__` attribute. The __doc__ attribute is also used in Input Gestures dialog to show the description for a script.
+* You can define the input help mode message for a script by using `__doc__` attribute (commonly known as docstrings). The __doc__ attribute is also used in Input Gestures dialog to show the description for a script.
 * If you need to leave one or more scripts unassigned (for example, if a gesture conflicts with a global command), do not include the gesture binding for the script in the gestures dictionary. This helps minimize gesture conflicts and allows users to assign custom gestures for scripts.
 * If there are two objects, A and B and if B inherits from A and both contain same command for a script, you can assign "None" to script name in object B (subclass) to bypass a command when dealing with commands from object B. For example, if F10 is defined for both objects and F10 is not used in object B, you can assign object B's F10 command to "None" so F10 can be sent to the operating system. This is implemented in some NVDA core modules and in StationPlaylist Studio add-on.
 
@@ -601,7 +606,7 @@ Note: You can define events for any object of your choice, especially controls i
 
 ### List of possible events
 
-This is a list of events you may define custom actions for in your add-on:
+This is a list of common events you may define custom actions for in your add-on:
 
 * gainFocus: The user has moved the focus to a specific control, or the user has just switched to a program.
 * loseFocus: Opposite of gainFocus.
@@ -609,6 +614,15 @@ This is a list of events you may define custom actions for in your add-on:
 * valueChange: The value of the control such as text of a field has changed.
 * stateChange: Useful to keep track of whether check boxes, buttons and other control's state (checked, selected, etc.) has changed.
 * foreground: the object we're interested in has become the foreground window of the program.
+
+Less common events that are used in specific situations include:
+
+* typedCharacter: the user has entered something on a keyboard.
+* appModule_gainFocus: user has switched to the app where an app module is defined. Common uses include adding touchscreen commands for specific apps, announcing extra info about the current state of the app and so on.
+* appModule_loseFocus: opposite of appModule_gainFocus.
+* descriptionChange: the description for a control provided by the accessibility API has changed.
+* suggestionsOpened: used in controls where one can type something and suggestions will be shown based on entered text. The default implementation in NVDA plays a sound to indicate appearance of suggestions.
+* suggestionsClosed: opposite of suggestionsOpened. The suggestions events requires NVDA 2017.3 and the object must inherit from `NVDAObjects.behaviors.EditableTextWithSuggestions` class.
 
 ### Events within objects
 
@@ -632,7 +646,7 @@ Finally, you can ask NVDA to perform some routines while the add-on is loading o
 		# The routine to do when the global plugin loads.
 		# Warning! You should always call super method first in order to initialize various foundations correctly.
 * For app modules:
-	 def __init__(self, *args, **kwargs):
+	def __init__(self, *args, **kwargs):
 		super(AppModule, self).__init__(*args, **kwargs)
 		# What NvDA should do when the app module loads.
 
