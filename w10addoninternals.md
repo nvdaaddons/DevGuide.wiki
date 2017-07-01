@@ -2,8 +2,6 @@
 
 Author: Joseph Lee
 
-Notice: article under construction, subject to change without notice.
-
 ## Introduction
 
 Supporting new technologies can be fun and challenging, especially a new operating system version that changes how people perform certain tasks and introduces new ways of keeping up with changes. This is more so when it comes to letting screen readers support new operating systems such as Windows 10, which brings new ways of interacting with a computer, new set of apps and technologies, and accessibility improvements and challenges. NVDA includes solid support for Windows 10, including Microsoft Edge, the new Start menu, navigation in universal apps and so on, all made possible thanks to collaboration between users, Microsoft, NV Access and others, part of which involves the add-on we will meet in this article.
@@ -45,45 +43,32 @@ In regards to app modules, these were included to either provide workarounds or 
 
 Some features discussed in this article (such as suggestion sound playback and live region change event handler) are being integrated into NVDA screen reader itself. I will point out some of these, as well as provide how these were integrated, including planning involved and some tips on modifying add-on features to fit into NVDA's code base.
 
-## Features overview
+## Fun with UI Automation
 
-### Windows 10 Objects
-
-Windows 10 App Essentials add-on comes with Windows 10 Objects, a global plugin that contains definitions of common controls encountered in Windows 10 and various universal apps. These include search suggestion handling, looping selectors for time pickers and so on. It also includes configuratio nand update facility for the add-on.
-
-#### Source code layout
-
-The global plugin consists of the following:
-
-* winTenObjs/__init__.py: the base global plugin.
-* winTenObjs/w10config: configuratoin and updates. As of June 2017, the only thing configurable from Windows 10 App Essentials settings dialog is update facility, which includes whether update check should be performed automaticlaly, update check interval and channel.
-
-The main global plugin file is laid out thus:
-
-1. Usual add-on header such as copyright information.
-2. UIA constants not included in NVDA, including property ID's such as controller for event. Most are now part of NVDA itself.
-3. Classes defining various Windows 10 and universal app contorls, including search suggestions, looping selectors and so on.
-4. The actual global plugin class, consisting of overlay class finder and tracking routines for various UIA events (only available if NVDA is restarted with debug logging enabled).
-
-#### Startup and shutdown
-
-When the add-on loads, it performs three things:
-
-1. Enables tracking of missing UIA events. For example, until May 2017, controller for event (an event fired by a control that depends on another contorl such as an edit field with search suggestions) wasn't available in NVDA screen reader, but search suggestoin announcement was made possible as this add-on added this event.
-2. Adds user interface elements for this add-on, specificlaly ad-don settings.
-3. Checks for updates for the add-on if nay.
-
-The only thing done at sutdown is terminating the update check facility and removing user interface elements.
-
-#### Fun with UI Automation
+Before we dive into how the add-on works, it is helpful to understand what UIA is and wy it is importnat. Only then the rest of the article makes sense, as Windows 10 and universal apps are UIA universes.
 
 UI Automation (UIA), released in 2007, is an accessibility API based on Component Object Model (COM) that allows assistive technologies and other programs to communicate with each other regarding accessibility information about a control. In some respects, this API is a replacement for Microsoft Active Accessibility (MSAA), sometimes called IAccessible that was released in the 1990's. Being a COM-based API set, it allows programs and objects to expose essential information regardless of programming language in use as long as an object exposes documented routines that other programs can use.
 
-In UIA world, an object on screen is termed an "element". Just like any accessibility API's, UIA exposes various elements to assistive technologies, which are termed "clients", with programs with the set elements termed "servers". A key piece of information UIA exposes (or attempts to gather) is automation ID, a string that uniquely identifies an element.
+In UIA world, an object on screen is termed an "element". Just like any accessibility API's, UIA exposes various elements to assistive technologies, which are termed "clients", with programs with the set elements termed "servers". These elements are organized into a UI tree, with the Windows Shell (desktop) object being the root, with tree being pruned and new leafs springing constantly whenever apps are started and closed, elements are created and destroyed, controls are shown and hidden on screen and so on.
 
 Although UIA is meant to replace MSAA due to modernized accessibility information that can be gathered, screen reader vendors such as NV Access publishes workarounds for poor or odd UIA implementations. One such case is UIA issues in older versions of Microsoft Office, such as label problem in various combo boxes. Certain areas in Windows 10 and universal apps still has UIA issues, such as odd or badly applied control labels, generic XAML (eXtensible Application Markup Language)/UI labels, expected events not being fired and so on. This is one of the reasons for creating Windows 10 App Essentials add-on: to provide workarounds for issues like these.
 
-#### UIA-related additions, fixes and workarounds
+### Automation ID and other interfaces and properties
+
+A key piece of information UIA exposes (or attempts to gather) is automation ID, a string that uniquely identifies an element. For example, some search fields expose "SearchEditBox" as automation ID, which allows screen readers such as NVDA to detect these controls. Although most controls do expose unique automation ID's, some uses generic or auto-generated automation ID's (such as update history in Settings app).
+
+Other useful information exposed by UIA elements are:
+
+* Class name: the class name for this control, a string that denotes the class of this element (not to be confused with automation ID that uniquely identifies an element).
+* Framework: the underlying framework used to create a given control such as XAML, Direct UI and others.
+* Localized control type: a role type text that should be spoken by screen readers in different languages.
+* Controller for: a list (array) of controls that this element manipulates when performing actions such as search suggestions (explained below).
+
+### UIA events
+
+In addition to standard events expected from accessibility API's such as focus manipulation and object property (such as name and state) changes, UIA comes with some interesting events, including controller for, live region changed and many others. Due to performance reasons, NVDA ignores certain events such as structure change and others. How NVDA and Windows 10 App Essentials deals with certain UIA events is covered later in this article.
+
+### UIA-related additions, fixes and workarounds
 
 The Windows 10 App Essentials add-on includes the following additions, fixes and workarounds for UIA issues and control problems:
 
@@ -92,18 +77,50 @@ The Windows 10 App Essentials add-on includes the following additions, fixes and
 * Floating suggestions such as Emoji panel in Fall Creators Update.
 * Providing more meaningful labels for certain controls such as update history in Settings/Update and Security/Windows Update.
 
-##### Sounds to indicate appearance of search suggestions
+We'll meet various UIA controls and workarounds throughout this article.
+
+## Windows 10 Objects
+
+Windows 10 App Essentials add-on comes with Windows 10 Objects, a global plugin that contains definitions of common controls encountered in Windows 10 and various universal apps. These include search suggestion handling, looping selectors for time pickers and so on. It also includes configuration and update facility for the add-on.
+
+### Source code layout
+
+The global plugin consists of the following:
+
+* winTenObjs/__init__.py: the base global plugin.
+* winTenObjs/w10config.py: configuration and updates. As of June 2017, the only thing configurable from Windows 10 App Essentials settings dialog is update facility, which includes whether update check should be performed automatically, update check interval and channel.
+
+The main global plugin file is laid out thus:
+
+1. Usual add-on header such as copyright information.
+2. UIA constants not included in NVDA, including property ID's such as controller for event. Most are now part of NVDA itself.
+3. Classes defining various Windows 10 and universal app controls, including search suggestions, looping selectors and so on.
+4. The actual global plugin class, consisting of overlay class finder and tracking routines for various UIA events (only available if NVDA is restarted with debug logging enabled).
+
+### Startup and shutdown
+
+When the add-on loads, it performs three things:
+
+1. Enables tracking of missing UIA events. For example, until May 2017, controller for event (an event fired by a control that depends on another control such as an edit field with search suggestions) wasn't available in NVDA screen reader, but search suggestion announcement was made possible as this add-on added this event.
+2. Adds user interface elements for this add-on, specificaly ad-don settings.
+3. Checks for add-on updates if told to do so.
+
+The only thing done at shutdown is terminating the update check facility and removing user interface elements.
+
+### Notable Windows 10 objects and features
+
+#### Sounds to indicate appearance of search suggestions
 
 In some edit fields such as search box in Start menu, a list of suggestions will appear while entering text. for newer implementations, UIA controller for event is raised if this happens, with different screen readers reacting differently. For example, when typing something into Start search box while using Narrator, Narrator will play a sound to indicate appearance of suggestions, while old NVDA releases will announce top suggestion.
 
 Because I felt it would be best to let users be notified when suggestions appear and disappear (and in some respects, follow Narrator's footsteps), I have implemented code to handle search suggestions. This is divided into four components:
 
-* One or more classes used to identify edit fields that does raise UIA controller for event and ways to identify them. These classes include two events related to controller for event:
+* One or more classes used to identify edit fields that does raise UIA controller for event and ways to identify them. The reason for using several classes for the same object is due to compatibility reasons, as older NVDA releases does not come with a search field class. These classes include two events related to controller for event:
 	* `event_suggestionsOpened`: called when suggestions appear.
 	* `event_suggestionsClosed`: called when suggestions disappear. There are controls that does not raise this, including Edge's address omnibar.
 * A class representing the suggestion items themselves.
 * A set of sounds to indicate appearance/disappearance of suggestions.
-* A compatibility layer for old and upcoming NVDA releases.
+* A compatibility layer for old and upcoming NVDA releases as noted above.
 
 In addition, in some cases, it is helpful to announce how many suggestions have appeared, thus a routine has been added to announce this. With this added, the complete picture is as follows:
 
@@ -114,7 +131,7 @@ In addition, in some cases, it is helpful to announce how many suggestions have 
 
 #### Tracking UIA events for controls
 
-In addition to workarounds above, the Windows 10 Controls global plugin also has ability to track UIA events for controls and log info  about them, executed via `uiaDebugLogging` function that takes an object and the event name. This function records the following if NVDA is started with debug logging enabled:
+The Windows 10 Controls global plugin also has ability to track UIA events for controls and log info  about them, executed via `uiaDebugLogging` function that takes an object and the event name. This function records the following if NVDA is started with debug logging enabled:
 
 * Object name.
 * Name of the event being logged.
@@ -123,13 +140,123 @@ In addition to workarounds above, the Windows 10 Controls global plugin also has
 * UIA class name.
 * For controller for event, the list of objects the given control depends on.
 
-### App modules for universal apps
+#### Looping selectors
 
-#### Giving feedback to app developers
+A looping selector is a combo box-like control where the selection loops around. This is employed in places such as Alarms and Clock, Settings/Update and Security/Windows Update/active hours and so on.
 
-#### A tale on app module names
+In older Windows 10 and universal app releases, when changing selector values, item selected UIA event wasn't fired. To get around this, the add-on will examine states for each item and announce if an item has selected state. This isn't the case for newer implementations, but for backward compatibility, the old routines are kept.
+
+#### Live region change events
+
+Some controls are live regions - that is, a control whose content denotes live text, such as progress of something, alerts and so on. Because of odd live region change event implementations, older NVDA releases does not support this event natively, but latest snapshots (as of July 2017) includes a trivial implmentation where NVDA will announce the live region text i.e. object name.
+
+The Windows 10 Objects goes one step further by recording instances of this event and providing workarounds for specific cases. These include announcing correct text for Edge alerts (see below), preventing repeat announcements in some apps and so on.
+
+## App modules for universal apps
+
+In addition to Windows 10 Objects global plugin, the add-on comes with app modules designed to provide extra support for various universal apps that comes with Windows 10. These are broadly divided into four things, with several app modules and controls falling into multiple categories:
+
+1. Adding extra features (reviewing forecasts in Weather, keyboard commands to announce recent messages in Skype, for example).
+2. Announcing (or, more recently, suppressing extraneous announcement of) information in various situations (Calculator and Settings, for example).
+3. Workarounds for UIA issues (wrong alert text being announced in Edge, read-only state announced in controls in Mail, for example).
+4. Respond to changes in apps, and in at least three occasions, adding aliases due to renamed executable names (Windows Store, Maps and so on).
+
+### Adding useful features in apps
+
+The following app modules add functionality unique to NVDA and/or commands that are used to improve user experience when using apps:
+
+* Maps (maps.py): when using object navigation to examine a map, a tone will be played to indicate where things are located on the map. This is achieved by defining a custom handler for `event_becomeNavigatorObject` that'll take the coordinates of the object (in pixels) and play a tone, essentially emulating mouse coordinate beeps in NVDA. The app module also allows users to hear new locations when using street view to navigate the map, and this is done through handlers for live region changed event.
+* Mail (hxmail.py): when focused on messages list, one can use table navigation commands (Control+Alt+arrow keys) to review message headers. This is possible thanks to two things: headers are child objects of the message item, and because of this, `NVDAObjects.behaviors.RowWithFakeNavigation` class can be employed to add this functionality.
+* MSN Weather (microsoft_msn_weather.py): this app module, contributed by Derek Riemer, allows users to use up and down arrow keys to read forecast information, achieved by calling corresponding review cursor movement commands to move by line.
+* Skype (skype_app.py): this app module responds to name change events, useful for announcing new messages, as well as defining routines for Control+NVDA+number row to announce recent messages. How NVDA filters texts from messages is discussed below in UIA workarounds section.
+
+### What to announce, what not to announce
+
+It is sometimes helpful to let users know what's going on by announcing various status information, while at other times it is equally important to not announce extraneous messages. The former was the case for majority of app modules below in the past, but since mid-2017, reverse is happening more frequently.
+
+The app modules in question are:
+
+* Calculator (calculator.py): while entering calculations, entered expression will be announced via name change handler. Because this may interfere with typed character announcement in NVDA, the calculator display will be announced only when actual results appear or when the display is cleared.
+* Cortana (searchui.py): Cortana uses name change events and specific automation ID's to convey text messages. Name change event is also employed when Cortana tries to understand the text a user is dictating, which in old releases of the add-on meant NVDA would announce gibberish, subsequently resolved in recent add-on releases.
+* Settings (systemsettings.py): NVDA will announce messages such as Windows Update notifications, and this is done through live region changed event (name change event in older add-on releases0/
+* Store (winstore_app.py): just like Settings app, status messages are announced, this time dealing with product downloads such as apps and multimedia content.
+
+### Hunting for UIA implementation issues
+
+As noted above, some controls ship with odd or bad UIA implementations, and universal apps are no exception (at least for app modules that ships with the add-on). Because of this, the following app modules include workarounds for various UIA problems:
+
+* Calendar (hxcalendarappimm.py) and Mail (hxmail.py): some edit fields, such as appointment title and others are shown as read-only when they are not, and removing this state from states set for these controls resolved this problem.
+* Cortana: some search suggestions expose same text for name and description, which results in repeats for suggestion result text. This was corrected by comparing name and description and nullifying the description (obj.description = None).
+* Maps: despite no changes to the app, live region changed event is fired by map title control, so NvDA includes a way to suppress repetitions.
+* Microsoft Edge (microsoftedge.py and microsoftedgecp.py): for some alerts, the name of the control that fires live region changed event has the name of "alert", with the actual text as the last child, thus NVDA will look for actual alert text when announcing alerts.
+* Settings and Store: for some controls (such as wehn downloading content from Store), a specific status control fires live region changed event. Unfortunately, the text for them are generic (for example, "downloading some percent" as opposed to announcing the product one is downloading), thus NVDA will locate information such as product names when this happens to make this easier to follow. Also, in Settings app, some controls in older versions of this app have no label, thus NVDA is told to look for labels to traversing sibling (next/previous) objects.
+* Shell Experience Host (shellexperiencehost.py): for some submenus, NVDA does not know that it is a submenu, thus worked around by teachying NVDA to recognize the proper role and state for these.
+* Skype: a typical Skype message includes author name, message channel, the message content, sent date and so on. This is due to list view item implementations where it gathers names of children. Unfortunately, the reverse isn't true: although some items do expose the needed message author and content, some only exposes content when looking at child objects. Thus a regular expression is provided to remove extraneous information until a suitable workaround is found.
+
+### A tale on app module and executable names
+
+One of the side-effects of continuous delivery is appearance of unanticipated changes. This is more so when a workaround for an app broke simply because the name of the executable or the app has changed. In addition, some apps shipped with an executable whose name broke Python's module name and import routines.
+
+The specific issues encountered were:
+
+* Mail, Maps, Skype and Store: executable names have changed in recent months. For example, in May 2017, workarounds in place for Mail app broke when Microsoft renamed hxmail to hxoutlook. Microsoft Edge is a special case of this because it requires use of two app modules: microsoftedge.exe for web browser management, and microsoftedgecp.exe (content process) for displaying content in a more securie way. Due to this, aliasing (a new app module importing everything from an old version) is common.
+* MSN Weather, Store and others: some executable names have a dot (.) in the middle, which breaks app module import routines. This is countered by replacing dots with underscores (_). For example, for Skype, the actual executable name is skype.app.exe, while the app module for this app is named skype_app.py. This fix is now part of recent NVDA releases.
+
+## Few remarks
+
+### UIA performance
+
+Numerous issues were filed on NVDA's GitHub page regarding UIA performnace issues. These include issues in early days of Edge support where navigating the document was slow (resolved in NVDA 2017.2), list view issues in File Explorer while using a program with high CPU usage (GoldWave, for example) and so on. While some are specific to NVDA, others are reproducible while using Narrator, hence NV Access and Microsoft are actively collaborating on identifying and writing fixes for performancs and control implementation problems (such as some of the ones listed above).
+
+### Narrator is the new reference in screen reading in Windows 10 and universal apps
+
+Until a few years ago, any screen reader wishing to support an app or add features would look up to JAWS for Windows for guidance. This is no longer the case with Windows 10 and universal apps, as Narrator provides a useful yardstick when it comes to reading text on screen, feature set for supporting universal apps, and investigate UIA issues. Some of the features discussed above, such as search suggestion notification, were inspired by Narrator's handling of various UIA events, and because Narrator reads what is told to read, NVDA ships with workarounds for odd UIA implementations to get aorund some poblems.
+
+### Integrating features from this add-on to NVDA screen reader
+
+As noted above, some add-on features are being integrated into NVDA. These include search suggestion notification, combo vox workaround, live region changed evnet tracking and announcemnet and so on.
+
+Typically, when a feature from an add-on is integrated into NVDA, it goes through a typical issue-review-test-documentation cycle. To illustrate this, let us go through steps involved in getting search suggestions into NVDA:
+
+1. Issue: an issue regarding search suggestions was filed in 2016.
+2. Review: I and NV Access went through a review phase where implementation detials were discussed and test cases written.
+3. Test: in 2017, search suggestion feature made its debut in an NVDA next snapshod. This resulted in feedback from users regarding braille support, sounds and others. After several weeks, this feature was made available to master snapshot users, thus ready for NVDA 2017.3.
+4. Documentation: the search suggestion feature was documented in the user guide. Discussion of this feature in this article is a special case of documentation step.
+
+In addition, when a feature from an add-on is under consideration for inclusion in NVDA, I modify the add-on source code ot make it compliant with NVDA source code guidelines, such as commenting style, copyright header and so on.
+
+### Giving feedback to app developers
+
+Feedback drives Windows 10 and universal apps. one of the reasons for instituting Windows Insider Program, as noted by Microsoft and others, is to gather feedback from millions of users in hopes of making Windows 10 better in the long run. As such, sending feedback regarding Windows 10 and preinstalled universal apps, as well as third-party apps is crucial at the age of feedback-driven development.
+
+Here are some tips regarding sending feedback to app writers:
+
+1. Embrace: have willingness to embrace (use and test) the app in question.
+2. Document: if something happens, document what happened, steps to reproduce, and possible workarounds.
+3. Send: send feedback to developers (Feedback Hub, contacting developers of third-party universal apps, screen reader vendors and so on).
+4. Follow-up: follow-up with developers if they have questions for you or you want to know what's going on with your feedback.
 
 ### Accessibility best practices for universal apps
 
+As a Windows Insider, a screen reader contributor and the author of a screen reader add-on for Windows 10 and universal apps, I came across numerous examples where apps were inaccessible at first, or usability was overshadowed by issues when working with controls, navigation and so on.
+
+Here are some tips in hopes of making universal apps truly universally accessible and usable:
+
+* Listen to feedback, especially feedback coming from users with disabilities such as screen reader users.
+* Do not put accessibility as an afterthought, nor something you want to work in the future (say, version 3). Proactive accessibility and investigatoins into issues is something app devleopers should learn as they develop apps.
+* Test with screen readers and other assistive technologies: one way to validate accessibility issues raised by users with disabilities is using assistive technologies in real life. Use facilities offered by screen readers such as Python console in NVDA, developer mode in Narator and so on in hopes of locating where the root of the issue lies.
+* Try using keyboards and other input methods offered by various assistive technologies: touchscreen isn't the only input method used in universal apps. Many screen reader users use a keyboard to interact with apps, and some use touchscreen gestures offered by screen readers to navigate an app and respond to changes. Try using them to make sure app features are working as advertised when using keyboards and other input methods.
+* Use useful labels: in case the control has no label as reported by screen readers, be sure to provide labels. A good historical case is Windows Defender Security Center where there was no label for various buttons in 2016, which was fixed in 2017 with Creators Update. Also, avoid generic XAML labels such as someclass.someotherclass.such (especialy lists and list items), as it does not provide an accurate picture as to where one is located. A classic case is Feedback Hub app where generic labels for lists were presnet in older versions, subsequently fixed in recent updates.
+* Raise appropriate UIA events: screen readers listen to UIA events to detect what's happening with apps. For example, if there's a need to anounce suggestions, controller for event should be fired. An example is Store where old releases did not raise controller for event when content suggestions appeared, with recent versions raising this event.
+
 ## Conclusion
 
+## References
+
+* Windows 10 (Wikipedia): https://en.wikipedia.org/wiki/Windows_10
+* Windows Insider Program (Microsoft): https://insider.windows.com/
+* Windows as a Service Overview (Microsoft Docs): https://docs.microsoft.com/en-us/windows/deployment/update/waas-overview
+* What's a Universal Windows Platform (UWP) App (Microsoft UWP App Developer): https://docs.microsoft.com/en-us/windows/uwp/get-started/whats-a-uwp
+* UI Automation Overview (MSDN): https://msdn.microsoft.com/en-us/library/windows/desktop/ee684076(v=vs.85).aspx
+* MSAA overview (MSDN): https://msdn.microsoft.com/en-us/library/windows/desktop/dd373592(v=vs.85).aspx
+* Component Object Model Overview (MSDN): https://msdn.microsoft.com/en-us/library/windows/desktop/ms680573(v=vs.85).aspx
