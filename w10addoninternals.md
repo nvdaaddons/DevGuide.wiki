@@ -152,14 +152,36 @@ Some controls are live regions - that is, a control whose content denotes live t
 
 The Windows 10 Objects goes one step further by recording instances of this event and providing workarounds for specific cases. These include announcing correct text for Edge alerts (see below), preventing repeat announcements in some apps and so on.
 
+#### Floating emoji panel
+
+In Windows 10 Insider Preview build 16215 and later, it is possible for users to browse and select emojis to insert in an edit field. This is done by pressing Windows+period (.) or Windows+semicolon (;). A floating panel of emoji categories and emojis will appear. One can then use arrow keys to move through emojis or Tab and Shift=Tab to cycle through categories. In build 16226, one can type emoji descriptions to narrow the emoji field.
+
+Internally, this is part of a touch keyboard redesign where XAML-based touch panel (with its own process) is used, with emoji panel being a part of this work. When the panel opens, a menu open event is fired by the emoji panel, an event NVDA does not detect for performance reasons. As items are selected, an item selected event is fired, to which NVDA responds by walking the panel in a tree-like fashion in order to locate the item selected. The actual announcement of emoji characters depends on synthesizers; currently, only recent SAPI5 and OneCore (aka SAPI Mobile) voices ships with definitions of emoji characters.
+
+Some may argue that because the new touch keyboard is an app, an app module would be better in this instance. However, the crucial fact is that this is a floating window, thus a global plugin based method is required. Also, because I believe in early feedback, I felt it was important to provide early support, thus support for this feature was sent to users three days after debut of build 16215.
+
 ## App modules for universal apps
 
-In addition to Windows 10 Objects global plugin, the add-on comes with app modules designed to provide extra support for various universal apps that comes with Windows 10. These are broadly divided into four things, with several app modules and controls falling into multiple categories:
+In addition to Windows 10 Objects global plugin, the add-on comes with app modules designed to provide extra support for various universal apps that comes with Windows 10. These modules include enhancers and/or fixers, broadly divided into four categories:
 
-1. Adding extra features (reviewing forecasts in Weather, keyboard commands to announce recent messages in Skype, for example).
-2. Announcing (or, more recently, suppressing extraneous announcement of) information in various situations (Calculator and Settings, for example).
-3. Workarounds for UIA issues (wrong alert text being announced in Edge, read-only state announced in controls in Mail, for example).
-4. Respond to changes in apps, and in at least three occasions, adding aliases due to renamed executable names (Windows Store, Maps and so on).
+1. Adding extra features.
+2. Announcing (or, more recently, suppressing extraneous announcement of) information in various situations.
+3. Workarounds for UIA issues.
+4. Respond to changes in apps, and in at least three occasions, adding aliases due to renamed executable names.
+
+The modules and enhancers/fixers applied are:
+
+* Calculator: selectively announce calculator display.
+* Calendar: suppress read-only state announcement in various controls.
+* Cortana/Start menu: suppress double announcement of suggestion result item in some cases, staying silent when user is dictating to Cortana.
+* Mail: table navigation commands in message list, suppress read-only announcement in email content, app alias for hxmail.exe and hxoutlook.exe (the latter for updates released in May 2017).
+* Maps: play location coordinates for map items, suppress repeated live region announcements, aliases to support old and new Maps releases (the old alias, maps_windows, is gone).
+* Microsoft Edge: announce correct alert text, supports both the overall Microsoft Edge process and the content process (microsoftedgecp.exe).
+* MSN Weather: use up or down arrow keys to read forecast information.
+* Settings: selectively announce various status information, provide correct labels for certain controls.
+* Shell Experience Host: work around some UIA state information mismatch.
+* Skype (modern): commands to move to various Skype controls, commands to read recent messages, suppress extraneous text from new messages.
+* Store: announce needed information when live region changed event is fired by some controls, aliases to support old and new Store versions (the old alias, winstore_mobile, is no more).
 
 ### Adding useful features in apps
 
@@ -199,7 +221,7 @@ One of the side-effects of continuous delivery is appearance of unanticipated ch
 
 The specific issues encountered were:
 
-* Mail, Maps, Skype and Store: executable names have changed in recent months. For example, in May 2017, workarounds in place for Mail app broke when Microsoft renamed hxmail to hxoutlook. Microsoft Edge is a special case of this because it requires use of two app modules: microsoftedge.exe for web browser management, and microsoftedgecp.exe (content process) for displaying content in a more securie way. Due to this, aliasing (a new app module importing everything from an old version) is common.
+* Mail, Maps and Store: executable names have changed in recent months. For example, in May 2017, workarounds in place for Mail app broke when Microsoft renamed hxmail to hxoutlook. Microsoft Edge is a special case of this because it requires use of two app modules: microsoftedge.exe for web browser management, and microsoftedgecp.exe (content process) for displaying content in a more securie way. Due to this, aliasing (a new app module importing everything from an old version) is common.
 * MSN Weather, Store and others: some executable names have a dot (.) in the middle, which breaks app module import routines. This is countered by replacing dots with underscores (_). For example, for Skype, the actual executable name is skype.app.exe, while the app module for this app is named skype_app.py. This fix is now part of recent NVDA releases.
 
 ## Few remarks
@@ -210,7 +232,7 @@ Numerous issues were filed on NVDA's GitHub page regarding UIA performnace issue
 
 ### Narrator is the new reference in screen reading in Windows 10 and universal apps
 
-Until a few years ago, any screen reader wishing to support an app or add features would look up to JAWS for Windows for guidance. This is no longer the case with Windows 10 and universal apps, as Narrator provides a useful yardstick when it comes to reading text on screen, feature set for supporting universal apps, and investigate UIA issues. Some of the features discussed above, such as search suggestion notification, were inspired by Narrator's handling of various UIA events, and because Narrator reads what is told to read, NVDA ships with workarounds for odd UIA implementations to get aorund some poblems.
+Until a few years ago, any screen reader wishing to support an app or add features would look up to JAWS for Windows for guidance. This is no longer the case with Windows 10 and universal apps, as Narrator provides a useful yardstick (at least a base implementation other screen reader vendors should respond to) when it comes to reading text on screen, feature set for supporting universal apps, and investigate UIA issues. Some of the features discussed above, such as search suggestion notification, were inspired by Narrator's handling of various UIA events, and because Narrator reads what is told to read, NVDA ships with workarounds for odd UIA implementations to get aorund some poblems.
 
 ### Integrating features from this add-on to NVDA screen reader
 
