@@ -126,12 +126,12 @@ In addition, in some cases, it is helpful to announce how many suggestions have 
 
 1. User types text into a search field.
 2. NVDA will notice controller for event and will look for suggestions list. If such a list is found, NVDA will play the suggestion sound by raising suggestions opened event.
-3. If suggestions are found, it'll announce the top suggestion or suggestion cound. The former is for Start menu, while the latter is for other edit fields.
+3. If suggestions are found, it'll announce the top suggestion or suggestion count. The former is for Start menu, while the latter is for other edit fields.
 4. One can then use up or down arrow keys to move through suggestions, then press Enter to select or Escape to close suggestions list. When closing suggestions list, NVDA will play suggestions close sound.
 
 #### Tracking UIA events for controls
 
-The Windows 10 Controls global plugin also has ability to track UIA events for controls and log info  about them, executed via `uiaDebugLogging` function that takes an object and the event name. This function records the following if NVDA is started with debug logging enabled:
+The Windows 10 Objects global plugin also has ability to track UIA events for controls and log info  about them, executed via `uiaDebugLogging` function that takes an object and the event name. This function records the following if NVDA is started with debug logging enabled:
 
 * Object name.
 * Name of the event being logged.
