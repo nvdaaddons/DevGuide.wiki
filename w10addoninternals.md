@@ -45,7 +45,7 @@ Some features discussed in this article (such as suggestion sound playback and l
 
 ## Fun with UI Automation
 
-Before we dive into how the add-on works, it is helpful to understand what UIA is and wy it is importnat. Only then the rest of the article makes sense, as Windows 10 and universal apps are UIA universes.
+Before we dive into how the add-on works, it is helpful to understand what UIA is and wy it is important. Only then the rest of the article makes sense, as Windows 10 and universal apps are UIA universes.
 
 UI Automation (UIA), released in 2007, is an accessibility API based on Component Object Model (COM) that allows assistive technologies and other programs to communicate with each other regarding accessibility information about a control. In some respects, this API is a replacement for Microsoft Active Accessibility (MSAA), sometimes called IAccessible that was released in the 1990's. Being a COM-based API set, it allows programs and objects to expose essential information regardless of programming language in use as long as an object exposes documented routines that other programs can use.
 
