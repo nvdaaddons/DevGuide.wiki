@@ -154,7 +154,7 @@ The Windows 10 Objects goes one step further by recording instances of this even
 
 #### Floating emoji panel
 
-In Windows 10 Insider Preview build 16215 and later, it is possible for users to browse and select emojis to insert in an edit field. This is done by pressing Windows+period (.) or Windows+semicolon (;). A floating panel of emoji categories and emojis will appear. One can then use arrow keys to move through emojis or Tab and Shift=Tab to cycle through categories. In build 16226, one can type emoji descriptions to narrow the emoji field.
+In Windows 10 Insider Preview build 16215 and later, it is possible for users to browse and select emojis to insert in an edit field. This is done by pressing Windows+period (.) or Windows+semicolon (;). A floating panel of emoji categories and emojis will appear. One can then use arrow keys to move through emojis or Tab and Shift+Tab to cycle through categories. In build 16226, one can type emoji descriptions to narrow the emoji field.
 
 Internally, this is part of a touch keyboard redesign where XAML-based touch panel (with its own process) is used, with emoji panel being a part of this work. When the panel opens, a menu open event is fired by the emoji panel, an event NVDA does not detect for performance reasons. As items are selected, an item selected event is fired, to which NVDA responds by walking the panel in a tree-like fashion in order to locate the item selected. The actual announcement of emoji characters depends on synthesizers; currently, only recent SAPI5 and OneCore (aka SAPI Mobile) voices ships with definitions of emoji characters.
 
