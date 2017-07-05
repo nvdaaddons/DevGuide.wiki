@@ -148,7 +148,7 @@ In older Windows 10 and universal app releases, when changing selector values, i
 
 #### Live region change events
 
-Some controls are live regions - that is, a control whose content denotes live text, such as progress of something, alerts and so on. Because of odd live region change event implementations, older NVDA releases does not support this event natively, but latest snapshots (as of July 2017) includes a trivial implmentation where NVDA will announce the live region text i.e. object name.
+Some controls are live regions - that is, a control whose content denotes live text, such as progress of something, alerts and so on. Because of odd live region change event implementations, older NVDA releases does not support this event natively, but latest snapshots (as of July 2017) includes a trivial implementation where NVDA will announce the live region text i.e. object name.
 
 The Windows 10 Objects goes one step further by recording instances of this event and providing workarounds for specific cases. These include announcing correct text for Edge alerts (see below), preventing repeat announcements in some apps and so on.
 
