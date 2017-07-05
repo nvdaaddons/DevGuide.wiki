@@ -228,15 +228,15 @@ The specific issues encountered were:
 
 ### UIA performance
 
-Numerous issues were filed on NVDA's GitHub page regarding UIA performnace issues. These include issues in early days of Edge support where navigating the document was slow (resolved in NVDA 2017.2), list view issues in File Explorer while using a program with high CPU usage (GoldWave, for example) and so on. While some are specific to NVDA, others are reproducible while using Narrator, hence NV Access and Microsoft are actively collaborating on identifying and writing fixes for performancs and control implementation problems (such as some of the ones listed above).
+Numerous issues were filed on NVDA's GitHub page regarding UIA performnace issues. These include issues in early days of Edge support where navigating the document was slow (resolved in NVDA 2017.2), list view issues in File Explorer while using a program with high CPU usage (GoldWave, for example) and so on. While some are specific to NVDA, others are reproducible while using Narrator, hence NV Access and Microsoft are actively collaborating on identifying and writing fixes for performance and control implementation problems (such as some of the ones listed above).
 
 ### Narrator is the new reference in screen reading in Windows 10 and universal apps
 
-Until a few years ago, any screen reader wishing to support an app or add features would look up to JAWS for Windows for guidance. This is no longer the case with Windows 10 and universal apps, as Narrator provides a useful yardstick (at least a base implementation other screen reader vendors should respond to) when it comes to reading text on screen, feature set for supporting universal apps, and investigate UIA issues. Some of the features discussed above, such as search suggestion notification, were inspired by Narrator's handling of various UIA events, and because Narrator reads what is told to read, NVDA ships with workarounds for odd UIA implementations to get aorund some poblems.
+Until a few years ago, any screen reader wishing to support an app or add features would look up to JAWS for Windows for guidance. This is no longer the case with Windows 10 and universal apps, as Narrator provides a useful yardstick (at least a base implementation other screen reader vendors should respond to) when it comes to reading text on screen, feature set for supporting universal apps, and investigate UIA issues. Some of the features discussed above, such as search suggestion notification, were inspired by Narrator's handling of various UIA events, and because Narrator reads what is told to read, NVDA ships with workarounds for odd UIA implementations to get around some poblems.
 
 ### Integrating features from this add-on to NVDA screen reader
 
-As noted above, some add-on features are being integrated into NVDA. These include search suggestion notification, combo vox workaround, live region changed evnet tracking and announcemnet and so on.
+As noted above, some add-on features are being integrated into NVDA. These include search suggestion notification, combo box workaround, live region changed event tracking and announcement and so on.
 
 Typically, when a feature from an add-on is integrated into NVDA, it goes through a typical issue-review-test-documentation cycle. To illustrate this, let us go through steps involved in getting search suggestions into NVDA:
 
@@ -245,7 +245,7 @@ Typically, when a feature from an add-on is integrated into NVDA, it goes throug
 3. Test: in 2017, search suggestion feature made its debut in an NVDA next snapshod. This resulted in feedback from users regarding braille support, sounds and others. After several weeks, this feature was made available to master snapshot users, thus ready for NVDA 2017.3.
 4. Documentation: the search suggestion feature was documented in the user guide. Discussion of this feature in this article is a special case of documentation step.
 
-In addition, when a feature from an add-on is under consideration for inclusion in NVDA, I modify the add-on source code ot make it compliant with NVDA source code guidelines, such as commenting style, copyright header and so on.
+In addition, when a feature from an add-on is under consideration for inclusion in NVDA, I modify the add-on source code to make it compliant with NVDA source code guidelines, such as commenting style, copyright header and so on.
 
 ### Giving feedback to app developers
 
