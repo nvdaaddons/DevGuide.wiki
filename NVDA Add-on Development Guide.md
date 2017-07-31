@@ -1044,7 +1044,7 @@ The following table compares various add-on types and when to use them.
 
 If you write scripts for screen readers such as JAWS for Windows or Window-Eyes, be sure to go over this section as it introduces you to common tasks you can do with NVDA and other notes.
 
-| Task | NVDA function/class/module | Notes |
+| Task | NVDA or Python function/class/module | Notes |
 | -------- | -------- | -------- |
 | Cancel speech | speech.cancelSpeech() | Stops speech. |
 | Speak something | speech.speakMessage(message) or as part of ui.message(message) | the ui.message function also performs braille output. |
@@ -1079,10 +1079,10 @@ If you write scripts for screen readers such as JAWS for Windows or Window-Eyes,
 | providing input help message | script_somescript.__doc__ | Effectivley, a script's docstring is treated as its input help message. |
 | Handle name changes | event_nameChange(self, obj, nextHandler) | The body should consist of what should be done, ending with a call -to nextHandler() function. |
 | Live region change announcements (coming soon) | event_liveRegionChange(self, obj, nexthandler) | Coming soon; by default, new text will be spoken and/or brailled. |
-| Instantly transform a window into a dialog | Inherit from NVDAObjects.Behaviors.Dialog | Be sure to identify this window that is really a dialog. If done correctly, contesnts of this "dialog" will be announced automaticlaly. |
+| Instantly transform a window into a dialog | In chooseNVDAObjectOverlayClasses(self, obj, clsList): if you found the window you want: clsList.insert(0, NVDAObjects.Behaviors.Dialog) | Be sure to identify this window that is really a dialog. If done correctly, contesnts of this "dialog" will be announced automaticlaly. |
 | I'm working with a terminal window | Inherit from NVDAObjects.behaviors.Terminal | |
 | I want to add table navigation commands for an object that is not shown as a table yet | Inherit from NVDAObjects.behaviors.RowWithFakeNavigation | This class defines input help mode message and a base implementation for table navigation commands (Control+Alt+arrows). \
-| I need pointers for providing improved support for a Java application | NVDAobjects.JAB and JABHandler module | Java Access Bridge should be installed. |
+| I need pointers for providing improved support for a Java application | NVDAObjects.JAB and JABHandler module | Java Access Bridge should be installed. |
 | Adding support for an app that has similar functionality as another app | Import contents of the source app module via from appModuleName import * | |
 | Play a tone | tones.beep(hertz, duration) | Duration in milliseconds. |
 | Play a tone on the left speaker | tones.beep(hertz, duration, leftVolume=100, rightVolume=0) | |
@@ -1092,7 +1092,7 @@ If you write scripts for screen readers such as JAWS for Windows or Window-Eyes,
 | turn speak command keys on without opening a settings dialog | config.conf["keyboard"]["speakCommandKeys"] = True | The user should toggle this on via keyboard setings dialog. |
 | Is focus mode/forms mode active | obj.treeInterceptor.passThrough | If True, focus/forms mode is on while using browse mode documents. |
 | Get NVDA version | versionInfo.version | |
-| Windows version | sys.getwindowsversion | This returns a tuple of five elements. |
+| Windows version | sys.getwindowsversion | This returns a tuple of five elements: major version, minor version, build number, platform, and service pack version. |
 | Is 64-bit Windows | os.environ["PROCESSOR_ARCHITEW6432"] == "AMD64" or os.path.exists(r"C:\Program Files (X86) | The environment variable method is more reliable. |
 | Registry access | _winreg module | Changed to "winreg" in Python 3. |
 | Open a website with the default web browser | os.startfile(URL) | |
