@@ -1025,7 +1025,7 @@ The following table compares various add-on types and when to use them.
 If you write scripts for screen readers such as JAWS for Windows or Window-Eyes, be sure to go over this section as it introduces you to common tasks you can do with NVDA and other notes.
 
 [1]: https://community.nvda-project.org/wiki/Development
-[2]: https://community.nvda-project.org/documentation/developerGuide.html
+[2]: https://www.nvaccess.org/files/nvda/documentation/developerGuide.html
 [3]: https://bitbucket.org/nvdaaddonteam/addontemplate/get/master.zip
 [4]: http://www.zlotowicz.pl/nvda/winapi.mdwn
 [5]: https://addons.nvda-project.org
