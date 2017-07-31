@@ -1020,15 +1020,97 @@ The below list summarizes concepts all add-on developers will need to know when 
 * Object-oriented programming: a programming paradigm that defines solutions to problems or represent real-life things via classes and objects.
 * Scope: where variables, functions, classes and objects are defined in code.
 
-### Appendix C: Add-on type comparison (coming soon)
+### Appendix C: Add-on type comparison
 
 The following table compares various add-on types and when to use them.
+
+| Task or feature | Global plugin | App module | Driver |
+| ------- | --------- | -------- | -------- |
+| Can be used everywhere | Yes | No | Yes |
+| Naming restrictions | No (limited by Windows file naming conventions) | Must be name of the executable | No (limited by Windows file naming conventions) |
+| Retrieve various controls, including focused control | Yes | Yes | No |
+| Commands can be used everywhere | Yes | No | Braille display drivers only if defined |
+| Handle events such as focus changes | Yes | Yes | No |
+| Define custom objects to represent controls | Yes | Yes | No |
+| Define custom actions to be performed when the module loads and unloads | Yes | Yes | Yes |
+| Can modify object attributes at runtime | No | Yes | No |
+| Modify speech and other output routines and presentation experience (i.e. speech.cancelSpeech, braille.handler.update, etc.) | Yes | yes | No |
+| Include custom settings | Yes | Yes | Speech synthesizers only |
+| Can patch NVDA functions, classes and modules at will | Yes | Not advised | No |
+| Subject to configuration profile switches | No | Yes | Yes |
+| Can call external libraries written in C and other languages and bundled as DLL's | Yes | Yes | Yes |
 
 ### Appendix D: notes and references for scripters of other screen readers (coming soon)
 
 If you write scripts for screen readers such as JAWS for Windows or Window-Eyes, be sure to go over this section as it introduces you to common tasks you can do with NVDA and other notes.
 
-[1]: https://community.nvda-project.org/wiki/Development
+| Task | NVDA function/class/module | Notes |
+| -------- | -------- | -------- |
+| Cancel speech | speech.cancelSpeech() | Stops speech. |
+| Speak something | speech.speakMessage(message) or as part of ui.message(message) | the ui.message function also performs braille output. |
+| Braille something | braille.handler.message(message) or ui.message(message) | Same as above. |
+| Retrieve focused object | something = api.getFocusObject() | |
+| Retrieve foreground window | foreground = api.getForegroundObject() |  |
+| Title of the active window (if present) | foreground.name | |
+| Find out what object is navigator object | obj = api.getNavigatorObject() | This may or may not be the focused control. |
+| Retrieve window handle for a given object | hwnd = obj.windowHandle | Obtain object via api.get*Object() functions. |
+| Check the name of the window class | obj.windowClassName == somename | |
+| Making sure the parent object has the correct window control ID | if obj.parent.windowControlID == something: statement | |
+| The parent object does not provide what I want, but the grandparent does | something = obj.parent.parent.attribute | |
+| The label of a list item is the name of its first child object | obj.name = obj.firstChild.name | |
+| I want the control label of the focused object and description of the previous object to be announced when I press NVDA+Tab | In reportFocus(self): obj.name += " " + obj.previous.description | |
+| Announce state changes if and only if the next object is the toolbar I'm looking for | In event_stateChange(self): toolbar = obj.next; if toolbar.role == controlTypes.ROLE_TOOLBAR and toolbar.attribute = whatYouAreLookingFor and additional conditions ...: statement | For better readability, place each statement on separate lines with correct indents applied. |
+| Announcing the name of an object on screen (provided that object navigation can be used) | obj = api.getForegroundObject().route...; ui.message(obj.name) | Try placing each statement on its own line with correct indents applied. Route refers to obj.next/previous/parent/firstChild/lastChild/children[index]/getChild(index) and so on. |
+| Check if the object's role is what you want | obj.role == controlTypes.ROLE_* | ROLE_* can be any role you are looking for. |
+| Looking for a specific text in the object's name | sometext in obj.name | This is a typical string membership task. |
+| Does the control's label start with a specific text | obj.name.startswith(sometext) | |
+| Length of a text field with easily retrievable value | len(obj.value) | This works if the value of the field can be found. |
+| Is a checkbox checked | controlTypes.STATE_CHECKED in obj.states | obj.states is a set. First, verify that the role is a checkbox. |
+| How many items are in a list | someList.childCount | Provided that the list provides correct underlying implementation to obtain item count. |
+| Where the object is located on screen | obj.location | This returns a tuple of four elements, namely x and y coordinates of the top-left corner of the object, as well as length and width. For example, on the Shelel (desktop) object with screne resolution of 1920 by 1080 pixels, the return value will be (0, 0, 1920, 1080. |
+| Is this an MSAA control | isinstance(obj, NVDAObjects.IAccessible.IAccessible) | A typical implementation is to import IAccessible from NVDAObjects.IAccessible and doing isinstance(obj, IAccessible). |
+| Position of a MSAA list item | item.IAccessibleChildID | Provided that this is properly implemented. The default for contorls other than list items, treeview items and what not is 0. |
+| Automation ID for a UIA element | obj.UIAElement.cachedAutomationID | First, check if the object is a UIA contorl. |
+| Framework used to generate this UIA object | obj.UIAElement.cachedFrameworkID | The GUI framework used to program this object. Commonly encountered frameworks are Direct UI, Windows Presentation Foundation (WPF) controls with UIA enabled, XAML (eXtensible Application Programming Language) and Microsoft Edge. |
+| Executable name of any object | obj.appModule.appName | appModule is the attribute of any object that can be represented within an app such as focused control. |
+| Send keystrokes | gesture.send() | This is to be called from a script with the desired keystroke bound to it. |
+| Handling multiple presses of a keystroke | scriptHandler.getLastScriptRepeatCount() | 0 means the command was pressed once. |
+| I want to assign Control+Alt+number row to a script | In initOverlayClass(self): for key in range(10): self.bindGesture("control+alt+%s"%(key), "somescript") | For Python 2, use xrange instead. For ease of readability, indent each statement on separate lines. |
+| providing input help message | script_somescript.__doc__ | Effectivley, a script's docstring is treated as its input help message. |
+| Handle name changes | event_nameChange(self, obj, nextHandler) | The body should consist of what should be done, ending with a call -to nextHandler() function. |
+| Live region change announcements (coming soon) | event_liveRegionChange(self, obj, nexthandler) | Coming soon; by default, new text will be spoken and/or brailled. |
+| Instantly transform a window into a dialog | Inherit from NVDAObjects.Behaviors.Dialog | Be sure to identify this window that is really a dialog. If done correctly, contesnts of this "dialog" will be announced automaticlaly. |
+| I'm working with a terminal window | Inherit from NVDAObjects.behaviors.Terminal | |
+| I want to add table navigation commands for an object that is not shown as a table yet | Inherit from NVDAObjects.behaviors.RowWithFakeNavigation | This class defines input help mode message and a base implementation for table navigation commands (Control+Alt+arrows). \
+| I need pointers for providing improved support for a Java application | NVDAobjects.JAB and JABHandler module | Java Access Bridge should be installed. |
+| Adding support for an app that has similar functionality as another app | Import contents of the source app module via from appModuleName import * | |
+| Play a tone | tones.beep(hertz, duration) | Duration in milliseconds. |
+| Play a tone on the left speaker | tones.beep(hertz, duration, leftVolume=100, rightVolume=0) | |
+| Play a wave file | nvwave.playWaveFile(path) | For example, nvwave.playWaveFile(r"test.wav") |
+| Obtain text info for a given object | obj.TextInfo | Note the uppercase "T". |
+| Check if keyboard echo (typed characters) is on | config.conf["keyboard"]["speakTypedCharacters"] | |
+| turn speak command keys on without opening a settings dialog | config.conf["keyboard"]["speakCommandKeys"] = True | The user should toggle this on via keyboard setings dialog. |
+| Is focus mode/forms mode active | obj.treeInterceptor.passThrough | If True, focus/forms mode is on while using browse mode documents. |
+| Get NVDA version | versionInfo.version | |
+| Windows version | sys.getwindowsversion | This returns a tuple of five elements. |
+| Is 64-bit Windows | os.environ["PROCESSOR_ARCHITEW6432"] == "AMD64" or os.path.exists(r"C:\Program Files (X86) | The environment variable method is more reliable. |
+| Registry access | _winreg module | Changed to "winreg" in Python 3. |
+| Open a website with the default web browser | os.startfile(URL) | |
+| Download headers for a file on the web | resource = urllib.urlopen(URL) | |
+| Work with JSON data | json module | |
+| Allocate some memory somewhere | ctypes.windll.kernel32.VirtualAllocEx() | The faster way to do this is winKernel.virtualAllocEx functoin. |
+| Send a message to another process | ctypes.windll.user32.SendMessageW() | The shorter way is winUser.sendMessage() function.
+| Current time in seconds | time.time() | This returns seconds elapsed from January 1, 1970 at midnight. |
+| Create a message box | gui.messageBox | A thin wrapper around wx.MessageBox class. |
+| Create a custom dialog | wx.Dialog | |
+| Run multiple background tasks at once | threading.Thread | In reality, due to internal issues, Python will run one thread after another. This approach is useful if you want to run a background task while making NVDA remain responsive. |
+| Run something periodically | wx.PyTimer or threading.Timer | |
+| Tally occurrence of text in a document | collections.Counter | Be sure to have a list of words from a text file before runing a tally on it. |
+| Create a dynamic array | list object | Python's list object ([]) is a dynamic array. \
+| Work with associative arrays | dict object | Python's dictionary ({}) object is another name for associative array, sometimes called a map. |
+| Open, parse, and save config files | config module or configobj module | |
+
+[1]: https://community.nvda-project.org/wiki/Developme
 [2]: https://www.nvaccess.org/files/nvda/documentation/developerGuide.html
 [3]: https://bitbucket.org/nvdaaddonteam/addontemplate/get/master.zip
 [4]: http://www.zlotowicz.pl/nvda/winapi.mdwn
