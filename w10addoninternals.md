@@ -45,7 +45,7 @@ Some features discussed in this article (such as suggestion sound playback and l
 
 ## Fun with UI Automation
 
-Before we dive into how the add-on works, it is helpful to understand what UIA is and wy it is importnat. Only then the rest of the article makes sense, as Windows 10 and universal apps are UIA universes.
+Before we dive into how the add-on works, it is helpful to understand what UIA is and wy it is important. Only then the rest of the article makes sense, as Windows 10 and universal apps are UIA universes.
 
 UI Automation (UIA), released in 2007, is an accessibility API based on Component Object Model (COM) that allows assistive technologies and other programs to communicate with each other regarding accessibility information about a control. In some respects, this API is a replacement for Microsoft Active Accessibility (MSAA), sometimes called IAccessible that was released in the 1990's. Being a COM-based API set, it allows programs and objects to expose essential information regardless of programming language in use as long as an object exposes documented routines that other programs can use.
 
@@ -126,12 +126,12 @@ In addition, in some cases, it is helpful to announce how many suggestions have 
 
 1. User types text into a search field.
 2. NVDA will notice controller for event and will look for suggestions list. If such a list is found, NVDA will play the suggestion sound by raising suggestions opened event.
-3. If suggestions are found, it'll announce the top suggestion or suggestion cound. The former is for Start menu, while the latter is for other edit fields.
+3. If suggestions are found, it'll announce the top suggestion or suggestion count. The former is for Start menu, while the latter is for other edit fields.
 4. One can then use up or down arrow keys to move through suggestions, then press Enter to select or Escape to close suggestions list. When closing suggestions list, NVDA will play suggestions close sound.
 
 #### Tracking UIA events for controls
 
-The Windows 10 Controls global plugin also has ability to track UIA events for controls and log info  about them, executed via `uiaDebugLogging` function that takes an object and the event name. This function records the following if NVDA is started with debug logging enabled:
+The Windows 10 Objects global plugin also has ability to track UIA events for controls and log info  about them, executed via `uiaDebugLogging` function that takes an object and the event name. This function records the following if NVDA is started with debug logging enabled:
 
 * Object name.
 * Name of the event being logged.
@@ -148,13 +148,13 @@ In older Windows 10 and universal app releases, when changing selector values, i
 
 #### Live region change events
 
-Some controls are live regions - that is, a control whose content denotes live text, such as progress of something, alerts and so on. Because of odd live region change event implementations, older NVDA releases does not support this event natively, but latest snapshots (as of July 2017) includes a trivial implmentation where NVDA will announce the live region text i.e. object name.
+Some controls are live regions - that is, a control whose content denotes live text, such as progress of something, alerts and so on. Because of odd live region change event implementations, older NVDA releases does not support this event natively, but latest snapshots (as of July 2017) includes a trivial implementation where NVDA will announce the live region text i.e. object name.
 
 The Windows 10 Objects goes one step further by recording instances of this event and providing workarounds for specific cases. These include announcing correct text for Edge alerts (see below), preventing repeat announcements in some apps and so on.
 
 #### Floating emoji panel
 
-In Windows 10 Insider Preview build 16215 and later, it is possible for users to browse and select emojis to insert in an edit field. This is done by pressing Windows+period (.) or Windows+semicolon (;). A floating panel of emoji categories and emojis will appear. One can then use arrow keys to move through emojis or Tab and Shift=Tab to cycle through categories. In build 16226, one can type emoji descriptions to narrow the emoji field.
+In Windows 10 Insider Preview build 16215 and later, it is possible for users to browse and select emojis to insert in an edit field. This is done by pressing Windows+period (.) or Windows+semicolon (;). A floating panel of emoji categories and emojis will appear. One can then use arrow keys to move through emojis or Tab and Shift+Tab to cycle through categories. In build 16226, one can type emoji descriptions to narrow the emoji field.
 
 Internally, this is part of a touch keyboard redesign where XAML-based touch panel (with its own process) is used, with emoji panel being a part of this work. When the panel opens, a menu open event is fired by the emoji panel, an event NVDA does not detect for performance reasons. As items are selected, an item selected event is fired, to which NVDA responds by walking the panel in a tree-like fashion in order to locate the item selected. The actual announcement of emoji characters depends on synthesizers; currently, only recent SAPI5 and OneCore (aka SAPI Mobile) voices ships with definitions of emoji characters.
 
@@ -228,15 +228,15 @@ The specific issues encountered were:
 
 ### UIA performance
 
-Numerous issues were filed on NVDA's GitHub page regarding UIA performnace issues. These include issues in early days of Edge support where navigating the document was slow (resolved in NVDA 2017.2), list view issues in File Explorer while using a program with high CPU usage (GoldWave, for example) and so on. While some are specific to NVDA, others are reproducible while using Narrator, hence NV Access and Microsoft are actively collaborating on identifying and writing fixes for performancs and control implementation problems (such as some of the ones listed above).
+Numerous issues were filed on NVDA's GitHub page regarding UIA performnace issues. These include issues in early days of Edge support where navigating the document was slow (resolved in NVDA 2017.2), list view issues in File Explorer while using a program with high CPU usage (GoldWave, for example) and so on. While some are specific to NVDA, others are reproducible while using Narrator, hence NV Access and Microsoft are actively collaborating on identifying and writing fixes for performance and control implementation problems (such as some of the ones listed above).
 
 ### Narrator is the new reference in screen reading in Windows 10 and universal apps
 
-Until a few years ago, any screen reader wishing to support an app or add features would look up to JAWS for Windows for guidance. This is no longer the case with Windows 10 and universal apps, as Narrator provides a useful yardstick (at least a base implementation other screen reader vendors should respond to) when it comes to reading text on screen, feature set for supporting universal apps, and investigate UIA issues. Some of the features discussed above, such as search suggestion notification, were inspired by Narrator's handling of various UIA events, and because Narrator reads what is told to read, NVDA ships with workarounds for odd UIA implementations to get aorund some poblems.
+Until a few years ago, any screen reader wishing to support an app or add features would look up to JAWS for Windows for guidance. This is no longer the case with Windows 10 and universal apps, as Narrator provides a useful yardstick (at least a base implementation other screen reader vendors should respond to) when it comes to reading text on screen, feature set for supporting universal apps, and investigate UIA issues. Some of the features discussed above, such as search suggestion notification, were inspired by Narrator's handling of various UIA events, and because Narrator reads what is told to read, NVDA ships with workarounds for odd UIA implementations to get around some poblems.
 
 ### Integrating features from this add-on to NVDA screen reader
 
-As noted above, some add-on features are being integrated into NVDA. These include search suggestion notification, combo vox workaround, live region changed evnet tracking and announcemnet and so on.
+As noted above, some add-on features are being integrated into NVDA. These include search suggestion notification, combo box workaround, live region changed event tracking and announcement and so on.
 
 Typically, when a feature from an add-on is integrated into NVDA, it goes through a typical issue-review-test-documentation cycle. To illustrate this, let us go through steps involved in getting search suggestions into NVDA:
 
@@ -245,7 +245,7 @@ Typically, when a feature from an add-on is integrated into NVDA, it goes throug
 3. Test: in 2017, search suggestion feature made its debut in an NVDA next snapshod. This resulted in feedback from users regarding braille support, sounds and others. After several weeks, this feature was made available to master snapshot users, thus ready for NVDA 2017.3.
 4. Documentation: the search suggestion feature was documented in the user guide. Discussion of this feature in this article is a special case of documentation step.
 
-In addition, when a feature from an add-on is under consideration for inclusion in NVDA, I modify the add-on source code ot make it compliant with NVDA source code guidelines, such as commenting style, copyright header and so on.
+In addition, when a feature from an add-on is under consideration for inclusion in NVDA, I modify the add-on source code to make it compliant with NVDA source code guidelines, such as commenting style, copyright header and so on.
 
 ### Giving feedback to app developers
 
