@@ -1040,7 +1040,7 @@ The following table compares various add-on types and when to use them.
 | Subject to configuration profile switches | No | Yes | Yes |
 | Can call external libraries written in C and other languages and bundled as DLL's | Yes | Yes | Yes |
 
-### Appendix D: notes and references for scripters of other screen readers (coming soon)
+### Appendix D: notes and references for scripters of other screen readers
 
 If you write scripts for screen readers such as JAWS for Windows or Window-Eyes, be sure to go over this section as it introduces you to common tasks you can do with NVDA and other notes.
 
