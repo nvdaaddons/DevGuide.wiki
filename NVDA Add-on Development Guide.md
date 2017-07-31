@@ -231,7 +231,7 @@ Here are a few useful tips passed on by add-on writers:
 
 Throughout the life of add-on development, you'll come across some useful modules from NVDA core that would be helpful in your add-on code. This section explains them and some functions in those modules that would be useful, along with examples that utilize some of them.
 
-Note: for readers who are scripters for other screen readers, see Appendix D on equivalent functions betwene screen reader scripting facilities.
+Note: for readers who are scripters for other screen readers, see Appendix D on equivalent functions between screen reader scripting facilities.
 
 ### List of useful NVDA core modules and methods
 
