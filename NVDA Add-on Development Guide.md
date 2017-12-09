@@ -1,6 +1,6 @@
 # NVDA Add-on Development Guide
 
-* Latest version: August 2017 for NVDA 2017.2
+* Latest version: December 2017 for NVDA 2017.4
 
 ## Authors, Contributions, and Copyright
 
@@ -67,7 +67,7 @@ To create an add-on for NVDA, please make sure your system meets the following r
 
 * A version of NVDA is available on your computer (either a portable or installed version will work, but we strongly recommend that you install a copy of NVDA on your development computer). Download NVDA from the NV Access page at https://www.nvaccess.org.
 	* We recommend installing the latest master development version to keep up to date with core API changes. You can download the latest snapshots at https://community.nvda-project.org/wiki/Snapshots.
-* Python 2.7 series, version 2.7.13 32-bit for Windows: <https://www.python.org/download/releases/2.7.10/>.
+* Python 2.7 series, version 2.7.14 32-bit for Windows: <https://www.python.org/download/releases/2.7.14/>.
 * SCons 2, version 2.3.0 or later for generating add-on packages: <http://www.scons.org/>.
 * Markdown 2.0.1 or later for generating add-on documentation: <https://pypi.python.org/pypi/Markdown/2.0.1>.
 * The GNU Gettext package for Windows for message localization support. The build can be found at: <http://gnuwin32.sourceforge.net/downlinks/gettext.php>.
@@ -245,15 +245,19 @@ The following lists available NVDA core modules and some useful methods and clas
 	* These have a corresponding method to set certain object as the focus or navigator object. Note that these lets NVDA see the new focus or navigator object but does not actually change system focus.
 	* `api.getDesktopObject()`: returns the shell (topmost level_ object).
 	* `api.copyToClip()`: copies text to the clipboard.
-* App Module subsystem (appModuleHandler.py, appModules): The subsystem in charge of handling app modules (see chapter on app modules for more information).
+* App Module subsystem (appModuleHandler.py, appModules): The subsystem in charge of handling app modules (see the chapter on app modules for more information).
 * ARIA support (aria.py): Implements support for Accessible Rich Internet Applications (ARIA).
 * Base object collection (baseObject.py): Contains useful base objects such as scriptable objects (see the chapter on NVDA objects and overlay objects for more information).
 * Braille input and output subsystem (braille.py, brailleInput.py): Controls braille output to and input from braille displays, needed by braille display driver add-ons.
 * Build-in modules (builtin.py): Allows access to builtin modules when working with add-ons.
 * Configuration (config): Manages configuration and profiles (profiles are available in 2013.3 or later).
-* Controls and states collection (controltypes.py): Includes dictionaries on control types (roles) and possible states that a control can be in.
+* Controls and states collection (controlTypes.py): Includes dictionaries on control types (roles) and possible states that a control can be in.
 * Events (eventHandler.py): Handles various events such as gaining focus. One function in particular is useful in app modules:
 	* `eventHandler.requestEvents(process ID, window class name for the control, event to be requested)`: Allows NVDA to listen to specific events for certain controls while using another app.
+* Extension points (extensionPoints.py): provides a way to let add-ons and other modules define and respond to specific action such as profile switches, actions in an add-on and so on. The following extension points are defined:
+	* `extensionPoints.Action`; notifies when something happens e.g. profile swithces.
+	* `extensionPoints.Decider`: decides whether to process something further e.g. processing keyboard input from a remote system.
+	* `extensionPoints.Filter`: modifies a given text for further processing e.g. advanced speech sequences.
 * Global Commands collection (globalCommands.py): A list of global commands available while using NVDA (see section on script scope for more information).
 * Global Plugin subsystem (globalPluginHandler.py): The module needed for controlling global plugins.
 * NVDA GUI (gui): A collection of classes used by NVDA to display its messages graphically. Includes GUI's for NVDA menu, add-on manager and others.
