@@ -1053,6 +1053,7 @@ If you write scripts for screen readers such as JAWS for Windows or Window-Eyes,
 | Cancel speech | speech.cancelSpeech() | Stops speech. |
 | Speak something | speech.speakMessage(message) or as part of ui.message(message) | the ui.message function also performs braille output. |
 | Braille something | braille.handler.message(message) or ui.message(message) | Same as above. |
+| Show an HTML window | ui.browseableMessage(message, title, isHTML = True) | Mimics virtual viewer except it'll be shown on screen. |
 | Retrieve focused object | something = api.getFocusObject() | |
 | Retrieve foreground window | foreground = api.getForegroundObject() |  |
 | Title of the active window (if present) | foreground.name | |
@@ -1082,8 +1083,8 @@ If you write scripts for screen readers such as JAWS for Windows or Window-Eyes,
 | I want to assign Control+Alt+number row to a script | In initOverlayClass(self): for key in range(10): self.bindGesture("control+alt+%s"%(key), "somescript") | For Python 2, use xrange instead. For ease of readability, indent each statement on separate lines. |
 | providing input help message | script_somescript.__doc__ | Effectivley, a script's docstring is treated as its input help message. |
 | Handle name changes | event_nameChange(self, obj, nextHandler) | The body should consist of what should be done, ending with a call -to nextHandler() function. |
-| Live region change announcements (coming soon) | event_liveRegionChange(self, obj, nexthandler) | Coming soon; by default, new text will be spoken and/or brailled. |
-| Instantly transform a window into a dialog | In chooseNVDAObjectOverlayClasses(self, obj, clsList): if you found the window you want: clsList.insert(0, NVDAObjects.Behaviors.Dialog) | Be sure to identify this window that is really a dialog. If done correctly, contesnts of this "dialog" will be announced automaticlaly. |
+| Live region change announcements | event_liveRegionChange(self, obj, nextHandler) | By default, new text will be spoken and/or brailled. |
+| Instantly transform a window into a dialog | In chooseNVDAObjectOverlayClasses(self, obj, clsList): if you found the window you want: clsList.insert(0, NVDAObjects.Behaviors.Dialog) | Be sure to identify this window that is really a dialog. If done correctly, contesnts of this "dialog" will be announced automatically. |
 | I'm working with a terminal window | Inherit from NVDAObjects.behaviors.Terminal | |
 | I want to add table navigation commands for an object that is not shown as a table yet | Inherit from NVDAObjects.behaviors.RowWithFakeNavigation | This class defines input help mode message and a base implementation for table navigation commands (Control+Alt+arrows). \
 | I need pointers for providing improved support for a Java application | NVDAObjects.JAB and JABHandler module | Java Access Bridge should be installed. |
@@ -1093,23 +1094,24 @@ If you write scripts for screen readers such as JAWS for Windows or Window-Eyes,
 | Play a wave file | nvwave.playWaveFile(path) | For example, nvwave.playWaveFile(r"test.wav") |
 | Obtain text info for a given object | obj.TextInfo | Note the uppercase "T". |
 | Check if keyboard echo (typed characters) is on | config.conf["keyboard"]["speakTypedCharacters"] | |
-| turn speak command keys on without opening a settings dialog | config.conf["keyboard"]["speakCommandKeys"] = True | The user should toggle this on via keyboard setings dialog. |
+| turn speak command keys on without opening a settings dialog | config.conf["keyboard"]["speakCommandKeys"] = True | The user should toggle this on via keyboard settings dialog. |
 | Is focus mode/forms mode active | obj.treeInterceptor.passThrough | If True, focus/forms mode is on while using browse mode documents. |
+| Is touchscreen support available | touchHandler.handler is not None | If it is not None, touch support is active and available. |
 | Get NVDA version | versionInfo.version | |
 | Windows version | sys.getwindowsversion | This returns a tuple of five elements: major version, minor version, build number, platform, and service pack version. |
-| Is 64-bit Windows | os.environ["PROCESSOR_ARCHITEW6432"] == "AMD64" or os.path.exists(r"C:\Program Files (X86) | The environment variable method is more reliable. |
+| Is 64-bit Windows | os.environ["PROCESSOR_ARCHITEW6432"] in ("AMD64", "ARM64") or os.path.exists(r"C:\Program Files (X86) | The environment variable method is more reliable. Starting from 2017.4, both AMD64 or ARM64 must be checked, especially when supporting Windows 10 on ARM. |
 | Registry access | _winreg module | Changed to "winreg" in Python 3. |
 | Open a website with the default web browser | os.startfile(URL) | |
 | Download headers for a file on the web | resource = urllib.urlopen(URL) | |
 | Work with JSON data | json module | |
-| Allocate some memory somewhere | ctypes.windll.kernel32.VirtualAllocEx() | The faster way to do this is winKernel.virtualAllocEx functoin. |
+| Allocate some memory somewhere | ctypes.windll.kernel32.VirtualAllocEx() | The faster way to do this is winKernel.virtualAllocEx function. |
 | Send a message to another process | ctypes.windll.user32.SendMessageW() | The shorter way is winUser.sendMessage() function.
 | Current time in seconds | time.time() | This returns seconds elapsed from January 1, 1970 at midnight. |
 | Create a message box | gui.messageBox | A thin wrapper around wx.MessageBox class. |
 | Create a custom dialog | wx.Dialog | |
 | Run multiple background tasks at once | threading.Thread | In reality, due to internal issues, Python will run one thread after another. This approach is useful if you want to run a background task while making NVDA remain responsive. |
 | Run something periodically | wx.PyTimer or threading.Timer | |
-| Tally occurrence of text in a document | collections.Counter | Be sure to have a list of words from a text file before runing a tally on it. |
+| Tally occurrence of text in a document | collections.Counter | Be sure to have a list of words from a text file before running a tally on it. |
 | Create a dynamic array | list object | Python's list object ([]) is a dynamic array. \
 | Work with associative arrays | dict object | Python's dictionary ({}) object is another name for associative array, sometimes called a map. |
 | Open, parse, and save config files | config module or configobj module | |
