@@ -2,6 +2,8 @@
 
 Author: Joseph Lee
 
+Revision: December 2017
+
 ## Introduction
 
 Supporting new technologies can be fun and challenging, especially a new operating system version that changes how people perform certain tasks and introduces new ways of keeping up with changes. This is more so when it comes to letting screen readers support new operating systems such as Windows 10, which brings new ways of interacting with a computer, new set of apps and technologies, and accessibility improvements and challenges. NVDA includes solid support for Windows 10, including Microsoft Edge, the new Start menu, navigation in universal apps and so on, all made possible thanks to collaboration between users, Microsoft, NV Access and others, part of which involves the add-on we will meet in this article.
@@ -41,7 +43,7 @@ In regards to app modules, these were included to either provide workarounds or 
 
 ### A note on feature parity with NVDA screen reader
 
-Some features discussed in this article (such as suggestion sound playback and live region change event handler) are being integrated into NVDA screen reader itself. I will point out some of these, as well as provide how these were integrated, including planning involved and some tips on modifying add-on features to fit into NVDA's code base.
+Some features discussed in this article (such as suggestion sound playback and live region change event handler) were integrated into recent NVDA releases. I will point out some of these, as well as provide how these were integrated, including planning involved and some tips on modifying add-on features to fit into NVDA's code base.
 
 ## Fun with UI Automation
 
@@ -74,7 +76,7 @@ The Windows 10 App Essentials add-on includes the following additions, fixes and
 
 * Search suggestions: NVDA now plays a sound to indicate appearance of search suggestions. More on this below.
 * Live region change announcements in various apps. In the global plugin portion, a way to define and track this event is included.
-* Floating suggestions such as Emoji panel in Fall Creators Update.
+* Floating suggestions such as Emoji panel in Fall Creators Update and hardware keyboard suggestions in Redstone 4.
 * Providing more meaningful labels for certain controls such as update history in Settings/Update and Security/Windows Update.
 
 We'll meet various UIA controls and workarounds throughout this article.
@@ -102,7 +104,7 @@ The main global plugin file is laid out thus:
 When the add-on loads, it performs three things:
 
 1. Enables tracking of missing UIA events. For example, until May 2017, controller for event (an event fired by a control that depends on another control such as an edit field with search suggestions) wasn't available in NVDA screen reader, but search suggestion announcement was made possible as this add-on added this event.
-2. Adds user interface elements for this add-on, specificaly ad-don settings.
+2. Adds user interface elements for this add-on, specifically add-on settings.
 3. Checks for add-on updates if told to do so.
 
 The only thing done at shutdown is terminating the update check facility and removing user interface elements.
@@ -129,6 +131,8 @@ In addition, in some cases, it is helpful to announce how many suggestions have 
 3. If suggestions are found, it'll announce the top suggestion or suggestion count. The former is for Start menu, while the latter is for other edit fields.
 4. One can then use up or down arrow keys to move through suggestions, then press Enter to select or Escape to close suggestions list. When closing suggestions list, NVDA will play suggestions close sound.
 
+Since NVDA 2017.3, suggestion announcement (not the count) is part of the screen reader.
+
 #### Tracking UIA events for controls
 
 The Windows 10 Objects global plugin also has ability to track UIA events for controls and log info  about them, executed via `uiaDebugLogging` function that takes an object and the event name. This function records the following if NVDA is started with debug logging enabled:
@@ -148,26 +152,19 @@ In older Windows 10 and universal app releases, when changing selector values, i
 
 #### Live region change events
 
-Some controls are live regions - that is, a control whose content denotes live text, such as progress of something, alerts and so on. Because of odd live region change event implementations, older NVDA releases does not support this event natively, but latest snapshots (as of July 2017) includes a trivial implementation where NVDA will announce the live region text i.e. object name.
+Some controls are live regions - that is, a control whose content denotes live text, such as progress of something, alerts and so on. Because of odd live region change event implementations, older NVDA releases does not support this event natively, but NVDA 2017.3 and later includes a trivial implementation where NVDA will announce the live region text i.e. object name.
 
 The Windows 10 Objects goes one step further by recording instances of this event and providing workarounds for specific cases. These include announcing correct text for Edge alerts (see below), preventing repeat announcements in some apps and so on.
 
-#### Floating emoji panel
-
-In Windows 10 Insider Preview build 16215 and later, it is possible for users to browse and select emojis to insert in an edit field. This is done by pressing Windows+period (.) or Windows+semicolon (;). A floating panel of emoji categories and emojis will appear. One can then use arrow keys to move through emojis or Tab and Shift+Tab to cycle through categories. In build 16226, one can type emoji descriptions to narrow the emoji field.
-
-Internally, this is part of a touch keyboard redesign where XAML-based touch panel (with its own process) is used, with emoji panel being a part of this work. When the panel opens, a menu open event is fired by the emoji panel, an event NVDA does not detect for performance reasons. As items are selected, an item selected event is fired, to which NVDA responds by walking the panel in a tree-like fashion in order to locate the item selected. The actual announcement of emoji characters depends on synthesizers; currently, only recent SAPI5 and OneCore (aka SAPI Mobile) voices ships with definitions of emoji characters.
-
-Some may argue that because the new touch keyboard is an app, an app module would be better in this instance. However, the crucial fact is that this is a floating window, thus a global plugin based method is required. Also, because I believe in early feedback, I felt it was important to provide early support, thus support for this feature was sent to users three days after debut of build 16215.
-
 ## App modules for universal apps
 
-In addition to Windows 10 Objects global plugin, the add-on comes with app modules designed to provide extra support for various universal apps that comes with Windows 10. These modules include enhancers and/or fixers, broadly divided into four categories:
+In addition to Windows 10 Objects global plugin, the add-on comes with app modules designed to provide extra support for various universal apps that comes with Windows 10. These modules include enhancers and/or fixers, broadly divided into five categories:
 
 1. Adding extra features.
-2. Announcing (or, more recently, suppressing extraneous announcement of) information in various situations.
-3. Workarounds for UIA issues.
-4. Respond to changes in apps, and in at least three occasions, adding aliases due to renamed executable names.
+2. Supporting new technologies.
+3. Announcing (or, more recently, suppressing extraneous announcement of) information in various situations.
+4. Workarounds for UIA issues.
+5. Respond to changes in apps, and in at least three occasions, adding aliases due to renamed executable names.
 
 The modules and enhancers/fixers applied are:
 
@@ -177,6 +174,7 @@ The modules and enhancers/fixers applied are:
 * Mail: table navigation commands in message list, suppress read-only announcement in email content, app alias for hxmail.exe and hxoutlook.exe (the latter for updates released in May 2017).
 * Maps: play location coordinates for map items, suppress repeated live region announcements, aliases to support old and new Maps releases (the old alias, maps_windows, is gone).
 * Microsoft Edge: announce correct alert text, supports both the overall Microsoft Edge process and the content process (microsoftedgecp.exe).
+* Modern keyboard: support for emoji panel and hardware input suggestions.
 * MSN Weather: use up or down arrow keys to read forecast information.
 * Settings: selectively announce various status information, provide correct labels for certain controls.
 * Shell Experience Host: work around some UIA state information mismatch.
@@ -191,6 +189,16 @@ The following app modules add functionality unique to NVDA and/or commands that 
 * Mail (hxmail.py): when focused on messages list, one can use table navigation commands (Control+Alt+arrow keys) to review message headers. This is possible thanks to two things: headers are child objects of the message item, and because of this, `NVDAObjects.behaviors.RowWithFakeNavigation` class can be employed to add this functionality.
 * MSN Weather (microsoft_msn_weather.py): this app module, contributed by Derek Riemer, allows users to use up and down arrow keys to read forecast information, achieved by calling corresponding review cursor movement commands to move by line.
 * Skype (skype_app.py): this app module responds to name change events, useful for announcing new messages, as well as defining routines for Control+NVDA+number row to announce recent messages. How NVDA filters texts from messages is discussed below in UIA workarounds section.
+
+### A note on modern keyboard
+
+Modern keyboard (windowsinternal_composableshell_experiences_textinput_inputapp.py) is the name of the app that provides various features, including emoji panel and hardware input suggestions. This is not exactly an app, but more towards a floating overlay, much akin to touch keyboard on touchscreen devices. Powering these is a redesigned touch keyboard where XAML-based touch panel (with its own process) is used.
+
+In Windows 10 Insider Preview build 16215 and later, it is possible for users to browse and select emojis to insert in an edit field. This is done by pressing Windows+period (.) or Windows+semicolon (;). A floating panel of emoji categories and emojis will appear. One can then use arrow keys to move through emojis or Tab and Shift+Tab to cycle through categories. In build 16226, one can type emoji descriptions to narrow the emoji field.
+
+When this panel opens, a menu open event is fired by the emoji panel, an event NVDA does not detect for performance reasons. As items are selected, an item selected event is fired, to which NVDA responds by walking the panel in a tree-like fashion in order to locate the item selected. The actual announcement of emoji characters depends on synthesizers; currently, only recent SAPI5 and OneCore (aka SAPI Mobile) voices ships with definitions of emoji characters.
+
+Similar to emoji panel, in build 17025 and later, modern keyboard can also provide input suggestions. This is done by checking a new option in Settings/Devices/Typing, and activated when one presses up arrow while typing (only United States English keyboard layout is supported). Just like emoji panel, a floating window appears, and in this case, one can press left or right arrow to navigate between suggestions and press Enter to accept the offered item.
 
 ### What to announce, what not to announce
 
@@ -222,7 +230,7 @@ One of the side-effects of continuous delivery is appearance of unanticipated ch
 The specific issues encountered were:
 
 * Mail, Maps and Store: executable names have changed in recent months. For example, in May 2017, workarounds in place for Mail app broke when Microsoft renamed hxmail to hxoutlook. Microsoft Edge is a special case of this because it requires use of two app modules: microsoftedge.exe for web browser management, and microsoftedgecp.exe (content process) for displaying content in a more securie way. Due to this, aliasing (a new app module importing everything from an old version) is common.
-* MSN Weather, Store and others: some executable names have a dot (.) in the middle, which breaks app module import routines. This is countered by replacing dots with underscores (_). For example, for Skype, the actual executable name is skype.app.exe, while the app module for this app is named skype_app.py. This fix is now part of recent NVDA releases.
+* MSN Weather, Store, modern keyboard and others: some executable names have a dot (.) in the middle, which breaks app module import routines. This is countered by replacing dots with underscores (_). For example, for Skype, the actual executable name is skype.app.exe, while the app module for this app is named skype_app.py. This fix is now part of recent NVDA releases.
 
 ## Few remarks
 
