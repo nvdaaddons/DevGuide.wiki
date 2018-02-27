@@ -2,7 +2,7 @@
 
 Author: Joseph Lee
 
-Revision: December 2017
+Revision: March 2018
 
 ## Introduction
 
@@ -31,7 +31,7 @@ There is another, more personal reason for calling October 2014 release a maiden
 Windows 10 App Essentials add-on is built on top of four pillars:
 
 * New features support: part of making sure screen reader users were treated with respect was showcasing new Windows 10 features early through this NVDA add-on. These include support for really old versions of Feedback Hub app, emoji panel in Fall Creators Update and so on.
-* Essential features and announcements: Until early 2017, NVDA did not announce important information such as status of Windows Update installations in Settings app. This is about to change (see notes on live region change event for details).
+* Essential features and announcements: Until early 2017, NVDA did not announce important information such as status of Windows Update installations in Settings app. This has changed significantly in 2017 (see notes on live region change event for details).
 * UI Automation and accessibility workarounds: every day, new features and bug fixes are added to various universal apps or Windows 10 itself. At the same time, there is at least one app where accessibility, particularly UI Automation, gets broken. Some of the add-on code is devoted to providing workarounds for odd UIA implementations.
 * Demonstrating commitment to accessibility advocacy: some accessibility champions, including I, have recently stressed that accessibility is important in app designs, and that developers should take accessibility feedback seriously. Through workarounds and features, the add-on provides a way to demonstrate this commitment and advocacy.
 
@@ -53,7 +53,7 @@ UI Automation (UIA), released in 2007, is an accessibility API based on Componen
 
 In UIA world, an object on screen is termed an "element". Just like any accessibility API's, UIA exposes various elements to assistive technologies, which are termed "clients", with programs with the set elements termed "servers". These elements are organized into a UI tree, with the Windows Shell (desktop) object being the root, with tree being pruned and new leafs springing constantly whenever apps are started and closed, elements are created and destroyed, controls are shown and hidden on screen and so on.
 
-Although UIA is meant to replace MSAA due to modernized accessibility information that can be gathered, screen reader vendors such as NV Access publishes workarounds for poor or odd UIA implementations. One such case is UIA issues in older versions of Microsoft Office, such as label problem in various combo boxes. Certain areas in Windows 10 and universal apps still has UIA issues, such as odd or badly applied control labels, generic XAML (eXtensible Application Markup Language)/UI labels, expected events not being fired and so on. This is one of the reasons for creating Windows 10 App Essentials add-on: to provide workarounds for issues like these.
+Although UIA is meant to replace MSAA due to modernized accessibility information that can be gathered, screen reader vendors such as NV Access publishes workarounds for poor or odd UIA implementations. One such case is UIA issues in older versions of Microsoft Office, such as label problem in various combo boxes. Certain areas in Windows 10 and universal apps still have UIA issues, such as odd or badly applied control labels, generic XAML (eXtensible Application Markup Language)/UI labels, expected events not being fired and so on. This is one of the reasons for creating Windows 10 App Essentials add-on: to provide workarounds for issues like these.
 
 ### Automation ID and other interfaces and properties
 
@@ -68,7 +68,7 @@ Other useful information exposed by UIA elements are:
 
 ### UIA events
 
-In addition to standard events expected from accessibility API's such as focus manipulation and object property (such as name and state) changes, UIA comes with some interesting events, including controller for, live region changed and many others. Due to performance reasons, NVDA ignores certain events such as structure change and others. How NVDA and Windows 10 App Essentials deals with certain UIA events is covered later in this article.
+In addition to standard events expected from accessibility API's such as focus manipulation and object property (such as name and state) changes, UIA comes with some interesting events, including controller for, live region changed, notification and many others. Due to performance reasons, NVDA ignores certain events such as structure change and others. How NVDA and Windows 10 App Essentials deals with certain UIA events is covered later in this article.
 
 ### UIA-related additions, fixes and workarounds
 
@@ -77,19 +77,21 @@ The Windows 10 App Essentials add-on includes the following additions, fixes and
 * Search suggestions: NVDA now plays a sound to indicate appearance of search suggestions. More on this below.
 * Live region change announcements in various apps. In the global plugin portion, a way to define and track this event is included.
 * Floating suggestions such as Emoji panel in Fall Creators Update and hardware keyboard suggestions in Redstone 4.
+* Support for UIA notification event introduced in Fall Creators Update.
 * Providing more meaningful labels for certain controls such as update history in Settings/Update and Security/Windows Update.
 
 We'll meet various UIA controls and workarounds throughout this article.
 
 ## Windows 10 Objects
 
-Windows 10 App Essentials add-on comes with Windows 10 Objects, a global plugin that contains definitions of common controls encountered in Windows 10 and various universal apps. These include search suggestion handling, looping selectors for time pickers and so on. It also includes configuration and update facility for the add-on.
+Windows 10 App Essentials add-on comes with Windows 10 Objects, a global plugin that contains definitions of common controls encountered in Windows 10 and various universal apps. These include search suggestion handling, looping selectors for time pickers and so on. It also includes additional UIA handling routines and configuration and update facility for the add-on.
 
 ### Source code layout
 
 The global plugin consists of the following:
 
 * winTenObjs/__init__.py: the base global plugin.
+* winTenObjs/_UIAHandlerEx.py: additional UIA routines.
 * winTenObjs/w10config.py: configuration and updates. As of June 2017, the only thing configurable from Windows 10 App Essentials settings dialog is update facility, which includes whether update check should be performed automatically, update check interval and channel.
 
 The main global plugin file is laid out thus:
@@ -101,11 +103,12 @@ The main global plugin file is laid out thus:
 
 ### Startup and shutdown
 
-When the add-on loads, it performs three things:
+When the add-on loads, it performs four things:
 
 1. Enables tracking of missing UIA events. For example, until May 2017, controller for event (an event fired by a control that depends on another control such as an edit field with search suggestions) wasn't available in NVDA screen reader, but search suggestion announcement was made possible as this add-on added this event.
-2. Adds user interface elements for this add-on, specifically add-on settings.
-3. Checks for add-on updates if told to do so.
+2. Extends or replaces NVDA's UIA support subsystem if NVDA does not come with support for newer UIA interfaces. This is the case for notification event which NVDA natively does not support yet.
+3. Adds user interface elements for this add-on, specifically add-on settings.
+4. Checks for add-on updates if told to do so.
 
 The only thing done at shutdown is terminating the update check facility and removing user interface elements.
 
@@ -132,6 +135,8 @@ In addition, in some cases, it is helpful to announce how many suggestions have 
 4. One can then use up or down arrow keys to move through suggestions, then press Enter to select or Escape to close suggestions list. When closing suggestions list, NVDA will play suggestions close sound.
 
 Since NVDA 2017.3, suggestion announcement (not the count) is part of the screen reader.
+
+#### Announcing notifications
 
 #### Tracking UIA events for controls
 
