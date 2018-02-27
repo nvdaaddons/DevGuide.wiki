@@ -287,6 +287,7 @@ The following lists available NVDA core modules and some useful methods and clas
 * Synthesizer driver support (synthDriverHandler.py): This is the core module needed for speech synthesizer add-ons.
 * Widget text access (textInfos): Allows access to text for widget and documents.
 * Touchscreen support (touchHandler.py): Provides support for touchscreen input (installed versions only).
+	* `touchHandler.touchSupported()` (NVDA 2018.1 and later): returns if the system supports touch interaction.
 * Tone output (tones.py): Allows the user to hear tones. The following function is defined:
 	* `tones.beep(pitch in hertz, duration in milliseconds, left channel volume, right channel volume)`: Plays a tone of specified pitch for specified duration. The first two arguments are mandatory, while the other two are optional.
 * User interface messages (ui.py): Includes various functions for speech and/or braille output, including:
