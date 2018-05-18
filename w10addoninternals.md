@@ -243,6 +243,17 @@ The app modules (and for one in particular, more than an app module) in question
 * Sets interface (tabexperiencehost.py) on Redstone 5: when switching between app tabs, NVDA will announce name and position of the new tab.
 * Microsoft Store (winstore_app.py): just like Settings app, status messages are announced, this time dealing with product downloads such as apps and multimedia content.
 
+#### Sets
+
+Many Windows Insiders running build 17627 and later are testing Sets, a way to group related activities together. This is done by allowing apps to display their interface elements inside Microsoft Edge tabs, so that when one tab is restored (app is run), related activities will resume alongside it. For this reason, I tend to call this "app tabs", and the name of this feature may change in the future.
+
+The commands used to work with Sets is similar to tabbed browsing commands in web browsers, except one would add the Windows key. For example, in web browsers, one can press Control+T to open a new tab, and with Sets turned on, while using one app, one can press Control+Windows+T to open a new Sets tab. Switching between app tabs can be done by pressing Control+Windows+Tab or Control+Windows+Shift+Tab, and to close an app tab (and close the app in question), press Control+Windows+W. If one knows the app tab positions, one can switch to apps quickly by pressing Control+Windows+number row keys.
+
+NVDA already supports Sets simply because it supports Microsoft Edge. However, due to ongoing developments, some workarounds and enhancements are included in the add-on. These include:
+
+* Searching for things: when searching for things from new Sets tab, wrong controller for event is fired. This resulted in search results and context menus not being announced, but luckily, search results fire element selected event when moving between items. As a result, NvDA will be able to announce results.
+* Announcing tabs: when switching between tabs, NVDA will announce name and position of the new tab. This is in response to an element selected event coming from tab entries themselves.
+
 ### Hunting for UIA implementation issues
 
 As noted above, some controls ship with odd or bad UIA implementations, and universal apps are no exception (at least for app modules that ships with the add-on). Because of this, the following app modules include workarounds for various UIA problems:
