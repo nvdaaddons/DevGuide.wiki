@@ -536,7 +536,7 @@ In this example, we'll define two scripts called "sayHello" and say"GoodBye", th
 	import ui
 	
 	def script_sayHello(self, gesture):
-		ui.message"Hello!")
+		ui.message("Hello!")
 	
 	def script_sayGoodBye(self, gesture):
 		ui.message("Good Bye!")
