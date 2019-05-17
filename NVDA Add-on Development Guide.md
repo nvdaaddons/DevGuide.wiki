@@ -362,7 +362,7 @@ You can ask NvDA to send specific keystrokes by instantiating a keyboard gesture
 	import keyboardHandler
 	
 	def sendApplicationsKey():
-		keyboardHandler.KeyboardInputGesture.fromName("kb:applications").send()
+		keyboardHandler.KeyboardInputGesture.fromName("applications").send()
 
 ### Example 5: Stop speech whenever screen content changes if dynamic content change announcement is off
 
