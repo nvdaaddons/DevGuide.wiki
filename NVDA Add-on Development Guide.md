@@ -41,7 +41,7 @@ Some of the concepts described in this document are same across different screen
 * Unlike scripting engines for some screen readers, there is no special hack involved when you wish to provide a feature that'll work in all applications.
 * Unlike scripting engines for some screen readers, you are not limited to libraries that come with screen readers; as a Python-based program, you can use any python module(s) that fits your needs. For example, a popular module used to interface with web applications is JSON (JavaScript Object Notation) module, which isn't bundled with older NVDA versions prior to 2017.3. You need to bundle external Python libraries yourself.
 
-### A special note about Windows Store version of NvDA
+### A special note about Windows Store version of NVDA
 
 As of NVDA 2018.1, foundation has been laid to let NVDA run as a Windows Store application. Once the Windows Store version of NVDA is published to Microsoft Store, users running Windows 10 can go to Store and obtain NVDA. However, there are restrictions that comes with this version of NVDA, notably add-ons cannot run in this environment. Thus, if you need to run or write NVDA add-ons, you need to use the classic desktop version of NVDA, available from nvaccess.org website.
 
@@ -289,9 +289,9 @@ The following lists available NVDA core modules and some useful methods and clas
 * Keyboard input (keyboardHandler.py): Supports entering commands from the keyboard.
 * Logging facility (logHandler.py): Allows a module to write logs to be viewed by a developer or a user via Log Viewer. It includes the following class:
 	* `logHandler.Log`: The class which implements logging facility.
-* Math content presentation (MathPress packages): allows NVDA to recognize and interact with various math content and markup. NvDA ships with MathML support package and support for Math Player is included in 2015.2 or later.
+* Math content presentation (MathPress packages): allows NVDA to recognize and interact with various math content and markup. NVDA ships with MathML support package and support for Math Player is included in 2015.2 or later.
 * Mouse support (mouseHandler.py): Supports mouse commands.
-* NVDA objects collection (NVDAObjects): A collection of NVDA objects or controls used in many applications and standards such as UIA (User Interface Automation). Some objects require special actions to be performed, and these are specified in behaviors module in NvDA objects package. Some of the common ones include:
+* NVDA objects collection (NVDAObjects): A collection of NVDA objects or controls used in many applications and standards such as UIA (User Interface Automation). Some objects require special actions to be performed, and these are specified in behaviors module in NVDA objects package. Some of the common ones include:
 	* `NVDAObjects.NVDAObject`: the base class for NVDA objects that define events, properties and so on.
 	* `NVDAObjects.IAccessible`: a collection of MSAA/IAccessible objects, such as working with SysListView32 list views and others.
 	* `NVDAObjects.JAB`: a collection of classes used when interfacing with Java applications and Java Access Bridge.
@@ -357,7 +357,7 @@ In UI Automation, automation ID is used to identify different screen elements. T
 
 ### Example 4: Send keystrokes
 
-You can ask NvDA to send specific keystrokes by instantiating a keyboard gesture object.
+You can ask NVDA to send specific keystrokes by instantiating a keyboard gesture object.
 
 	import keyboardHandler
 	
@@ -678,7 +678,7 @@ Finally, you can ask NVDA to perform some routines while the add-on is loading o
 * For app modules:
 	def __init__(self, *args, **kwargs):
 		super(AppModule, self).__init__(*args, **kwargs)
-		# What NvDA should do when the app module loads.
+		# What NVDA should do when the app module loads.
 
 * For terminating, regardless of the add-on type:
 	def terminate(self):
@@ -749,7 +749,7 @@ One way to fix this is using threads (separate, independent  operations in a pro
 
 Q. I would like to port a module written in Python 3 syntax for use as an NVDA add-on.
 
-This cannot be done easily. One handy module for this purpose is six, which allows running Python 2 and 3 code. NvDA itself uses Python 2, and work is under way to transition to Python 3.
+This cannot be done easily. One handy module for this purpose is six, which allows running Python 2 and 3 code. NVDA itself uses Python 2, and work is under way to transition to Python 3.
 
 Q. My add-on uses GUI facility, and after installing NVDA 2018.3, I get errors related to wxPython.
 
@@ -960,7 +960,7 @@ Where appName is the app module you wish to extend. For example, if you wish to 
 
 ## Drivers
 
-A driver allows a software such as NvDA to communicate with hardware or use functionality provided by another software. Typically, when people speak of drivers, they usually refer to a program installed on a computer that allows software to communicate with a specific hardware, such as video cards, keyboards and so on.
+A driver allows a software such as NVDA to communicate with hardware or use functionality provided by another software. Typically, when people speak of drivers, they usually refer to a program installed on a computer that allows software to communicate with a specific hardware, such as video cards, keyboards and so on.
 
 In NVDA, drivers refer to modules that NVDA can use to communicate with a speech synthesizer or a braille display. For instance, you can write a braille display driver that sends braille output to your braille display, or ask your synthesizer to switch languages and provide configurable settings.
 
