@@ -309,7 +309,7 @@ The following lists available NVDA core modules and some useful methods and clas
 	* `tones.beep(pitch in hertz, duration in milliseconds, left channel volume, right channel volume)`: Plays a tone of specified pitch for specified duration. The first two arguments are mandatory, while the other two are optional.
 * User interface messages (ui.py): Includes various functions for speech and/or braille output, including:
 	* `ui.message(message to be spoken/brailled)`: Speaks or brailles the message. This should be a string surrounded by quotes.
-	* `ui.browsableMessage(message to be shown, HTML or not)`: displays some text on a web browser window. If you want to use HTML markup, set isHTML argument to True.
+	* `ui.browseableMessage(message to be shown, HTML or not)`: displays some text on a web browser window. If you want to use HTML markup, set isHTML argument to True.
 * UIA support (UIAHandler.py, UIA objects): Used for supporting UIA (User Interface Automation) controls (Windows 7 and later).
 * Virtual buffers (virtualBuffers): Handles virtual buffer documents such as web sites.
 * Windows API wrappers: the following modules are thin wrappers around Windows API libraries. You can use the below modules or call Windows API directly via ctypes.windll.dllname (e.g. ctypes.windll.user32):
@@ -338,7 +338,7 @@ In NVDA 2015.2 and later, it became possible to display a message on a browse mo
 
 	import ui
 	
-	ui.browsableMessage("Hello World!", isHtml=False)
+	ui.browseableMessage("Hello World!", isHtml=False)
 
 The isHtml flag tells NVDA to treat the message as an HTML text.
 
@@ -353,7 +353,7 @@ In UI Automation, automation ID is used to identify different screen elements. T
 		obj = api.getFocusObject()
 		if isinstance(obj, UIA):
 			UIAElement = obj.UIAElement
-			ui.browsableMessage(UIAElement.cachedAutomationId, isHtml=True)
+			ui.browseableMessage(UIAElement.cachedAutomationId, isHtml=True)
 
 ### Example 4: Send keystrokes
 
