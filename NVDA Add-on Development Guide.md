@@ -396,7 +396,7 @@ An object is an instance of a class - that is, a class coming to life while a pr
 
 In NVDA, an object is representation of a control or parts of a program. This includes buttons, check boxes, edit fields, toolbars, sliders and even the application window. These are organized into hierarchies, or parent-child relationship where an object may contain child objects - for example, a list object in Windows Explorer may contain one or more list items, and the parent of this list might be the Windows Explorer window. The object that you're examining right now is termed "navigator object."
 
-The NVDA objects (or simply called objects) contains a number of useful properties or atributes. These include the object's name, its value (checked, text of the edit window, etc.), role (check box, window, embedded object, etc., location (screen coordinates) and more. NVDA objects also contain useful methods for manipulating them, such as changing the value of the object, reacting to events for the object (gains focus, value has changed, etc.) and so on.
+The NVDA objects (or simply called objects) contains a number of useful properties or attributes. These include the object's name, its value (checked, text of the edit window, etc.), role (check box, window, embedded object, etc., location (screen coordinates) and more. NVDA objects also contain useful methods for manipulating them, such as changing the value of the object, reacting to events for the object (gains focus, value has changed, etc.) and so on.
 
 In many situations, an NVDA object may belong to a class of related objects. For each object classes, NVDA provides ways of handling them. These classes include IAccessible, JAB, UIA and so forth. These classes and behaviors for each class of objects is defined in NVDAObjects directory in the NVDA source code, and to use them in your add-on, import the appropriate object class handler for the object you're using (e.g. if you're working with an IAccessible object, import NVDAObjects.IAccessible.).
 
@@ -478,13 +478,13 @@ NVDA provides two methods for creating or manipulating specialist, or overlay ob
 * `event_NVDAObject_init(self, object we're dealing with)`: If you wish to override certain attributes of a control such as its role or label (name), you can use this method to ask NVDA to take your "input" into account when meeting objects for the first time (or initialized). For instance, if the control has the window class name of TForm (seen on many Delphi applications), you can ask NVDA to treat this control as a standard window by assigning obj.role = ROLE_WINDOW (see control types dictionary for list of available roles).
 * `chooseNVDAObjectOverlayClasses(self, object, list of classes)`: This allows NVDA to use your own logic when dealing with certain objects. For example, this is useful if you wish to assign custom gestures for certain parts of a program in your app module (in fact, many app modules creates objects to deal with certain parts of a program, then uses chooseNVDAObjectOverlayClasses to select the correct object when certain conditions are met). These custom objects must be based on a solid object that we wish to deal with (mostly IAccessible is enough, thus most overlay objects inherit from, or is the child or specialist class of IAccessible objects). In certain situations, you can use this method to drop a property from an object, such as telling NVDA to not treat this object as a progress bar by removing progress bar behavior from this object.
 
-Note that in case of the second method, the class(s) with the given name must be present in the file, which is/are inherited from a known base object (in Python, the syntax for the inheritence is `childClass(baseClass)`, and is usually read as, "this child class inherits from this base class". We'll see code like this later).
+Note that in case of the second method, the class(s) with the given name must be present in the file, which is/are inherited from a known base object (in Python, the syntax for the inheritance is `childClass(baseClass)`, and is usually read as, "this child class inherits from this base class". We'll see code like this later).
 
 ### Examples of overlay classes and modified roles
 
 Below examples illustrate the uses of the two overlay and attribute modification methods we've discussed above:
 
-An example of the first case: modifying an atribute.
+An example of the first case: modifying an attribute.
 
 	# Reassign some Delphi forms as window.
 	from controlTypes import ROLE_WINDOW
@@ -525,7 +525,7 @@ Another way to bind scripts is via runtime insertion. This is done by creating a
 
 For most scripts, you don't have to worry about sending the command to the application. However, in case the script performs additional tasks while sending the key to the active application, you can use `gesture.send()` to send the command first before performing additional work.
 
-In a similar manner to scripts, the UI module allows you to say or braille what your add-on is doing. This is done by using `ui.message(something to say)` where `something to say` is replaced by a string for NVDA to say. Alternativley, you can call speech and braille handler methods directly if you want speech to say one thing and the braille display to show something else. We'll not go over `ui.message` here (you'll see examples of those), but what's more important is scripts, so we'll focus on that in this section.
+In a similar manner to scripts, the UI module allows you to say or braille what your add-on is doing. This is done by using `ui.message(something to say)` where `something to say` is replaced by a string for NVDA to say. Alternatively, you can call speech and braille handler methods directly if you want speech to say one thing and the braille display to show something else. We'll not go over `ui.message` here (you'll see examples of those), but what's more important is scripts, so we'll focus on that in this section.
 
 As of time of writing, NVDA supports input from the keyboard, braille displays with or without braille keyboard and touchscreens. These input types have a corresponding gesture prefix (kb for keyboard, br for braille and ts for touchscreen) which identifies the type of gesture. Output can be sent via speech and/or braille.
 
@@ -618,7 +618,7 @@ For object events, use:
 	def event_eventName(self):
 		# Event routine.
 
-In fact, we have met an actual "event" before: `event_NVDAObject-Init`. This is a special event (one of many events defined in NVDA) fired when NVDA meets a new object and initializes it according to your input (see the section on overriding object properties for more information). Let's meet other events you may see while wriring your add-on.
+In fact, we have met an actual "event" before: `event_NVDAObject-Init`. This is a special event (one of many events defined in NVDA) fired when NVDA meets a new object and initializes it according to your input (see the section on overriding object properties for more information). Let's meet other events you may see while writing your add-on.
 
 ### Example 4: Announcing the changed name of a control
 
@@ -704,7 +704,7 @@ Over the years, the NVDA community built a number of powerful add-ons for NVDA u
 Here are a few things you should do and not do throughout add-on development:
 
 1. Do talk with users: it is important to remember that your add-ons will be used by NVDA users around the world, so it is important to keep in touch with your users to gather bug reports and suggestions.
-2. Do ask for help if needed: If you're stuck, you can ask other add-on writers anytime for solutions or tips, or if you need to, ask for colaboration from other add-on developers.
+2. Do ask for help if needed: If you're stuck, you can ask other add-on writers anytime for solutions or tips, or if you need to, ask for collaboration from other add-on developers.
 3. Do test your add-on on more than one computer: sometimes, a bug in one computer may help you solve problems on your add-on on your computer later.
 4. Don't use fancy code without understanding your intentions: a typo or forgotten indentation can become troublesome when you debug an add-on.
 5. Do keep up to date with NVDA core changes: sometimes, you may find that your add-on might not work due to NVDA core code changes. Be sure to read "changes for developers" section in NVDA's What's New document to keep up to date with code changes that may affect your add-on.
@@ -790,7 +790,7 @@ Since global plugins are Python files, you can use the full power of python in y
 
 ### The global plugin code
 
-As shown earlier, the procedure for writing global plugins is same as writing any Python program, except that you import globalPluginHandler and put your add-on code in a class called `GlobalPlugin` which inherits from `globalPluginHandler.GlobalPlugin` (see the example in the firse intro chapter). If you need to use third-party modules, you need to place the package in the same folder as the global plugin file and import the external module(s). Then define objects (usually overlay objects), methods and so on in your code.
+As shown earlier, the procedure for writing global plugins is same as writing any Python program, except that you import globalPluginHandler and put your add-on code in a class called `GlobalPlugin` which inherits from `globalPluginHandler.GlobalPlugin` (see the example in the first intro chapter). If you need to use third-party modules, you need to place the package in the same folder as the global plugin file and import the external module(s). Then define objects (usually overlay objects), methods and so on in your code.
 
 ### When to write or not write global plugins
 
@@ -989,7 +989,7 @@ For braille displays:
 
 * Before writing a driver, make sure you have the needed software and/or hardware.
 * Be sure to study protocols and API's used by a speech synthesizer or a braille display (this is more so for braille displays which may implement different protocols).
-* Make sure you know how to communicate with your equipment or software - ports, USB ID's, Bluetooth addresses, serial port settings, DLL's and so on.
+* Make sure you know how to communicate with your equipment or software - ports, USB IDs, Bluetooth addresses, serial port settings, DLLs and so on.
 * Work with another person who happens to use the equipment or software you are writing driver(s) for.
 
 ### Typical driver development steps
@@ -1057,14 +1057,14 @@ The below list summarizes concepts all add-on developers will need to know when 
 * API: a set of documentation and code samples used to let a program or hardware interface with other software or hardware.
 * Base class: a class that provides base methods, attributes and properties for other objects to inherit and extend. Synonymous with superclass and parent class.
 * Child class: a class that derives its power from one or more base classes.
-* Class: definition of objects, including methods, attributes and expected behaviors. All Python classes and attributes are public; they can "ecome private" through use of naming conventions such as prefixing a variable name with underscores (_).
+* Class: definition of objects, including methods, attributes and expected behaviors. All Python classes and attributes are public; they can "become private" through use of naming conventions such as prefixing a variable name with underscores (_).
 * Code block: collection of code.
 * Compiling: translating a high-level programming language into a low-level language suitable for machine execution.
 * Event-driven programming: a programming paradigm based on following, reacting to and handling events.
 * Exception: one or more runtime circumstances that prevents normal operation of a program such as being denied access to a resource, name usage problem in code and other cases.
 * GUI: Graphical User Interface.
 * Handle: an opaque reference to a resource such as a file, TCP socket, window and so on.
-* Has versus is relationship: former refering to attributes of a single class, the latter refering to inherited classes.
+* Has versus is relationship: former referring to attributes of a single class, the latter referring to inherited classes.
 * Indentation-based syntax: use of indentations such as tabs to denote code blocks.
 * Inheritance: ability for one or more parent classes to provide base methods and attributes for child classes to override or extend as the need arises.
 * Interpreting: running a program written in a high-level language without compiling it first.
@@ -1092,7 +1092,7 @@ The following table compares various add-on types and when to use them.
 | Include custom settings | Yes | Yes | Speech synthesizers only |
 | Can patch NVDA functions, classes and modules at will | Yes | Not advised | No |
 | Subject to configuration profile switches | No | Yes | Yes |
-| Can call external libraries written in C and other languages and bundled as DLL's | Yes | Yes | Yes |
+| Can call external libraries written in C and other languages and bundled as DLLs | Yes | Yes | Yes |
 
 ### Appendix D: notes and references for scripters of other screen readers
 
@@ -1122,7 +1122,7 @@ If you write scripts for screen readers such as JAWS for Windows or Window-Eyes,
 | Length of a text field with easily retrievable value | len(obj.value) | This works if the value of the field can be found. |
 | Is a checkbox checked | controlTypes.STATE_CHECKED in obj.states | obj.states is a set. First, verify that the role is a checkbox. |
 | How many items are in a list | someList.childCount | Provided that the list provides correct underlying implementation to obtain item count. |
-| Where the object is located on screen | obj.location | This returns a tuple of four elements, namely x and y coordinates of the top-left corner of the object, as well as length and width. For example, on the Shelel (desktop) object with screne resolution of 1920 by 1080 pixels, the return value will be (0, 0, 1920, 1080. |
+| Where the object is located on screen | obj.location | This returns a tuple of four elements, namely x and y coordinates of the top-left corner of the object, as well as length and width. For example, on the Shelel (desktop) object with screen resolution of 1920 by 1080 pixels, the return value will be (0, 0, 1920, 1080. |
 | Is this an MSAA control | isinstance(obj, NVDAObjects.IAccessible.IAccessible) | A typical implementation is to import IAccessible from NVDAObjects.IAccessible and doing isinstance(obj, IAccessible). |
 | Position of a MSAA list item | item.IAccessibleChildID | Provided that this is properly implemented. The default for controls other than list items, treeview items and what not is 0. |
 | I need to work with IAccessible object methods directly | obj.IAccessibleObject.method | First, find out how to use the given MSAA method for a control, then retrieve the IAccessible object itself and call the needed method. |
@@ -1134,7 +1134,7 @@ If you write scripts for screen readers such as JAWS for Windows or Window-Eyes,
 | Send keystrokes | gesture.send() | This is to be called from a script with the desired keystroke bound to it. |
 | Handling multiple presses of a keystroke | scriptHandler.getLastScriptRepeatCount() | 0 means the command was pressed once. |
 | I want to assign Control+Alt+number row to a script | In initOverlayClass(self): for key in range(10): self.bindGesture("control+alt+%s"%(key), "somescript") | For Python 2, use xrange instead. For ease of readability, indent each statement on separate lines. |
-| providing input help message | script_somescript.__doc__ | Effectivley, a script's docstring is treated as its input help message. |
+| providing input help message | script_somescript.__doc__ | Effectively, a script's docstring is treated as its input help message. |
 | Handle name changes | event_nameChange(self, obj, nextHandler) | The body should consist of what should be done, ending with a call -to nextHandler() function. |
 | Live region change announcements | event_liveRegionChange(self, obj, nextHandler) | By default, new text will be spoken and/or brailled. |
 | Instantly transform a window into a dialog | In chooseNVDAObjectOverlayClasses(self, obj, clsList): if you found the window you want: clsList.insert(0, NVDAObjects.Behaviors.Dialog) | Be sure to identify this window that is really a dialog. If done correctly, contents of this "dialog" will be announced automatically. |
