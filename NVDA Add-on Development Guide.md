@@ -1,6 +1,9 @@
+# NVDA Add-on Development Guide
+
+Latest version: April 2019 for NVDA 2019.1
+
 [//]: # (Start of TOC)
 **TABLE OF CONTENTS**
-- <a href="#user-content-nvda-add-on-development-guide">NVDA Add-on Development Guide</a>
   - <a href="#user-content-authors,-contributions,-and-copyright">Authors, Contributions, and Copyright</a>
   - <a href="#user-content-introduction">Introduction</a>
   - <a href="#user-content-audience">Audience</a>
@@ -86,9 +89,6 @@
 
 ---
 [//]: # (End of TOC)
-# NVDA Add-on Development Guide
-
-Latest version: April 2019 for NVDA 2019.1
 
 ## Authors, Contributions, and Copyright
 
