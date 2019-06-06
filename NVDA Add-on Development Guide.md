@@ -6,7 +6,10 @@ Latest version: April 2019 for NVDA 2019.1
 
 [//]: # (Place this line where you want the table of contents to start)
 [Table Of Contents]: <#user-content-table-of-contents> (TOC)
+
 # **TABLE OF CONTENTS**
+
+*A note to screen reader users:* to return to this table of contents, use your heading level 1 browse mode command in the reverse direction.
 
 - <a href="#user-content-authors-contributions-and-copyright">Authors, Contributions, and Copyright</a>
 - <a href="#user-content-introduction">Introduction</a>
