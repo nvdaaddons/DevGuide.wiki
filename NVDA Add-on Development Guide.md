@@ -2,6 +2,99 @@
 
 Latest version: April 2019 for NVDA 2019.1
 
+---
+
+[//]: # (Place this line where you want the table of contents to start)
+[Table Of Contents]: <#user-content-table-of-contents> (TOC)
+# **TABLE OF CONTENTS**
+
+- <a href="#user-content-authors-contributions-and-copyright">Authors, Contributions, and Copyright</a>
+- <a href="#user-content-introduction">Introduction</a>
+- <a href="#user-content-audience">Audience</a>
+  - <a href="#user-content-special-note-on-python-version">Special note on Python version</a>
+  - <a href="#user-content-a-special-note-for-scripters-of-other-screen-readers">A special note for scripters of other screen readers</a>
+  - <a href="#user-content-a-special-note-about-windows-store-version-of-nvda">A special note about Windows Store version of NVDA</a>
+  - <a href="#user-content-a-very-important-note-about-migrating-custom-extension-code-to-development-scratchpad">A very important note about migrating custom extension code to development scratchpad</a>
+- <a href="#user-content-what-are-add-ons">What are Add-ons?</a>
+  - <a href="#user-content-add-on-module-types">Add-on Module Types</a>
+  - <a href="#user-content-installing-nvda-add-ons">Installing NVDA Add-ons</a>
+- <a href="#user-content-setting-up-the-add-on-development-environment">Setting up the add-on development environment</a>
+  - <a href="#user-content-meet-system-requirements">Meet System requirements</a>
+  - <a href="#user-content-add-on-development-folder-structure">Add-on Development Folder Structure</a>
+  - <a href="#user-content-add-on-folder-structure">Add-on folder structure</a>
+  - <a href="#user-content-packaging-add-ons">Packaging add-ons</a>
+- <a href="#user-content-getting-started-hands-on-examples">Getting started: Hands-on examples</a>
+  - <a href="#user-content-how-add-on-code-is-organized">How add-on code is organized</a>
+  - <a href="#user-content-running-your-add-on-in-this-example-chapter">Running your add-on in this example chapter</a>
+  - <a href="#user-content-example-1-hear-a-tone-when-pressing-nvdaa">Example 1: Hear a tone when pressing NVDA+A</a>
+  - <a href="#user-content-example-1-code-explanation">Example 1 code explanation</a>
+  - <a href="#user-content-i-dont-understand-those-above-terms">I don't understand those above terms</a>
+  - <a href="#user-content-example-2-generate-a-tone-when-switching-to-notepad">Example 2: Generate a tone when switching to Notepad</a>
+  - <a href="#user-content-example-2-code-explanation">Example 2 code explanation</a>
+  - <a href="#user-content-more-new-terms-please">More new terms please</a>
+  - <a href="#user-content-a-few-tips-for-beginners">A few tips for beginners</a>
+- <a href="#user-content-useful-modules-from-nvda-core">Useful modules from NVDA core</a>
+  - <a href="#user-content-list-of-useful-nvda-core-modules-and-methods">List of useful NVDA core modules and methods</a>
+  - <a href="#user-content-example-1-am-i-on-the-right-app-where-the-focus-is-located">Example 1: am I on the right app where the focus is located?</a>
+  - <a href="#user-content-example-2-display-a-message-on-a-browse-mode-document">Example 2: Display a message on a browse mode document</a>
+  - <a href="#user-content-example-3-announce-the-automation-id-of-a-uia-object">Example 3: Announce the automation ID of a UIA object</a>
+  - <a href="#user-content-example-4-send-keystrokes">Example 4: Send keystrokes</a>
+  - <a href="#user-content-example-5-stop-speech-whenever-screen-content-changes-if-dynamic-content-change-announcement-is-off">Example 5: Stop speech whenever screen content changes if dynamic content change announcement is off</a>
+- <a href="#user-content-add-on-module-components-and-development-tips">Add-on module components and development tips</a>
+  - <a href="#user-content-working-with-objects-on-screen">Working with objects on screen</a>
+  - <a href="#user-content-examining-object-hierarchy">Examining object hierarchy</a>
+  - <a href="#user-content-focus-vs-navigator-object">Focus vs. navigator object</a>
+  - <a href="#user-content-other-useful-object-related-goodies">Other useful object-related goodies</a>
+  - <a href="#user-content-example-1-finding-the-value-of-a-slider-in-a-program">Example 1: Finding the value of a slider in a program</a>
+  - <a href="#user-content-specialist-objects-and-overriding-object-properties-at-runtime">Specialist objects and overriding object properties at runtime</a>
+  - <a href="#user-content-examples-of-overlay-classes-and-modified-roles">Examples of overlay classes and modified roles</a>
+  - <a href="#user-content-input-and-output-scripts-and-ui-messages">Input and output: scripts and UI messages</a>
+  - <a href="#user-content-example-2-a-basic-script-dictionary-and-message-output">Example 2: A basic script dictionary and message output</a>
+  - <a href="#user-content-example-3-scripts-for-specific-objects">Example 3: Scripts for specific objects</a>
+  - <a href="#user-content-script-lookup-order-and-command-conflicts">Script lookup order and command conflicts</a>
+  - <a href="#user-content-few-other-remarks-on-scripts">Few other remarks on scripts</a>
+  - <a href="#user-content-events">Events</a>
+  - <a href="#user-content-example-4-announcing-the-changed-name-of-a-control">Example 4: Announcing the changed name of a control</a>
+  - <a href="#user-content-list-of-possible-events">List of possible events</a>
+  - <a href="#user-content-events-within-objects">Events within objects</a>
+  - <a href="#user-content-other-components">Other components</a>
+  - <a href="#user-content-lets-build-an-add-on">Let's build an add-on</a>
+  - <a href="#user-content-add-on-planning-and-development-tips">Add-on planning and development tips</a>
+  - <a href="#user-content-dos-and-donts">Do's and don'ts</a>
+  - <a href="#user-content-frequently-asked-questions-about-add-on-components-and-development">Frequently Asked Questions about add-on components and development</a>
+- <a href="#user-content-introduction-to-global-plugins">Introduction to global plugins</a>
+  - <a href="#user-content-typical-development-plan-for-global-plugins">Typical development plan for global plugins</a>
+  - <a href="#user-content-the-global-plugin-code">The global plugin code</a>
+  - <a href="#user-content-when-to-write-or-not-write-global-plugins">When to write or not write global plugins</a>
+  - <a href="#user-content-few-more-things-to-remember-about-global-plugins">Few more things to remember about global plugins</a>
+  - <a href="#user-content-example-1-writing-computer-braille-using-qwerty-keyboard">Example 1: Writing computer braille using QWERTY keyboard</a>
+  - <a href="#user-content-exercises">Exercises</a>
+- <a href="#user-content-introduction-to-app-modules">Introduction to app modules</a>
+  - <a href="#user-content-differences-between-app-modules-and-global-plugins">Differences between app modules and global plugins</a>
+  - <a href="#user-content-app-module-development-process-and-strategies">App module development process and strategies</a>
+  - <a href="#user-content-example-2-simple-app-module-in-notepad">Example 2: Simple app module in Notepad</a>
+  - <a href="#user-content-example-3-silencing-nvda-in-openbook">Example 3: Silencing NVDA in Openbook</a>
+  - <a href="#user-content-example-4-announcing-control-property-changes-while-using-another-app">Example 4: Announcing control property changes while using another app</a>
+  - <a href="#user-content-useful-app-module-properties-and-methods">Useful app module properties and methods</a>
+  - <a href="#user-content-other-remarks-on-app-modules">Other remarks on app modules</a>
+- <a href="#user-content-drivers">Drivers</a>
+  - <a href="#user-content-driver-components">Driver components</a>
+  - <a href="#user-content-few-important-things-to-remember-before-during-and-after-driver-development">Few important things to remember before, during and after driver development</a>
+  - <a href="#user-content-typical-driver-development-steps">Typical driver development steps</a>
+- <a href="#user-content-sharing-your-add-on-and-experience-with-others">Sharing your add-on and experience with others</a>
+  - <a href="#user-content-the-nvda-add-ons-list">The NVDA Add-ons list</a>
+  - <a href="#user-content-the-nvda-community-add-ons-web-site-and-code-repository">The NVDA Community Add-ons web site and code repository</a>
+- <a href="#user-content-miscellaneous-information">Miscellaneous information</a>
+- <a href="#user-content-appendicies">Appendicies</a>
+  - <a href="#user-content-appendix-a-add-on-terms-dictionary">Appendix A: add-on terms dictionary</a>
+  - <a href="#user-content-appendix-b-programming-and-python-concepts-every-add-on-developer-needs-to-know">Appendix B: Programming and Python concepts every add-on developer needs to know</a>
+  - <a href="#user-content-appendix-c-add-on-type-comparison">Appendix C: Add-on type comparison</a>
+  - <a href="#user-content-appendix-d-notes-and-references-for-scripters-of-other-screen-readers">Appendix D: notes and references for scripters of other screen readers</a>
+
+---
+
+[//]: # (End of TOC)
+
 ## Authors, Contributions, and Copyright
 
 This guide was originally written by Joseph Lee, and is shaped by the NVDA user and developer community. We welcome your feedback and contributions.
