@@ -2,6 +2,7 @@
 [1]: https://github.com/nvaccess/nvda
 [2]: https://www.nvaccess.org/files/nvda/documentation/developerGuide.html
 [3]: https://bitbucket.org/nvdaaddonteam/addontemplate/get/master.zip
+[Python Console]: <https://www.nvaccess.org/files/nvda/documentation/developerGuide.html#PythonConsole> (NVDA Developer Guide: The Python Console)
 [4]: http://www.zlotowicz.pl/nvda/winapi.mdwn
 [5]: https://addons.nvda-project.org
 [6]: https://www.git-scm.com/josephsl/stationPlaylist
@@ -52,6 +53,7 @@ Latest version: April 2019 for NVDA 2019.1
   - <a href="#user-content-example-4-send-keystrokes">Example 4: Send keystrokes</a>
   - <a href="#user-content-example-5-stop-speech-whenever-screen-content-changes-if-dynamic-content-change-announcement-is-off">Example 5: Stop speech whenever screen content changes if dynamic content change announcement is off</a>
 - <a href="#user-content-add-on-module-components-and-development-tips">Add-on module components and development tips</a>
+  - <a href="#user-content-the-python-console">The Python Console</a>
   - <a href="#user-content-working-with-objects-on-screen">Working with objects on screen</a>
   - <a href="#user-content-examining-object-hierarchy">Examining object hierarchy</a>
   - <a href="#user-content-focus-vs-navigator-object">Focus vs. navigator object</a>
@@ -494,6 +496,11 @@ Note that the NVDA core development guide introduces the below concepts. This ch
 
 Note for scripters of other screen readers: you might be familiar with some of the concepts introduced in this section. Please read this section if you want a better understanding of how some of them are used in NVDA.
 
+### The Python Console
+
+This guide sometimes suggests that you use the [Python Console]. The console is a feature of NVDA which can be very useful to developers. It is described in more detail in chapter 5 of the [NVDA Developer Guide][2].
+You can activate it by going to the NVDA Tools menu, or by pressing NVDA+control+z.
+
 ### Working with objects on screen
 
 An object is an instance of a class - that is, a class coming to life while a program is running. For example, if a class called button has been defined, the button on a screen is the object of this button class.
@@ -511,7 +518,7 @@ Two of these object classes merit special mention: virtual buffers and tree inte
 There are a number of ways which you can use to see the hierarchy of an object for a given program:
 
 1. Using object navigation commands (NVDA+Numpad 2/4/5/6/8) with simple review mode turned off.
-2. Using Python Console, use obj.next/previous/parent/firstChild/lastChild attributes. If you want to see all available properties, from Python Console, type dir(obj).
+2. Using [Python Console], use obj.next/previous/parent/firstChild/lastChild attributes. If you want to see all available properties, from Python Console, type dir(obj).
 
 If you wish to see a more detailed description about the navigator object, while the navigator object is located at the object you're interested in, press NVDA+F1 to launch log viewer and examine the developer info shown. The root of all objects in Windows is the desktop, or shell object.
 
@@ -528,7 +535,7 @@ In your add-on, to fetch the object with focus, write `someObj = api.getFocusObj
 Here are some other methods which works with NVDA objects, all located in api.py module:
 
 * If you wish to obtain the foreground object (useful if you wish to look at some child object of the foreground window), use `obj = api.getForegroundObject()`. The name of the foreground object, usually the top-level window of an application is treated as a title by NVDA and can be obtained by pressing NVDA+T.
-* From Python Console, to see the number of child objects that an object contains (for instance, the children, or widgets of a foreground window), type `obj.childCount`. The value 0 means that there are no more child objects.
+* From [Python Console], to see the number of child objects that an object contains (for instance, the children, or widgets of a foreground window), type `obj.childCount`. The value 0 means that there are no more child objects.
 * To set some object as the new focus or navigator object, use `api.setFocusObject(obj)` or `api.setNavigatorObject(obj)`. These do not change what Windows views as focused object, as these change what NVDA thinks is the focus and navigator object.
 * You can fetch various properties of an object by specifying obj.property where property is the attribute you wish to see (e.g. obj.value). Common properties include name, value, states, role, app module, window class name and so on.
 
@@ -1045,7 +1052,7 @@ Once defined, even if focused in another app, new messages (values) will be anno
 * is64BitProcess: if true, the app is a 64-bit process (only true if you're using a 64-bit app under 64-bit Windows versions).
 * dumpOnCrash: if you are debugging apps that crashes often, you can call this function to let NVDA save a crash dump of this app in the temp files directory so you can retrieve it later.
 
-And other properties. Type dir(obj.appModule) from Python Console for the complete list.
+And other properties. Type dir(obj.appModule) from [Python Console] for the complete list.
 
 ### Other remarks on app modules
 
