@@ -1,3 +1,11 @@
+[//]: # (Links for use elsewhere in the document)
+[1]: https://github.com/nvaccess/nvda
+[2]: https://www.nvaccess.org/files/nvda/documentation/developerGuide.html
+[3]: https://bitbucket.org/nvdaaddonteam/addontemplate/get/master.zip
+[4]: http://www.zlotowicz.pl/nvda/winapi.mdwn
+[5]: https://addons.nvda-project.org
+[6]: https://www.git-scm.com/josephsl/stationPlaylist
+
 # NVDA Add-on Development Guide
 
 Latest version: April 2019 for NVDA 2019.1
@@ -1272,9 +1280,3 @@ If you write scripts for screen readers such as JAWS for Windows or Window-Eyes,
 | I wish to bring a feature from another screen reader to NVDA | Justify why and plan accordingly | |
 | I want to contribute features of my add-on to NVDA screen reader | Send in a pull request and prepare to answer questions from reviewers | Sometimes, a feature or two from an add-on do land in NVDA screen reader but after going through pull request review process. For more information, see NV Access's contributing guidelines. |
 
-[1]: https://github.com/nvaccess/nvda
-[2]: https://www.nvaccess.org/files/nvda/documentation/developerGuide.html
-[3]: https://bitbucket.org/nvdaaddonteam/addontemplate/get/master.zip
-[4]: http://www.zlotowicz.pl/nvda/winapi.mdwn
-[5]: https://addons.nvda-project.org
-[6]: https://www.git-scm.com/josephsl/stationPlaylist
