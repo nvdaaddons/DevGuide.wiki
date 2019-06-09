@@ -1,12 +1,13 @@
 [//]: # (Links for use elsewhere in the document)
+[Git]: https://www.git-scm.com
+[GitHub]: https://www.github.com/
 [NVDA GitHub page]: https://github.com/nvaccess/nvda
 [NVDA Developer Guide]: https://www.nvaccess.org/files/nvda/documentation/developerGuide.html
+[Design Overview]: https://github.com/nvaccess/nvda/wiki/DesignOverview
+[NVDA Community Add-ons web site]: https://addons.nvda-project.org
 [add-on template]: https://bitbucket.org/nvdaaddonteam/addontemplate/get/master.zip
 [Python Console]: <https://www.nvaccess.org/files/nvda/documentation/developerGuide.html#PythonConsole> (Python Console in NVDA Developer Guide)
 [Using Win32 API]: http://www.zlotowicz.pl/nvda/winapi.mdwn (Using Win32 API in your add-on)
-[NVDA Community Add-ons web site]: https://addons.nvda-project.org
-[Git]: https://www.git-scm.com
-[GitHub]: https://www.github.com/
 
 # NVDA Add-on Development Guide
 
@@ -49,7 +50,7 @@ Latest version: April 2019 for NVDA 2019.1
 - <a href="#user-content-useful-modules-from-nvda-core">Useful modules from NVDA core</a>
   - <a href="#user-content-list-of-useful-nvda-core-modules-and-methods">List of useful NVDA core modules and methods</a>
   - <a href="#user-content-example-1-am-i-on-the-right-app-where-the-focus-is-located">Example 1: am I on the right app where the focus is located?</a>
-  - <a href="#user-content-example-2-display-a-message-on-a-browse-mode-document">Example 2: Display a message on a browse mode document</a>
+  - <a href="#user-content-example-2-display-a-message-in-a-browse-mode-document">Example 2: Display a message in a browse mode document</a>
   - <a href="#user-content-example-3-announce-the-automation-id-of-a-uia-object">Example 3: Announce the automation ID of a UIA object</a>
   - <a href="#user-content-example-4-send-keystrokes">Example 4: Send keystrokes</a>
   - <a href="#user-content-example-5-stop-speech-whenever-screen-content-changes-if-dynamic-content-change-announcement-is-off">Example 5: Stop speech whenever screen content changes if dynamic content change announcement is off</a>
@@ -66,7 +67,7 @@ Latest version: April 2019 for NVDA 2019.1
   - <a href="#user-content-example-2-a-basic-script-dictionary-and-message-output">Example 2: A basic script dictionary and message output</a>
   - <a href="#user-content-example-3-scripts-for-specific-objects">Example 3: Scripts for specific objects</a>
   - <a href="#user-content-script-lookup-order-and-command-conflicts">Script lookup order and command conflicts</a>
-  - <a href="#user-content-few-other-remarks-on-scripts">Few other remarks on scripts</a>
+  - <a href="#user-content-a-few-other-remarks-on-scripts">A few other remarks on scripts</a>
   - <a href="#user-content-events">Events</a>
   - <a href="#user-content-example-4-announcing-the-changed-name-of-a-control">Example 4: Announcing the changed name of a control</a>
   - <a href="#user-content-list-of-possible-events">List of possible events</a>
@@ -132,7 +133,7 @@ This guide is designed for:
 * People familiar with programming languages other than Python.
 * Developers of scripts for other screen readers.
 
-If you are new to NVDA add-on or core development, we recommend that you get to know Python first, as it gives the necessary programming background for understanding the rest of the guide. If you are a Python programmer but new to NVDA development, please checkout the [NVDA Developer Guide] and Design Overview document, both of which can be found on the [NVDA Community Development page][1].
+If you are new to NVDA add-on or core development, we recommend that you get to know Python first, as it gives the necessary programming background for understanding the rest of the guide. If you are a Python programmer but new to NVDA development, please checkout the [NVDA Developer Guide] and [Design Overview] document, both of which can be found on the [NVDA Community Development page][1].
 
 ### Special note on Python version
 
