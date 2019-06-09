@@ -1,10 +1,10 @@
 [//]: # (Links for use elsewhere in the document)
-[1]: https://github.com/nvaccess/nvda
-[2]: https://www.nvaccess.org/files/nvda/documentation/developerGuide.html
-[3]: https://bitbucket.org/nvdaaddonteam/addontemplate/get/master.zip
-[Python Console]: <https://www.nvaccess.org/files/nvda/documentation/developerGuide.html#PythonConsole> (NVDA Developer Guide: The Python Console)
-[4]: http://www.zlotowicz.pl/nvda/winapi.mdwn
-[5]: https://addons.nvda-project.org
+[NVDA GitHub page]: https://github.com/nvaccess/nvda
+[NVDA Developer Guide]: https://www.nvaccess.org/files/nvda/documentation/developerGuide.html
+[add-on template]: https://bitbucket.org/nvdaaddonteam/addontemplate/get/master.zip
+[Python Console]: <https://www.nvaccess.org/files/nvda/documentation/developerGuide.html#PythonConsole> (Python Console in NVDA Developer Guide)
+[Using Win32 API]: http://www.zlotowicz.pl/nvda/winapi.mdwn (Using Win32 API in your add-on)
+[NVDA Community Add-ons web site]: https://addons.nvda-project.org
 [6]: https://www.git-scm.com/josephsl/stationPlaylist
 
 # NVDA Add-on Development Guide
@@ -118,7 +118,7 @@ NVDA is copyright 2006-2019 NV Access Limited. Microsoft Windows, Microsoft Offi
 
 Welcome to the NVDA Add-on Development Guide. This is the one-stop guide on how to develop NVDA add-ons. This guide also  explains some useful code segments from the NVDA core source code, which highlight concepts for you, as you learn to write add-ons.
 
-For more information on NVDA development, please visit the [NVDA GitHub page][1]. Be sure to go over the [NVDA Developer Guide][2] to familiarize yourself with key terms and basics on getting started with add-on development.
+For more information on NVDA development, please visit the [NVDA GitHub page]. Be sure to go over the [NVDA Developer Guide] to familiarize yourself with key terms and basics on getting started with add-on development.
 
 ## Audience
 
@@ -131,7 +131,7 @@ This guide is designed for:
 * People familiar with programming languages other than Python.
 * Developers of scripts for other screen readers.
 
-If you are new to NVDA add-on or core development, we recommend that you get to know Python first, as it gives the necessary programming background for understanding the rest of the guide. If you are a Python programmer but new to NVDA development, please checkout the NVDA development guide and Design Overview document, both of which can be found on the [NVDA Community Development page][1].
+If you are new to NVDA add-on or core development, we recommend that you get to know Python first, as it gives the necessary programming background for understanding the rest of the guide. If you are a Python programmer but new to NVDA development, please checkout the [NVDA Developer Guide] and Design Overview document, both of which can be found on the [NVDA Community Development page][1].
 
 ### Special note on Python version
 
@@ -198,7 +198,7 @@ To create an add-on for NVDA, please make sure your system meets the following r
 * The GNU Gettext package for Windows for message localization support. The build can be found at: <http://gnuwin32.sourceforge.net/downlinks/gettext.php>.
 	* Once downloaded, copy both exe files to your add-on development folder. See the next section for a description of the add-on folder structure.
 * Git 1.7.9 or later if you wish to upload the add-on to a repository such as Bitbucket (optional. See below). You can use various Git clients, such as Git Bash, Cygwin's Git, and Tortoise Git.
-* The NVDA Community Add-on Template for ease of add-on file and folder packaging and management (optional. [Download the add-on template)][3] .
+* The NVDA Community Add-on Template for ease of add-on file and folder packaging and management (optional: download the [add-on template]) .
 * If you are developing support for a program, speech synthesizer, or braille display, install the needed software and hardware.
 
 Note: if using Windows 10 Anniversary Update or later and wish to use Ubuntu on Windows (aka Windows Subsystem for Linux), you can use Advanced Packaging Tool (APT) to obtain SCons and Gettext. You can then use pip to download and install Markdown.
@@ -498,7 +498,7 @@ Note for scripters of other screen readers: you might be familiar with some of t
 
 ### The Python Console
 
-This guide sometimes suggests that you use the [Python Console]. The console is a feature of NVDA which can be very useful to developers. It is described in more detail in chapter 5 of the [NVDA Developer Guide][2].
+This guide sometimes suggests that you use the [Python Console]. The console is a feature of NVDA which can be very useful to developers. It is described in more detail in chapter 5 of the [NVDA Developer Guide].
 You can activate it by going to the NVDA Tools menu, or by pressing NVDA+control+z.
 
 ### Working with objects on screen
@@ -840,7 +840,7 @@ Check if a global plugin which uses the command is installed. First, remove the 
 
 Q. How can I use Win32 API in my add-on or object?
 
-There is a document written by an add-on developer which talks about using Win32 API in your add-on. Select [this link][4] to view this document.
+There is a document written by an add-on developer which talks about using Win32 API in your add-on. Select [this link][Using Win32 API] to view this document.
 
 Q. How can I create dialogs in my add-on?
 
@@ -1119,7 +1119,7 @@ If you want to keep in touch with your add-on users or want to learn from or con
 
 ### The NVDA Community Add-ons web site and code repository
 
-To download or learn more about various add-ons created by NVDA users, visit [NVDA Community Add-ons web site][5]. You can browse currently available add-ons, view add-ons under development and read add-on development guidelines.
+To download or learn more about various add-ons created by NVDA users, visit [NVDA Community Add-ons web site]. You can browse currently available add-ons, view add-ons under development and read add-on development guidelines.
 
 For developers wishing to read the code that powers various add-ons, you can search for add-on repositories stored on GitHub. The NVDA community add-on developers use [Git][6] for version control.
 
