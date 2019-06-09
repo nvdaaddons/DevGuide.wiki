@@ -5,7 +5,8 @@
 [Python Console]: <https://www.nvaccess.org/files/nvda/documentation/developerGuide.html#PythonConsole> (Python Console in NVDA Developer Guide)
 [Using Win32 API]: http://www.zlotowicz.pl/nvda/winapi.mdwn (Using Win32 API in your add-on)
 [NVDA Community Add-ons web site]: https://addons.nvda-project.org
-[6]: https://www.git-scm.com/josephsl/stationPlaylist
+[Git]: https://www.git-scm.com
+[GitHub]: https://www.github.com/
 
 # NVDA Add-on Development Guide
 
@@ -438,9 +439,9 @@ The below code checks whether the navigator object is located somewhere on the s
 
 The `api.getNavigatorObject()` function returns the current navigator object, the object you are interested in as opposed to focused object. Each NVDA object includes `appModule` member which records on which app an object is located.
 
-### Example 2: Display a message on a browse mode document
+### Example 2: Display a message in a browse mode document
 
-In NVDA 2015.2 and later, it became possible to display a message on a browse mode window so people can use browse mode commands to review the message content. The below code displays "Hello world" on a document window.
+In NVDA 2015.2 and later, it became possible to display a message in a browse mode window so people can use browse mode commands to review the message content. The below code displays "Hello world" in a document window.
 
 	import ui
 	
@@ -450,7 +451,7 @@ The isHtml flag tells NVDA to treat the message as an HTML text.
 
 ### Example 3: Announce the automation ID of a UIA object
 
-In UI Automation, automation ID is used to identify different screen elements. The following code displays this information on a browsable window.
+In UI Automation, automation ID is used to identify different screen elements. The following code displays this information in a browsable window.
 
 	import ui
 	from NVDAObjects.UIA import UIA
@@ -492,7 +493,7 @@ An add-on module consists of a number of components. This includes handling inpu
 
 This chapter introduces key components and concepts that are used in add-on development, such as NVDA objects, scripts, event handling and additional topics with examples.
 
-Note that the NVDA core development guide introduces the below concepts. This chapter is intended as an extension of that document. Consult the NVDA development guide for a brief introductions.
+Note that the [NVDA core development guide][NVDA Developer Guide] introduces the below concepts. This chapter is intended as an extension of that document. Consult the NVDA developer guide for a brief introduction.
 
 Note for scripters of other screen readers: you might be familiar with some of the concepts introduced in this section. Please read this section if you want a better understanding of how some of them are used in NVDA.
 
@@ -697,7 +698,7 @@ Because of the above rule, one should be careful when defining a script for an a
 1. First, consult the NVDA commands quick reference to see if the command you wish to use has been defined in global commands. You should try to minimize conflicts with built-in NVDA commands. An exception is commands for app modules where same command may be used differently from one program to another.
 2. Read the documentation for add-ons (especially global plugins) to see if any add-on is using this command, and if so, contact the add-on author to come up with an alternate binding.
 
-### Few other remarks on scripts
+### A few other remarks on scripts
 
 * You can use any modifiers as parts of commands for scripts (for example, Alt+NVDA+letter). However, in order to avoid command conflicts, try minimizing use of commands that programs might use such as Control+letter, Alt+Shift+letter and so on.
 * When assigning keyboard commands, keyboard key labels are case insensitive.
@@ -1121,11 +1122,11 @@ If you want to keep in touch with your add-on users or want to learn from or con
 
 To download or learn more about various add-ons created by NVDA users, visit [NVDA Community Add-ons web site]. You can browse currently available add-ons, view add-ons under development and read add-on development guidelines.
 
-For developers wishing to read the code that powers various add-ons, you can search for add-on repositories stored on GitHub. The NVDA community add-on developers use [Git][6] for version control.
+For developers wishing to read the code that powers various add-ons, you can search for add-on repositories stored on [GitHub]. The NVDA community add-on developers use [Git] for version control.
 
 Some of the useful and educational add-on repositories are:
 
-* [Add-on template](https://github.com/nvdaaddons/addonTemplate): this is the source code repository for the community add-on template.
+* [Add-on Template]: this is the source code repository for the community add-on template.
 * [Place markers by Noelia Martinez](https://github.com/nvdaes/placeMarkers): adds place marker functionality and provides a good example on using text infos.
 * [Windows 10 App Essentials by Joseph Lee](https://github.com/josephsl/wintenApps): provides improved support for Windows 10 and various universal apps, considered a classic in how global plugins and app modules work together and includes examples of overlay classes and control behaviors that derives from UI Automation objects.
 * [Read Feeds by Noelia Martinez](https://github.com/nvdaes/readFeeds): eases discovery of feeds on various websites and includes a simple example of storing and validating add-on settings.
@@ -1142,7 +1143,7 @@ Please add additional material to this guide. We at NVDA Add-on Team welcome con
 
 The below terms are used throughout this development guide as well as in the add-ons community to refer to add-ons, development processes and so on.
 
-* Add-on: an extension for a program. In NVDA world, an add-on refers to additional packages users can install to extend NVDA's functionality, improve support for an app, or add new speech synthesizers or braille displays.
+* Add-on: an extension for a program. In NVDA world, add-ons refer to additional packages users can install to extend NVDA's functionality, improve support for an app, or add new speech synthesizers or braille displays.
 * Application: synonymous with program.
 * App module: a module that adds or improves support for a program.
 * API: Application Programming Interface.
