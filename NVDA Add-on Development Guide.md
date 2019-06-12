@@ -29,8 +29,10 @@ Latest version: April 2019 for NVDA 2019.1
   - <a href="#user-content-a-special-note-for-scripters-of-other-screen-readers">A special note for scripters of other screen readers</a>
   - <a href="#user-content-a-special-note-about-windows-store-version-of-nvda">A special note about Windows Store version of NVDA</a>
   - <a href="#user-content-a-very-important-note-about-migrating-custom-extension-code-to-development-scratchpad">A very important note about migrating custom extension code to development scratchpad</a>
-- <a href="#user-content-what-are-add-ons">What are Add-ons?</a>
-  - <a href="#user-content-add-on-module-types">Add-on Module Types</a>
+- <a href="#user-content-add-on-basics">Add-on Basics</a>
+  - <a href="#user-content-what-are-add-ons">What are Add-ons?</a>
+  - <a href="#user-content-what-are-add-on-modules">What Are Add-on Modules?</a>
+  - <a href="#user-content-what-are-add-on-packages">What Are Add-on Packages?</a>
   - <a href="#user-content-installing-nvda-add-ons">Installing NVDA Add-ons</a>
 - <a href="#user-content-setting-up-the-add-on-development-environment">Setting up the add-on development environment</a>
   - <a href="#user-content-meet-system-requirements">Meet System requirements</a>
@@ -133,7 +135,7 @@ This guide is designed for:
 * People familiar with programming languages other than Python.
 * Developers of scripts for other screen readers.
 
-If you are new to NVDA add-on or core development, we recommend that you get to know Python first, as it gives the necessary programming background for understanding the rest of the guide. If you are a Python programmer but new to NVDA development, please checkout the [NVDA Developer Guide] and [Design Overview] document.
+If you are new to NVDA add-on or core development, we recommend that you get to know [Python](https://python.org) first, as it gives the necessary programming background for understanding the rest of the guide. If you are a Python programmer but new to NVDA development, please checkout the [NVDA Developer Guide] and [Design Overview] document.
 
 ### Special note on Python version
 
@@ -167,11 +169,23 @@ If you are coming from NVDA 2018.4 or earlier, you may recall that you are able 
 3. You must store code that was formerly housed in the above list of subdirectories inside corresponding subdirectories of the scratchpad folder.
 4. If you need to use NVDA 2018.4 and would like to use custom code, you must not remove the above listed subdirectories from the user configuration directory. Otherwise go ahead and remove the folders listed in item 1.
 
-## What are Add-ons?
+## Add-on Basics
 
-Add-ons are additional packages that extend NVDA's functionality or support for programs. This may include adding global features, enhancing support for an application, or adding support for newer braille displays or speech synthesizers. Add-ons may contain more than one module. The following is a general description of add-on module types.
+### What are Add-ons?
 
-### Add-on Module Types
+Add-ons are additional small programs that extend NVDA's functionality or support for applications. This may include adding global features, enhancing 
+support for an application, or adding support for newer braille displays or speech synthesizers. Add-ons are sometimes called "Plugins", especially in the [NVDA Developer Guide]. We will call them add-ons in this guide.
+
+A fully constructed add-on will consist of the add-on Python code itself, contained in one or more modules (more on that in the next section), and 
+usually some documentation, and other support files. If that sounds daunting: don't worry, we will start small, with examples, and only with Python 
+code. The rest of the support structure for an add-on will come later.
+
+### What Are Add-on Modules?
+
+Add-ons can act globally (across all of NVDA), in a specific application or program, or behind the scenes (at the driver level). We call these three 
+major areas "modules". Every add-on contains at least one module, which is just one or more Python files designed to act in one of these three specific 
+areas. Additionally, if it makes sense for the add-on you are developing, your add-on can include more than one module. For example, if your add-on 
+provides better accessibility for a specific application, but also provides global commands that work anywhere in NVDA, you would be using two modules.
 
 Currently, NVDA supports these add-on module types:
 
@@ -179,9 +193,18 @@ Currently, NVDA supports these add-on module types:
 * App module: An app module allows enhanced support for a specific program. App modules only run as long as the program runs. They change how NVDA reacts to the windows and controls in the running application. 
 * Driver: A driver allows a program to talk to hardware. Currently you can write drivers for new braille displays or speech synthesizers.
 
+### What Are Add-on Packages?
+
+A package is the single file which contains the code, documentation, and other elements which make up a fully functioning add-on, which is 
+intended to be robust enough to be distributed to the public. Each NVDA add-on package is a normal zip file with a file extension of .nvda-addon.
+
+If making an add-on package sounds like a lot of work: don't worry, you don't have to make a package just to start writing and testing your first 
+add-on.
+
 ### Installing NVDA Add-ons
 
-Each NVDA add-on package is a zip file with the file extension of .nvda-addon. You can install add-on modules via the Add-ons Manager in NVDA 2012.2 or later. Alternatively, you can install them from File Manager if you use NVDA 2012.3 or later.
+You can install add-on packages via the Add-ons Manager, found on NVDA's tools menu. Alternatively, you can just open the .nvda-addon file in your 
+Windows file manager, and it should launch the add-on install process.
 
 ## Setting up the add-on development environment
 
