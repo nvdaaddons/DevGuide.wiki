@@ -1,6 +1,7 @@
 [//]: # (Links for use elsewhere in the document)
 [Git]: https://www.git-scm.com
 [GitHub]: https://www.github.com/
+[BitBucket]: https://bitbucket.org/
 [NVDA GitHub page]: https://github.com/nvaccess/nvda
 [NVDA Developer Guide]: https://www.nvaccess.org/files/nvda/documentation/developerGuide.html
 [Design Overview]: https://github.com/nvaccess/nvda/wiki/DesignOverview
@@ -8,6 +9,10 @@
 [add-on template]: https://bitbucket.org/nvdaaddonteam/addontemplate/get/master.zip
 [Python Console]: <https://www.nvaccess.org/files/nvda/documentation/developerGuide.html#PythonConsole> (Python Console in NVDA Developer Guide)
 [Using Win32 API]: http://www.zlotowicz.pl/nvda/winapi.mdwn (Using Win32 API in your add-on)
+[Git Bash]: https://www.atlassian.com/git/tutorials/git-bash
+[Git for Cygwin]: https://stackoverflow.com/questions/33006007/how-to-install-git-for-cygwin
+[TortoiseGit]: https://tortoisegit.org/
+[WSL]: https://docs.microsoft.com/en-us/windows/wsl/install-win10 (Windows Subsystem for Linux)
 
 # NVDA Add-on Development Guide
 
@@ -208,27 +213,30 @@ add-on.
 You can install NVDA-approved add-on packages via the Add-ons Manager, found on NVDA's tools menu. Alternatively, you can open any .nvda-addon file 
 you may have created or downloaded, by selecting it in your Windows file manager, and it should launch the add-on install process.
 
-## Setting up the add-on development environment
+## Setting Up Your Add-on Development Environment
 
 Follow these steps to prepare your computer for writing NVDA add-ons.
 
-### Meet System requirements
+### Meet System Requirements
 
 To create an add-on for NVDA, please make sure your system meets the following requirements:
 
-* A version of NVDA is available on your computer (either a portable or installed version will work, but we strongly recommend that you install a copy of NVDA on your development computer). Download NVDA from the NV Access page at https://www.nvaccess.org.
-	* We recommend installing the latest master development version to keep up to date with core API changes. You can download the latest snapshots at https://community.nvda-project.org/wiki/Snapshots.
-* Python 2.7 series, version 2.7.14 32-bit for Windows: <https://www.python.org/download/releases/2.7.14/>.
-	* If you wish to work with Python 3, use Python 3.7.3, 32-bit for Windows.
-* SCons 2 or 3, version 2.3.0 or later for generating add-on packages (if using a 3.x release, use 3.0.1 or later): <http://www.scons.org/>.
-* Markdown 2.0.1 or later for generating add-on documentation: <https://pypi.python.org/pypi/Markdown/2.0.1>.
-* The GNU Gettext package for Windows for message localization support. The build can be found at: <http://gnuwin32.sourceforge.net/downlinks/gettext.php>.
-	* Once downloaded, copy both exe files to your add-on development folder. See the next section for a description of the add-on folder structure.
-* Git 1.7.9 or later if you wish to upload the add-on to a repository such as Bitbucket (optional. See below). You can use various Git clients, such as Git Bash, Cygwin's Git, and Tortoise Git.
-* The NVDA Community Add-on Template for ease of add-on file and folder packaging and management (optional: download the [add-on template]) .
+* NVDA:
+  - A version of NVDA is available on your computer (either a portable or installed version will work, but we strongly recommend that you install a copy of NVDA on your development computer). Download NVDA from the [NV Access download page](https://www.nvaccess.org/download/).
+  - Even better: we recommend installing the latest master development version to keep up to date with core API changes. You can download the latest snapshots at https://community.nvda-project.org/wiki/Snapshots.
+* Python:
+  - Python 2.7 series, version 2.7.14 32-bit for Windows: https://www.python.org/downloads/release/python-2714/
+  - If you wish to work with Python 3, use Python 3.7.3, 32-bit for Windows: https://www.python.org/downloads/release/python-373/
+* SCons 2 or 3, version 2.3.0 or later for generating add-on packages (if using a 3.x release, use 3.0.1 or later): http://www.scons.org/
+* Markdown 2.0.1 or later for generating add-on documentation: https://pypi.python.org/pypi/Markdown/2.0.1
+* The GNU Gettext package for Windows for message localization support. The build can be found at: http://gnuwin32.sourceforge.net/downlinks/gettext.php
+	- Once downloaded, copy both exe files to your add-on development folder. See the next section for a description of the add-on folder structure.
 * If you are developing support for a program, speech synthesizer, or braille display, install the needed software and hardware.
+* Optional Items:
+  - Git 1.7.9 or later if you wish to upload the add-on to a repository such as [Bitbucket] or [Github] (optional. See below). You can use various Git clients, such as [Git Bash], [Cygwin's Git][Git for Cygwin], and [TortoiseGit].
+  - The [NVDA Community Add-on Template][add-on template] for ease of add-on file and folder packaging and management (optional).
 
-Note: if using Windows 10 Anniversary Update or later and wish to use Ubuntu on Windows (aka Windows Subsystem for Linux), you can use Advanced Packaging Tool (APT) to obtain SCons and Gettext. You can then use pip to download and install Markdown.
+Note: if using Windows 10 Anniversary Update or later and wish to use Ubuntu on Windows (AKA [Windows Subsystem for Linux][WSL]), you can use Advanced Packaging Tool (APT) to obtain SCons and Gettext. You can then use pip to download and install Markdown.
 
 ### Add-on Development Folder Structure
 
