@@ -1287,7 +1287,7 @@ If you write scripts for screen readers such as JAWS for Windows or Window-Eyes,
 | Live region change announcements | event_liveRegionChange(self, obj, nextHandler) | By default, new text will be spoken and/or brailled. |
 | Instantly transform a window into a dialog | In chooseNVDAObjectOverlayClasses(self, obj, clsList): if you found the window you want: clsList.insert(0, NVDAObjects.Behaviors.Dialog) | Be sure to identify this window that is really a dialog. If done correctly, contents of this "dialog" will be announced automatically. |
 | I'm working with a terminal window | Inherit from NVDAObjects.behaviors.Terminal | |
-| I want to add table navigation commands for an object that is not shown as a table yet | Inherit from NVDAObjects.behaviors.RowWithFakeNavigation | This class defines input help mode message and a base implementation for table navigation commands (Control+Alt+arrows). \
+| I want to add table navigation commands for an object that is not shown as a table yet | Inherit from NVDAObjects.behaviors.RowWithFakeNavigation | This class defines input help mode message and a base implementation for table navigation commands (Control+Alt+arrows). |
 | I need pointers for providing improved support for a Java application | NVDAObjects.JAB and JABHandler module | Java Access Bridge (32-bit and 64-bit) should be installed. |
 | Adding support for an app that has similar functionality as another app | Import contents of the source app module via from appModuleName import * | Commonly called "aliasing". |
 | Play a tone | tones.beep(hertz, duration) | Duration in milliseconds. |
@@ -1309,14 +1309,14 @@ If you write scripts for screen readers such as JAWS for Windows or Window-Eyes,
 | Download headers for a file on the web | resource = urllib.urlopen(URL) | |
 | Work with JSON data | json module | |
 | Allocate some memory somewhere | ctypes.windll.kernel32.VirtualAllocEx() | The faster way to do this is winKernel.virtualAllocEx function. |
-| Send a message to another process | ctypes.windll.user32.SendMessageW() | The shorter way is winUser.sendMessage() function.
+| Send a message to another process | ctypes.windll.user32.SendMessageW() | The shorter way is winUser.sendMessage() function. |
 | Current time in seconds | time.time() | This returns seconds elapsed from January 1, 1970 at midnight. |
 | Create a message box | gui.messageBox | A thin wrapper around wx.MessageBox class. |
 | Create a custom dialog | wx.Dialog | |
 | Run multiple background tasks at once | threading.Thread | In reality, due to internal issues, Python will run one thread after another. This approach is useful if you want to run a background task while making NVDA remain responsive. |
 | Run something periodically | wx.PyTimer or threading.Timer | |
 | Tally occurrence of text in a document | collections.Counter | Be sure to have a list of words from a text file before running a tally on it. |
-| Create a dynamic array | list object | Python's list object ([]) is a dynamic array. \
+| Create a dynamic array | list object | Python's list object ([]) is a dynamic array. |
 | Work with associative arrays | dict object | Python's dictionary ({}) object is another name for associative array, sometimes called a map. |
 | Open, parse, and save config files | config module or configobj module | |
 | I wish to make my code run faster and error-free | DO NOT DO IT UNLESS YOU REALLY NEED TO! | To paraphrase a quote from a famous programmer, "don't optimize unless you want to go through headaches". |
