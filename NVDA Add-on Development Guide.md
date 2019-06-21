@@ -1,3 +1,5 @@
+[//]: # (Translators: delete the table of contents before translating. Regenerate after translation if possible, or don't include in translated version)
+
 [//]: # (Links for use elsewhere in the document)
 [Git]: https://www.git-scm.com
 [GitHub]: https://www.github.com/
@@ -236,7 +238,7 @@ To create an add-on for NVDA, please make sure your system meets the following r
   - Git 1.7.9 or later if you wish to upload the add-on to a repository such as [Bitbucket] or [Github] (optional. See below). You can use various Git clients, such as [Git Bash], [Cygwin's Git][Git for Cygwin], and [TortoiseGit].
   - The [NVDA Community Add-on Template][add-on template] for ease of add-on file and folder packaging and management (optional).
 
-Note: if using Windows 10 Anniversary Update or later and wish to use Ubuntu on Windows (AKA [Windows Subsystem for Linux][WSL]), you can use Advanced Packaging Tool (APT) to obtain SCons and Gettext. You can then use pip to download and install Markdown.
+Note: if you're using Windows 10 Anniversary Update or later and wish to use Ubuntu on Windows (AKA [Windows Subsystem for Linux][WSL]), you can use Advanced Packaging Tool (APT) to obtain SCons and Gettext. You can then use pip to download and install Markdown.
 
 ### Add-on Development Folder Structure
 
