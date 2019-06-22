@@ -835,22 +835,22 @@ Finally, you can ask NVDA to perform some routines while the add-on is loading o
 
 * For global plugin:
   ```
-def __init__(self):
-	super(GlobalPlugin, self).__init__()
-	# The routine to do when the global plugin loads.
-	# Warning! You should always call super method first in order to initialize various foundations correctly.
+  def __init__(self):
+  	super(GlobalPlugin, self).__init__()
+  	# The routine to do when the global plugin loads.
+  	# Warning! You should always call super method first in order to initialize various foundations correctly.
   ```
 * For app modules:
   ```
-def __init__(self, *args, **kwargs):
-	super(AppModule, self).__init__(*args, **kwargs)
-	# What NVDA should do when the app module loads.
+  def __init__(self, *args, **kwargs):
+  	super(AppModule, self).__init__(*args, **kwargs)
+  	# What NVDA should do when the app module loads.
   ```
 * For terminating, regardless of the add-on type:
   ```
-def terminate(self):
-	# Do something when the add-on terminates.
-	# Warning! Never initialize ANY core module such as GUI in terminate method as doing so will prevent NVDA from exiting properly.
+  def terminate(self):
+  	# Do something when the add-on terminates.
+  	# Warning! Never initialize ANY core module such as GUI in terminate method as doing so will prevent NVDA from exiting properly.
   ```
 
 ### Let's build an add-on
