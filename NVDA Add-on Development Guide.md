@@ -331,11 +331,11 @@ The below code implements our example. Put this in your .py file as exactly as s
 			"kb:NVDA+A":"doBeep"
 		}
 
-In Python, you put comments by putting hash sign (#) at the start of the comment line.
+In Python, you make comments by putting hash sign (#) at the start of the comment line.
 
 ### Example 1 code explanation
 
-Our first example let's us sound a beep for one second when we press NVDA+A. But you might be wondering what that above code means, so let's step through the code, one piece at a time.
+Our first example lets us sound a beep for one second when we press NVDA+A. But you might be wondering what that above code means, so let's step through the code, one piece at a time.
 
 1. At the top of the file, we wrote a header which tells us that this is an example add-on.
 2. Since this is a global plugin, we need to import a crucial module: global plugin handler, so we wrote `import globalPluginHandler`.
@@ -362,7 +362,7 @@ There are other terms that we'll get to know shortly.
 
 Most of the below code comes from NVDA Developer Guide.
 
-Not only NVDA let's you add global commands, but it also allows writing code to enhance usage of programs through app modules. An app module is also a Python file except that, this time, the name of the .py file is the name of the executable for a program. For example, an app module for Notepad would be named notepad.py.
+NVDA doesn't just let you add global commands, but it also allows writing code to enhance usage of programs through app modules. An app module is also a Python file except that, this time, the name of the .py file is the name of the executable for a program. For example, an app module for Notepad would be named notepad.py.
 
 The below code, from NVDA developer Guide, gives a short example of a typical app module: play a short beep when switching to Notepad. Put the below code in notepad.py, which in turn should be placed in appModules folder under scratchpad directory (if enabled) in your user configuration folder in order for it to run.
 
@@ -390,8 +390,8 @@ We're seeing more new code here. Let's go over this, again piece by piece:
 
 Other terms you may see include:
 
-* Event: An event is a method that'll be run when some events happen, such as when a program is on focused, when names of controls change and so on.
-* Call: We say a function calls some another method when we run the second method from another method. For example, in our first example, we're calling tones.beep method from our script method.
+* Event: An event is a method that'll be run when something occurs, such as when a program is focused, when names of controls change and so on.
+* Call: We say a function or method "calls" another method when we run the second method from the first method. Our first example above demonstrates this, by calling the tones.beep method from our script method.
 * Object: An object is an instance of a class - that is, a class coming to life when a program runs. Throughout your add-ons, as you write classes and when you run your add-ons, your classes come to life as objects, commonly abbreviated to obj. In NVDA, an object may refer to controls or parts of a program.
 * Self: In Python, the word "self" means current class (if we're defining one, such as when writing add-ons), or means the class for which a method is defined. For example, in a class called numbers, the add method would have self as the first argument, reminding us that add method is part of the class of numbers. In NVDA development world, self usually means the current NVDA object (see below), or in the add-on development, the instance of an add-on. Many of your methods will have self as the first argument.
 
