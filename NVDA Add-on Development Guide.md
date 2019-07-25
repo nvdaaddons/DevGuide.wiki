@@ -275,7 +275,7 @@ If you are using the add-on template, the folder structure will automatically be
 There are two ways of packaging add-ons:
 
 1. To package your add-on manually, zip up (compress) your add-on folder as a .zip file, then rename the file extension to .nvda-addon.
-2. To use the add-on template with SCons, open Command Prompt with administrator mode (Windows Vista or later) or Bash on Ubuntu on Windows (Windows 10 Anniversary Update with WSL enabled), change to your add-on folder and type `scons~.
+2. To use the add-on template with SCons, open Command Prompt with administrator mode (Windows Vista or later) or Bash on Ubuntu on Windows (Windows 10 Anniversary Update with WSL enabled), change to your add-on folder and type `scons`.
 
 For more information on add-on management, see the management chapter in this guide.
 
@@ -680,9 +680,9 @@ Note: You may need to tune these two methods to provide correct overlay classes 
 
 Another crucial component of add-ons is handling commands from users and displaying what the add-on is doing. These are done via scripts (input) and UI messages (output).
 
-A script is a method run when the user performs certain commands. For example, when you press NVDA+T, NVDA runs a script in global commands module called SayTitle. In Poedit, for instance, when a translator presses Control+Shift+A, NVDA will read translator comments added by the programmer to help clarify a given translatable string. this command is not a native NVDA command, but it is defined in the Poedit app module to perform this function.
+A script is a method run when the user performs certain commands. For example, when you press NVDA+T, NVDA runs a script in global commands module called SayTitle. In Poedit, for instance, when a translator presses Control+Shift+A, NVDA will read translator comments added by the programmer to help clarify a given translatable string. This command is not a native NVDA command, but it is defined in the Poedit app module to perform this function.
 
-Typically, an add-on which accepts scripts will have a list of command:function map somewhere in the module. The simplest is a gestures (commands) dictionary, a python dictionary (typically named __gestures) which holds commands as keys and scripts as values for these keys (more than one key, or command can be bound to scripts). These dictionaries are loaded when add-on loads and is cleared when either NVDA exits or the app for the app module loses focus (that is, the user has switched to another program).
+Typically, an add-on which accepts scripts will have a list of command:function mapped somewhere in the module. The simplest is a gestures (commands) dictionary, a python dictionary (typically named __gestures) which holds commands as keys and scripts as values for these keys (more than one key, or command can be bound to scripts). These dictionaries are loaded when add-on loads and is cleared when either NVDA exits or the app for the app module loses focus (that is, the user has switched to another program).
 
 Another way to bind scripts is via runtime insertion. This is done by creating another gestures dictionary apart from __gestures dictionary which holds context-sensitive gestures such as manipulating a single control. Then the developer would use inputCore.bindGesture (or inputCore.bindGestures if more than one gestures/scripts are defined) to define certain gestures for a time, then using inputCore.clearGestures then inputCore.bindGestures(__gestures) to remove the added gestures. A more elegant way, which involves scripts for specific objects, will be covered when we talk about app modules and assigning gestures to specific parts of a program.
 
@@ -735,7 +735,7 @@ There is something odd going on with this example: normally, when you press NVDA
 
 ### Script lookup order and command conflicts
 
-As your write add-ons with scripts, you need to remember the following script lookup order when trying to assign commands to scripts:
+As you write add-ons with scripts, you need to remember the following script lookup order when trying to assign commands to scripts:
 
 1. Global plugins.
 2. App modules for the currently focused program.
@@ -855,7 +855,7 @@ Finally, you can ask NVDA to perform some routines while the add-on is loading o
 
 ### Let's build an add-on
 
-Now we have a basic overview of components of add-ons, we're ready to build some simple add-ons. But first, let's go over the actual add-on development process, debugging tips, do's and don'ts and other tips.
+Now that we have a basic overview of components of add-ons, we're ready to build some simple add-ons. But first, let's go over the actual add-on development process, debugging tips, do's and don'ts and other tips.
 
 ### Add-on planning and development tips
 
@@ -974,7 +974,7 @@ You should not write a global plugin if:
 1. If you wish to enhance support for a single application.
 2. You are writing support for speech synthesizers or braille displays.
 
-### Few more things to remember about global plugins
+### A Few more things to remember about global plugins
 
 * When you write scripts in your global plugin, the commands you assign to them will take precedence (they are looked up first). Therefore it is important to consult the NVDA user guide and help for other add-ons to minimize command conflicts.
 * Each global plugin must be placed in globalPlugins directory in your add-on folder structure.
@@ -1153,7 +1153,7 @@ For braille displays:
 * Input handlers: if input from the braille display is desirable, the driver author must implement responders for commands such as braille keys, routing buttons and additional hardware.
 * Command set: a map that identifies NVDA command assignments for various display hardware buttons.
 
-### Few important things to remember before, during and after driver development
+### A Few important things to remember before, during and after driver development
 
 * Before writing a driver, make sure you have the needed software and/or hardware.
 * Be sure to study protocols and API's used by a speech synthesizer or a braille display (this is more so for braille displays which may implement different protocols).
