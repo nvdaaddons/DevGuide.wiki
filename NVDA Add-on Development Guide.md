@@ -1485,3 +1485,21 @@ If you write scripts for screen readers such as JAWS for Windows or Window-Eyes,
 | I want to release version 1.0 of my code with everything included | NEVER DO THAT UNLESS YOU KNOW WHY,  know WHAT YOU ARE DOING, OR SPECIFIED BY A CONTRACT YOU SIGNED! | |
 | I wish to bring a feature from another screen reader to NVDA | Justify why and plan accordingly | |
 | I want to contribute features of my add-on to NVDA screen reader | Send in a pull request and prepare to answer questions from reviewers | Sometimes, a feature or two from an add-on do land in NVDA screen reader but after going through pull request review process. For more information, see NV Access's contributing guidelines. |
+
+### Appendix E: Python 2 versus 3
+
+The following describes notable changes between Python 2 and 3 and tips for making your add-on Python 2 and 3 compatible.
+
+| Concept or task | Python 2| Python 3 | Compatibility tips |
+| ------- | --------- | -------- | -------- |
+| Print text | print text | print(text) | The latter also works on Python 2. |
+| Default text format | ANSI | Unicode | Unicode is prefered. To do so, prefix text with a "u". |
+| Range | xrange | range | If you are not concerned with performance, use range. |
+| Reduce/accumulate | reduce | functools.reduce | |
+| Map and filter returns | list | iterator | If you want maximum compatibility, wrap a call to map or filter inside a list function call. |
+| Exception aliasing | exception, e | exception as e | The latter works on Python 2. |
+| Relative import | import relativeModule | from . import relativeModule | The latter also works on Python 2. |
+| Registry access | _winreg | winreg | For maximum compatibility, use winreg, and on Python 2, import _winreg as winreg. |
+| Dictionary item/key/value iteration | dict.iteritems/iterkeys/itervalues | dict.items/keys/values | In case of dict.keys, one can just iterate through the dictionary itself. |
+| Strictly integer division | / | // | The former now performs regular division on Python 3. |
+| Class definition | class someclass: content | class someclass(object): content | The latter also works on Python 2. |
