@@ -33,7 +33,7 @@ Please report your experiences with translations, and we will do our best to adj
 
 # NVDA Add-on Development Guide
 
-Latest version: August 2019 for NVDA 2019.2
+Latest version: Oktober 2019 for NVDA 2019.2
 
 IMPORTANT: the NVDA community is in the midst of a Python 3 transition. Many examples from this guide will work on both Python 2 and 3 unless otherwise specified.
 
@@ -335,12 +335,12 @@ The below code implements our example. Put this in your .py file as exactly as s
 	import tones # We want to hear beeps.
 	
 	class GlobalPlugin(globalPluginHandler.GlobalPlugin):
-		
+	
 		def script_doBeep(self, gesture):
-			tones.beep(440, 1000) # Beep a standard middle A for 1 second.
-		
+			tones.beep(440, 1000)  # Beep a standard middle A for 1 second.
+	
 		__gestures={
-			"kb:NVDA+A":"doBeep"
+			"kb:NVDA+A": "doBeep"
 		}
 
 In Python, you make comments by putting hash sign (#) at the start of the comment line.
