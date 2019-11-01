@@ -1425,22 +1425,22 @@ The below list summarizes concepts all add-on developers will need to know when 
 
 The following table compares various add-on types and when to use them.
 
-| Task or feature | Global plugin | App module | Driver |
-| ------- | --------- | -------- | -------- |
-| Can be used everywhere | Yes | No | Yes |
-| Naming restrictions | No (limited by Windows file naming conventions) | Must be name of the executable | No (limited by Windows file naming conventions) |
-| Retrieve various controls, including focused control | Yes | Yes | No |
-| Commands can be used everywhere | Yes | No | Braille display drivers only if defined |
-| Handle events such as focus changes | Yes | Yes | No |
-| Define custom objects to represent controls | Yes | Yes | No |
-| Define custom actions to be performed when the module loads and unloads | Yes | Yes | Yes |
-| Perform actions when profile switching occurs and other actions | Yes | Yes | Yes |
-| Can modify object attributes at runtime | No | Yes | No |
-| Modify speech and other output routines and presentation experience (i.e. speech.cancelSpeech, braille.handler.update, etc.) | Yes | yes | No |
-| Include custom settings | Yes | Yes | Speech synthesizers only |
-| Can patch NVDA functions, classes and modules at will | Yes | Not advised | No |
-| Subject to configuration profile switches | No | Yes | Yes |
-| Can call external libraries written in C and other languages and bundled as DLLs | Yes | Yes | Yes |
+| Task or feature | Global plugin | App module | Driver | Enhancer |
+| ------- | --------- | -------- | -------- | -------- |
+| Can be used everywhere | Yes | No | Yes | Yes |
+| Naming restrictions | No (limited by Windows file naming conventions) | Must be name of the executable | No (limited by Windows file naming conventions) | No (limited by Windows file naming conventions) |
+| Retrieve various controls, including focused control | Yes | Yes | No | Yes |
+| Commands can be used everywhere | Yes | No | Braille display drivers only if defined | Yes |
+| Handle events such as focus changes | Yes | Yes | No | Yes |
+| Define custom objects to represent controls | Yes | Yes | No | No |
+| Define custom actions to be performed when the module loads and unloads | Yes | Yes | Yes | Yes |
+| Perform actions when profile switching occurs and other actions | Yes | Yes | Yes | Yes |
+| Can modify object attributes at runtime | No | Yes | No | No |
+| Modify speech and other output routines and presentation experience (i.e. speech.cancelSpeech, braille.handler.update, etc.) | Yes | yes | No | Depends on enhancer |
+| Include custom settings | Yes | Yes | Yes | Yes |
+| Can patch NVDA functions, classes and modules at will | Yes | Not advised | No | Not advised |
+| Subject to configuration profile switches | No | Yes | Yes | Yes |
+| Can call external libraries written in C and other languages and bundled as DLLs | Yes | Yes | Yes | Yes |
 
 ### Appendix D: notes and references for scripters of other screen readers
 
