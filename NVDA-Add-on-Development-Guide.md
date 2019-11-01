@@ -190,7 +190,7 @@ As of NVDA 2018.1, foundation has been laid to let NVDA run as a Windows Store a
 
 ### A very important note about migrating custom extension code to development scratchpad
 
-If you are coming from NVDA 2018.4 or earlier, you may recall that you are able to run extension modules inside folders stored in the user configuration directory (e.g. appModules). This functionality has been revised in NVDA 2019.1 as follows:
+If you are coming from NVDA 2018.4 or earlier, you may recall that you are able to run extension modules (sometikmes claled "plugins") inside folders stored in the user configuration directory (e.g. appModules). This functionality has been revised in NVDA 2019.1 as follows:
 
 1. NVDA will no longer load extension code stored in the following subdirectories of the user configuration folder: appModules, brailleDisplayDrivers, globalPlugins, synthDrivers.
 	* If you find that code inside these folders is no longer working as of NVDA 2019.1, the above reason is why.
@@ -207,18 +207,23 @@ If you are coming from NVDA 2018.4 or earlier, you may recall that you are able 
 ### What are Add-ons?
 
 Add-ons are additional small programs that extend NVDA's functionality or support for applications. This may include adding global features, enhancing 
-support for an application, or adding support for newer braille displays or speech synthesizers.
-
-Note: add-ons are sometimes called "Plugins", especially in the [NVDA Developer Guide]. In general, we will call them add-ons in this guide for the sake of clarity, but just be aware that they are the same thing.
+support for an application, adding support for newer braille displays or speech synthesizers, or enhancing visual usage of NVDA via vision enhancers.
 
 A fully constructed add-on will consist of the add-on Python code itself, contained in one or more modules (more on that in the next section), and 
 usually some documentation, and other support files. If that sounds daunting: don't worry, we will start small, with examples, and only with Python 
 code. The rest of the support structure for an add-on will come later.
 
+Note: add-ons are sometimes called "Plugins", especially in the [NVDA Developer Guide]. Although they may appear to be similar, these terms are different:
+
+* Add-on: one or more modules or components packaged as an archive for easy installation.
+* Plugin: a module or a collection of modules designed to modify NVDA's behavior in various ways.
+
+Throughout this guide, whenever we refer to "add-ons", you can assume that they contain at least one plugin or component.
+
 ### What Are Add-on Modules?
 
-Add-ons can act globally (across all of NVDA), in a specific application or program, or behind the scenes (at the hardware or software level). We call these three 
-major areas "modules". Every add-on contains at least one module, which is just one or more Python files designed to act in one of those three specific 
+Add-ons can act globally (across all of NVDA), in a specific application or program, behind the scenes (at the hardware or software level), or enhance NVDA experience for visual audiences. We call these four 
+major areas "modules". Every add-on contains at least one module, which is just one or more Python files designed to act in one of those four specific 
 areas. Additionally, if it makes sense for the add-on you are developing, your add-on can include more than one module. For example, if your add-on 
 provides better accessibility for a specific application, but also provides global commands that work anywhere in NVDA, you would be using two modules.
 
@@ -227,6 +232,7 @@ Currently, NVDA supports these add-on module types:
 * Global plugin: A global plugin adds features for NVDA which can be used anywhere, such as OCR capability.
 * App module: An app module allows enhanced support for a specific program. App modules only run as long as the program runs. They change how NVDA reacts to the windows and controls in the running application. 
 * Driver: A driver allows a program to talk to hardware, and in some cases, other software. Currently you can write drivers for new braille displays or speech synthesizers.
+* Enhancer: An enhancer is used to improve NVDA experience for different groups of users as they use computers. Currently one enhancer type, "vision enhancement provider", is supported.
 
 ### What Are Add-on Packages?
 
@@ -278,7 +284,7 @@ Once you install the needed dependencies (see above), paste the Gettext package 
 Each add-on folder, at a minimum, must contain the following files and folders:
 
 * manifest.ini to store manifest information such as add-on name, author, and compatibility range (minimum version, last tested version).
-* An "addon" subfolder with the add-on module directory underneath this subfolder (appModules, globalPlugins, synthDrivers, brailleDisplays). One or more module folders can be specified.
+* An "addon" subfolder with the add-on module directory underneath this subfolder (appModules, globalPlugins, synthDrivers, brailleDisplays, visionEnhancementProviders). One or more module folders can be specified.
 
 If you are using the add-on template, the folder structure will automatically be created, so you need to create only the addon subfolder and the add-on module folder(s) and code inside this folder. See the readme file in the template folder for more information on customizing your add-on manifest using the template files.
 
@@ -950,7 +956,7 @@ This is because NVDA 2019.1 will not load custom extension code stored in subfol
 
 We did not include programming or Python-related FAQ's, as there are sites which answers questions about Python such as coding style. Consult these documents if you have issues with Python code.
 
-Now that we have covered basic add-on components, let's learn about how to package what you know in your add-on modules themselves: global plugins, app modules and drivers.
+Now that we have covered basic add-on components, let's learn about how to package what you know in your add-on modules themselves: global plugins, app modules, drivers, and enhancers.
 
 ## Introduction to global plugins
 
