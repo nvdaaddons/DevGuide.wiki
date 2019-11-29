@@ -15,7 +15,7 @@ git clone https://github.com/nvdaaddons/devguide
 git clone https://github.com/nvdaaddons/devguide.wiki.git
 The first repo is the home page (readme.md), and the second is the wiki where the pages will be stored.
 2. When wikifying your documentation, use Markdown syntax (not Txt2Tags (T2T) syntax).
-3. You need your GitHub credentials (user name and password) to commit changes.
+3. You need your GitHub credentials (SSH key, user name and password, or username and access token) to commit changes.
 4. When adding a new documentation into the wiki repo, use git add command. Push to the wiki repo first, then modify the main readme.md (first repo) to point to the wiki link then do a git push.
 5. When adding a new documentation entry for an add-on, please write the following information:
 	* Add-on author name.
@@ -29,18 +29,21 @@ The first repo is the home page (readme.md), and the second is the wiki where th
 
 ### If you want to submit pull requests
 
-1. Fork the one or both repositories from above (if you want to work on the wiki, it is best to modify the wiki directly via the web interface).
+**Deprecation Notice**
+Because of the way [Github](https://github.com/) operates, it is not currently possible to fork a repository's wiki and issue pull requests against it. Therefore these instructions are deprecated and will likely be removed in the future after community comment (November, 2019). While it is possible to fork and do pull requests against the main repo, the only file there is the readme, and changing that in this way while having to change the wiki by one of the above methods, does not seem reasonable.
+
+1. Fork one or both repositories from above (if you want to work on the wiki, it is best to modify the wiki directly via the web interface) or with direct git access.
 2. After writing changes, send a pull request for review.
 
 ## Documentation guidelines
 
-Following are some guidelines when submitting your contributions (you don’t have to follow all of them and we’ll leave room for exceptions):
+The following are some guidelines for submitting your contributions (you don’t have to follow all of them and we'll leave room for exceptions):
 
 1. If you are writing an add-on internals article (or a series of articles), please write your name (so that we can give you authorship credit) and the version of the add-on you are writing about. Don’t forget to include copyright notices (for the add-on and any libraries it uses) and disclaimer (if you are writing about an add-on that isn’t yours).
 2. If you’ll be documenting NVDA Core modules or functions, please base it from the latest official release or master branch at the time of your writing, and please give the full signature of the function you’re writing about (example, if writing about message function in the UI module, please use ui.message; similarly , if documenting various UIA objects, please use NVDAObjects.UIA.ClassName e.g. NVDAObjects.UIA.Toast). Let us not forget that Mick and Jamie are the real experts of NVDA source code.
 3. If your article references Windows API functions, please specify which DLL exposes this function (e.g. FindWindow is exposed by user32.dll). This is a must, as NVDA provides wrappers for various Windows API functions, housed in wrapper modules (for example, various wrappers for user32.dll functions live in winUser.py).
 4. Please provide references at the end of articles (you don’t have to, but it is encouraged). References may include links to MSDN entry for a particular Windows API function, documentation to third-party libraries mentioned and third-party resources. This helps readers learn more about how certain functions work, read more about libraries used and so on (to research them further).
-5. Note that this may change based on community feedback. Please let me (Joseph Lee) and other add-ons list members know if you find some flaws with these and things that need changing.
+5. Note that this may change based on community feedback. Please let Joseph Lee and other add-ons list members know if you find some flaws with these and things that need changing.
 
 ## Frequently Asked Questions
 
