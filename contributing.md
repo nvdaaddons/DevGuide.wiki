@@ -32,7 +32,7 @@ The first repo is the home page (readme.md), and the second is the wiki where th
 **Deprecation Notice**
 Because of the way [Github](https://github.com/) operates, it is not currently possible to fork a repository's wiki and issue pull requests against it. Therefore these instructions are deprecated and will likely be removed in the future after community comment (November, 2019). While it is possible to fork and do pull requests against the main repo, the only file there is the readme, and changing that in this way while having to change the wiki by one of the above methods, does not seem reasonable.
 
-1. Fork one or both repositories from above (if you want to work on the wiki, it is best to modify the wiki directly via the web interface) or with direct git access.
+1. Fork one or both repositories from above (if you want to work on the wiki, it is best to modify the wiki directly via the web interface or with git push access).
 2. After writing changes, send a pull request for review.
 
 ## Documentation guidelines
