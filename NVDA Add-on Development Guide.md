@@ -151,7 +151,7 @@ IMPORTANT: NVDA 2019.3 requires Python 3 development environment. Many examples 
 
 ## Authors, Contributions, and Copyright
 
-This guide was originally written by Joseph Lee ([@josephsl](https://github.com/josephsl)), and is shaped by the NVDA user and developer community. As of March 2020, it is being maintained and revised by Luke Davis ([@XLTechie](https://github.com/XLTechie)). We welcome your feedback and contributions.
+This guide is primarily maintained, and was originally written, by Joseph Lee ([@josephsl](https://github.com/josephsl)), and is shaped by the NVDA user and developer community. Luke Davis ([@XLTechie](https://github.com/XLTechie)) sometimes serves as editor.
 
 Valuable contributions and corrections from the community are welcome.
 
