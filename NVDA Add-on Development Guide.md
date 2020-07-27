@@ -73,11 +73,13 @@ Latest version: July 2020 for NVDA 2020.2
     - [A few tips for beginners](#user-content-a-few-tips-for-beginners)
 - [Useful modules from NVDA core](#user-content-useful-modules-from-nvda-core)
     - [List of useful NVDA core modules and methods](#user-content-list-of-useful-nvda-core-modules-and-methods)
-    - [Example 1: am I on the right app where the focus is located?](#user-content-example-1-am-i-on-the-right-app-where-the-focus-is-located)
-    - [Example 2: Display a message in a browse mode document](#user-content-example-2-display-a-message-in-a-browse-mode-document)
-    - [Example 3: Announce the automation ID of a UIA object](#user-content-example-3-announce-the-automation-id-of-a-uia-object)
-    - [Example 4: Send keystrokes](#user-content-example-4-send-keystrokes)
-    - [Example 5: Stop speech whenever screen content changes if dynamic content change announcement is off](#user-content-example-5-stop-speech-whenever-screen-content-changes-if-dynamic-content-change-announcement-is-off)
+    - [Some real-life examples](#user-content-some-real-life-examples)
+        - [Example 1: am I on the right app where the focus is located?](#user-content-example-1-am-i-on-the-right-app-where-the-focus-is-located)
+        - [Example 2: Display a message in a browse mode document](#user-content-example-2-display-a-message-in-a-browse-mode-document)
+        - [Example 3: Announce the automation ID of a UIA object](#user-content-example-3-announce-the-automation-id-of-a-uia-object)
+        - [Example 4: Send keystrokes](#user-content-example-4-send-keystrokes)
+        - [Example 5: Stop speech whenever screen content changes if dynamic content change announcement is off](#user-content-example-5-stop-speech-whenever-screen-content-changes-if-dynamic-content-change-announcement-is-off)
+        - [Example 6: using script decorator](#user-content-example-6-using-script-decorator)
 - [Add-on module components and development tips](#user-content-add-on-module-components-and-development-tips)
     - [The Python Console](#user-content-the-python-console)
     - [Working with objects on screen](#user-content-working-with-objects-on-screen)
@@ -89,11 +91,13 @@ Latest version: July 2020 for NVDA 2020.2
     - [Examples of overlay classes and modified roles](#user-content-examples-of-overlay-classes-and-modified-roles)
     - [Input and output: scripts and UI messages](#user-content-input-and-output-scripts-and-ui-messages)
     - [Example 2: A basic script dictionary and message output](#user-content-example-2-a-basic-script-dictionary-and-message-output)
-    - [Example 3: Scripts for specific objects](#user-content-example-3-scripts-for-specific-objects)
+    - [Example 3: script information using script decorator](#user-content-example-3-script-information-using-script-decorator)
+        - [Script decorator arguments](#user-content-script-decorator-arguments)
+    - [Example 4: Scripts for specific objects](#user-content-example-4-scripts-for-specific-objects)
     - [Script lookup order and command conflicts](#user-content-script-lookup-order-and-command-conflicts)
     - [A few other remarks on scripts](#user-content-a-few-other-remarks-on-scripts)
     - [Events](#user-content-events)
-    - [Example 4: Announcing the changed name of a control](#user-content-example-4-announcing-the-changed-name-of-a-control)
+    - [Example 5: Announcing the changed name of a control](#user-content-example-5-announcing-the-changed-name-of-a-control)
     - [List of possible events](#user-content-list-of-possible-events)
     - [Events within objects](#user-content-events-within-objects)
     - [Other components](#user-content-other-components)
@@ -134,9 +138,12 @@ Latest version: July 2020 for NVDA 2020.2
         - [Example 2: A Three-Way Dialog](#user-content-example-2-a-three-way-dialog)
     - [Using The Log](#user-content-using-the-log)
     - [Threading](#user-content-threading)
+        - [Introduction](#user-content-introduction)
+        - [Threading scenarios](#user-content-threading-scenarios)
+        - [Threading examples](#user-content-threading-examples)
     - [Storing and Using Persistent Information Outside Your Add-on](#user-content-storing-and-using-persistent-information-outside-your-add-on)
 - [Miscellaneous information](#user-content-miscellaneous-information)
-- [Appendicies](#user-content-appendicies)
+- [Appendices](#user-content-appendices)
     - [Appendix A: add-on terms dictionary](#user-content-appendix-a-add-on-terms-dictionary)
     - [Appendix B: Programming and Python concepts every add-on developer needs to know](#user-content-appendix-b-programming-and-python-concepts-every-add-on-developer-needs-to-know)
     - [Appendix C: Add-on type comparison](#user-content-appendix-c-add-on-type-comparison)
@@ -482,7 +489,7 @@ The following lists available NVDA core modules and some useful methods and clas
     - `NVDAObjects.behaviors`: a collection of behaviors for specific controls, such as edit fields with or without selection detection, terminals, tool tips, help balloons, a way to simulate table commands in various controls and others.
     - `NVDAObjects.IAccessible`: a collection of MSAA/IAccessible objects, such as working with SysListView32 list views and others.
     - `NVDAObjects.JAB`: a collection of classes used when interfacing with Java applications and Java Access Bridge.
-    - `NVDAObjects.UIA`: various classes for objects powered by UI Automation. Since 2016, it is also the home of a collection of controls used in legacy (not Cyromium) Microsoft Edge and objects powered by EdgeHTML rendering engine.
+    - `NVDAObjects.UIA`: various classes for objects powered by UI Automation. Since 2016, it is also the home of a collection of controls used in legacy (not Chromium) Microsoft Edge and objects powered by EdgeHTML rendering engine.
     - `NVDAObjects.Window`: generic windows and other custom objects such as those found in Microsoft Excel.
 * Review facility (review.py): assists with working with review cursor.
 * Scripts support (scriptHandler.py): Handles scripts, methods executed due to the user pressing keyboard commands and other input.
@@ -997,7 +1004,7 @@ Yes. This is useful if you need to reference them from inside the add-on class. 
 
 Q. I want to save user settings for my add-on. Can this be done?
 
-Yes. You'll need to use a library that allows persistance, such as ConfigObj library (configObj), json, or pickle to manage configuration. Some add-ons (such as OCR) which uses configuration files store their configuration as an ini file in NVDA's user configuration folder. For global plugins, you can load and save user configuration from the add-on when the add-on is created (__init__) or finished (terminate), respectively. You cannot do this easily with app modules. Also, you'll need to provide a facility (commands, dialogs, etc.) where users can configure add-on settings.
+Yes. You'll need to use a library that allows persistence, such as ConfigObj library (configObj), JSON, or pickle to manage configuration. Some add-ons (such as OCR) which uses configuration files store their configuration as an ini file in NVDA's user configuration folder. For global plugins, you can load and save user configuration from the add-on when the add-on is created (__init__) or finished (terminate), respectively. You cannot do this easily with app modules. Also, you'll need to provide a facility (commands, dialogs, etc.) where users can configure add-on settings.
 
 Q. I have a script which calls a function that runs for a long time, and I cannot run NVDA commands when my script runs.
 
@@ -1221,7 +1228,7 @@ Here are other remarks regarding app modules:
   `from nvdaBuiltin.appModules.appName import *`\
   Where appName is the app module you wish to extend. For example, if you wish to support different controls in Windows calculator (calc.py), use:\
   `from nvdaBuiltin.appModules.calc import *`\
-* Many app modules (both built-in and third-party ones) use app names as part of the name for a constant (a value that doesn't change). For example, in NVDA's Powerpoint module (powerpnt.py), many constants starts with "PP". Similarly, in Station Playlist Studio app module, many constants in the app module file (splstudio.py) starts with "SPL". This is used to remind you where these constants are used.
+* Many app modules (both built-in and third-party ones) use app names as part of the name for a constant (a value that doesn't change). For example, in NVDA's Powerpoint module (powerpnt.py), many constants start with "PP". Similarly, in Station Playlist Studio app module, many constants in the app module file (splstudio.py) starts with "SPL". This is used to remind you where these constants are used.
 
 ## Drivers
 
@@ -1276,8 +1283,8 @@ An enhancer such as vision enhancement provider will look similar to a combinati
 * Enhancer identifier: a camel-case string such as "screenCurtain" that uniquely identifies this enhancer.
 * Friendly name: the name that'll appear under Vision dialog.
 * Supported enhancements: a frozen set of enhancement roles this provider will introduce..
-* Startup check: a routine that will ensure NVDA is running on a specific environment where the enhancer would be most helpful, such as ehcking for a specific Windows release.
-* Startup and shutdown: a class constructor that instructs the enhancer to come online and a "termiante" method that shuts it down.
+* Startup check: a routine that will ensure NVDA is running on a specific environment where the enhancer would be most helpful, such as checking for a specific Windows release.
+* Startup and shutdown: a class constructor that instructs the enhancer to come online and a "terminate" method that shuts it down.
 * Event registrar: if an enhancer wishes to respond to various actions performed by users, it can specify follow-up actions.
 
 ### A Few important things to remember before, during and after enhancer development
@@ -1308,7 +1315,7 @@ For developers wishing to read the code that powers various add-ons, you can sea
 Some of the useful and educational add-on repositories are:
 
 * [Add-on Template]: this is the source code repository for the community add-on template.
-* [Place markers by Noelia Martinez](https://github.com/nvdaes/placeMarkers): adds place marker functionality and provides a good example on using text infos.
+* [Place markers by Noelia Martinez](https://github.com/nvdaes/placeMarkers): adds place marker functionality and provides a good example of using text infos.
 * [Windows 10 App Essentials by Joseph Lee](https://github.com/josephsl/wintenApps): provides improved support for Windows 10 and various universal apps, considered a classic in how global plugins and app modules work together and includes examples of overlay classes and control behaviors that derives from UI Automation objects.
 * [Read Feeds by Noelia Martinez](https://github.com/nvdaes/readFeeds): eases discovery of feeds on various websites and includes a simple example of storing and validating add-on settings.
 * [NVDA Remote Support by Christopher Toth and Tyler Spivey](https://github.com/nvdaremote/nvdaremote): a popular add-on used for remote troubleshooting and technical support, provides examples of how various external Python libraries are used.
@@ -1391,14 +1398,14 @@ Do you wish to proceed?""",
 
 If a routine in an add-on runs for a long time, NVDA would appear to freeze or stop responding altogether. This is where threads come in - running a long-running task with a different thread, allowing NVDA to remain responsive.
 
-Although Python does support threads, it can run one thing at a time due to global interpreter lock (GIL). Thus, on computers with multiple processor cores, it is advised to use processes (via multiprocessing module) to allow Python interpreters to run on all cores. However, this workaround introduces latency and overhead, so for many scenarios, threads are prefered.
+Although Python does support threads, it can run one thing at a time due to global interpreter lock (GIL). Thus, on computers with multiple processor cores, it is advised to use processes (via multiprocessing module) to allow Python interpreters to run on all cores. However, this workaround introduces latency and overhead, so for many scenarios, threads are preferred.
 
 #### Threading scenarios
 
 Threads are useful if
 
 * You need to work on something while waiting for a result. For example, if a global plugin needs to access the internet for various tasks, a separate thread can be used for obtaining online information while NVDA is busy with something else.
-* Monitor things in the background without interupting NVDA. For example, an overlay class defined in an app module can use a thread to announce screen information as it changes in the background.
+* Monitor things in the background without interrupting NVDA. For example, an overlay class defined in an app module can use a thread to announce screen information as it changes in the background.
 * Run tasks periodically. For example, a speech synthesizer can use a timer thread to determine if a hardware synthesizer is ready or not.
 
 #### Threading examples
@@ -1447,7 +1454,7 @@ One limitation with threading.Timer is that it does not support repetitive tasks
 
 Please add additional material to this guide. We at NVDA Add-on Team welcome contributions from other add-on developers and users around the world.
 
-## Appendicies
+## Appendices
 
 ### Appendix A: add-on terms dictionary
 
@@ -1546,7 +1553,7 @@ If you write scripts for screen readers such as JAWS for Windows or Window-Eyes,
 | Length of a text field with easily retrievable value | len(obj.value) | This works if the value of the field can be found. |
 | Is a checkbox checked | controlTypes.STATE_CHECKED in obj.states | obj.states is a set. First, verify that the role is a checkbox. |
 | How many items are in a list | someList.childCount | Provided that the list provides correct underlying implementation to obtain item count. |
-| Where the object is located on screen | obj.location | This returns a tuple of four elements, namely x and y coordinates of the top-left corner of the object, as well as length and width. For example, on the Shelel (desktop) object with screen resolution of 1920 by 1080 pixels, the return value will be (0, 0, 1920, 1080. |
+| Where the object is located on screen | obj.location | This returns a tuple of four elements, namely x and y coordinates of the top-left corner of the object, as well as length and width. For example, on the Shell (desktop) object with screen resolution of 1920 by 1080 pixels, the return value will be (0, 0, 1920, 1080. |
 | Is this an MSAA control | isinstance(obj, NVDAObjects.IAccessible.IAccessible) | A typical implementation is to import IAccessible from NVDAObjects.IAccessible and doing isinstance(obj, IAccessible). |
 | Position of a MSAA list item | item.IAccessibleChildID | Provided that this is properly implemented. The default for controls other than list items, treeview items and what not is 0. |
 | I need to work with IAccessible object methods directly | obj.IAccessibleObject.method | First, find out how to use the given MSAA method for a control, then retrieve the IAccessible object itself and call the needed method. |
@@ -1607,7 +1614,7 @@ The following describes notable changes between Python 2 and 3 and tips for maki
 | Concept or task | Python 2| Python 3 | Compatibility tips |
 | ------- | --------- | -------- | -------- |
 | Print text | print text | print(text) | The latter also works on Python 2. |
-| Default text format | ANSI | Unicode | Unicode is prefered. To do so, prefix text with a "u". |
+| Default text format | ANSI | Unicode | Unicode is preferred. To do so, prefix text with a "u". |
 | Range | xrange | range | If you are not concerned with performance, use range. |
 | Reduce/accumulate | reduce | functools.reduce | |
 | Map and filter returns | list | iterator | If you want maximum compatibility, wrap a call to map or filter inside a list function call. |
