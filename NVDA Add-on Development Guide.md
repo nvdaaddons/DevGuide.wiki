@@ -369,7 +369,7 @@ Our first example lets us sound a beep for one second when we press NVDA+A. But 
 3. Then we wrote `import tones` to import (load, or include) the tones module, a built-in module from NVDA. Whenever you wish to use a method from a given module, import the needed module(s).
 4. Next, we defined a class called GlobalPlugin. The text inside the brackets tells us where this class is coming from (more on this concept in a second). A class, in programming, describes an object, such as a person, a desk, a program and others.
 5. Inside the class, we wrote a method (function) called `script_doBeep`. This is an example of a script, a method that'll be run or executed when you press a command. Inside this script, we wrote `tones.beep(440, 1000)` to tell NVDA to sound a middle A tone for 1 second. In programming, a function can take arguments, or a set or parameters which tells the function what to do based on the given values (we'll meet them later). In fact, many methods you'll be writing, including our doBeep script takes one or more arguments. More on scripts later as we journey through the guide.
-6. Lastly, we wrote a simple dictionary (a collection) to store our command (script) bindings for our doBeep script. Here, we told NVDA to assign NVDA+A command for doBeep script.
+6. Lastly, we wrote a simple dictionary (a collection) to store our command (script) bindings for our doBeep script. Here, we told NVDA to assign NVDA+A command for doBeep script. Later you will learn a handy trick that will let you specify script bindings and other information at the same time as the script itself.
 
 Save this file, then restart NVDA. Now whenever you press NVDA+A, you'll hear a middle A tone for 1 second. Once you are comfortable with the add-on code and how it is laid out, you can delete the newly created .py file.
 
@@ -485,6 +485,7 @@ The following lists available NVDA core modules and some useful methods and clas
     - `NVDAObjects.behaviors`: a collection of behaviors for specific controls, such as edit fields with or without selection detection, terminals, tool tips, help balloons, a way to simulate table commands in various controls and others.
 * Review facility (review.py): assists with working with review cursor.
 * Scripts support (scriptHandler.py): Handles scripts, methods executed due to the user pressing keyboard commands and other input.
+    - scriptHandler.script: a decorator that allows information about the bound script to be defined while defining the script itself, including description (input help message), gesture/gestures (commands, the latter used for a list of gestures), and script category.
 * Speech output (speech): Controls speech output.
 * Synthesizer driver support (synthDriverHandler.py): This is the core module needed for speech synthesizer add-ons.
 * Widget text access (textInfos): Allows access to text for widget and documents.
@@ -562,6 +563,28 @@ The below code is a handler for a name change event that stops speech whenever s
 		def event_nameChange(self, obj, nextHandler):
 			if not config.conf["presentation"]["reportDynamicContentChanges"]:
 				speech.cancelSpeech()
+
+### Example 6: using script decorator
+
+A decorator is a function that wraps and returns another function while performing internal operations. For example, a decorator can make changes to the internals of a function or check something on behalf of another function without the wrapped function being aware of what's happening.
+
+In NvDA 2018.3, a special decorator named scriptHandler.script was introduced to make it easier to define information about a script. A script's description (input help mode message), gesture or gestures (commands bound to this script), and script category can be assigned as you define the script.
+
+Recall the first example where a beep was heard when NVDA+A was pressed. The drawback is that the actual script and the command (gesture) associated with it were defined in different places. You can group them by using script decorator (scriptHandler.script) as shown below.
+
+	# Add-on development first example global plugin, now edited to use script decorator
+	
+	import globalPluginHandler
+	import scriptHandler
+	import tones
+	
+	class GlobalPlugin(globalPluginHandler.GlobalPlugin):
+	
+		@scriptHandler.script(gesture="kb:NVDA+A")
+		def script_doBeep(self, gesture):
+			tones.beep(440, 1000)  # Beep a standard middle A for 1 second.
+
+Throughout this guide, whenever script examples are shown, script decorator will be used unless noted otherwise.
 
 This is just a sample of what various NVDA modules and functions can do in your add-on. We'll tour add-on components and meet more functions throughout this guide.
 
@@ -709,7 +732,7 @@ Another crucial component of add-ons is handling commands from users and display
 
 A script is a method run when the user performs certain commands. For example, when you press NVDA+T, NVDA runs a script in global commands module called SayTitle. In Poedit, for instance, when a translator presses Control+Shift+A, NVDA will read translator comments added by the programmer to help clarify a given translatable string. This command is not a native NVDA command, but it is defined in the Poedit app module to perform this function.
 
-Typically, an add-on which accepts scripts will have a list of command:function mapped somewhere in the module. The simplest is a gestures (commands) dictionary, a python dictionary (typically named __gestures) which holds commands as keys and scripts as values for these keys (more than one key, or command can be bound to scripts). These dictionaries are loaded when add-on loads and is cleared when either NVDA exits or the app for the app module loses focus (that is, the user has switched to another program).
+Typically, an add-on which accepts scripts will have a list of command:function mapped somewhere in the module. The simplest is a gestures (commands) dictionary, a python dictionary (typically named __gestures) which holds commands as keys and scripts as values for these keys (more than one key, or command can be bound to scripts). Alternatively, information about each script such as its description and bound gestures can be specified through script decorator. These dictionaries are loaded when add-on loads and is cleared when either NVDA exits or the app for the app module loses focus (that is, the user has switched to another program).
 
 Another way to bind scripts is via runtime insertion. This is done by creating another gestures dictionary apart from __gestures dictionary which holds context-sensitive gestures such as manipulating a single control. Then the developer would use inputCore.bindGesture (or inputCore.bindGestures if more than one gestures/scripts are defined) to define certain gestures for a time, then using inputCore.clearGestures then inputCore.bindGestures(__gestures) to remove the added gestures. A more elegant way, which involves scripts for specific objects, will be covered when we talk about app modules and assigning gestures to specific parts of a program.
 
@@ -739,20 +762,52 @@ In this example, we'll define two scripts called "sayHello" and say"GoodBye", th
 
 Now when you press Control+NVDA+1, NVDA will say, "Hello", and when you press Control+NVDA+2, NVDA will say, "Good bye." This is the basic code on receiving commands and sending messages.
 
-### Example 3: Scripts for specific objects
+### Example 3: script information using script decorator
 
-As in specialist objects above, scripts can be assigned to certain objects by specifying gestures dictionary for this particular object. Here is an example from an app module which defines scripts for main window of a media player program:
+As we have seen with an example above, script decorator can be used to assign gestures to scripts easily. But script decorator can do more than assign gestures: it can be used to provide additional information such as input help message for a script.
+
+In addition to the modified example 2, the below example will add input help message for both scripts, along with letting Control+NVDA+3 to let NVDA say "good bye".
+
+	# An example fragment for script decorator usage from a global plugin.
+	import ui
+	from scriptHandler import script
+	
+	@script(
+		description="Says Hello",
+		gesture="kb:control+NVDA+1"
+	)
+	def script_sayHello(self, gesture):
+		ui.message("Hello!")
+	
+	@script(
+		description="Says good bye",
+		gestures=["kb:Control+NVDA+2", "kb:Control+NVDA+3"]
+	)
+	def script_sayGoodBye(self, gesture):
+		ui.message("Good Bye!")
+
+#### Script decorator arguments
+
+You can pass in the following information about a script to script decorator:
+
+* description: short description about a script. This will be presented in input help mode and in input gestures dialog.
+* category: the category associated with this script, used to group the script under an appropriate category in input gestures dialog.
+* gesture: a single gesture bound to the script.
+* gestures: a list of gestures bound to this script.
+
+### Example 4: Scripts for specific objects
+
+As in specialist objects above, scripts can be assigned to certain objects by specifying gestures dictionary for this particular object. Here is an example from an app module which defines scripts for main window of a media player program, defined using script decorator:
 
 	# Scripts for objects for a program.
 	from NVDAObjects.IAccessible import IAccessible
+	from scriptHandler import script
 	
 	class Player(IAccessible)
+	
+		@script(gesture="kb:NVDA+T")
 		def script_saySongName(self, gesture):
 			ui.message(self.songTitle_) #Suppose if that variable has been defined.
-	
-		__gestures={
-			"kb:NVDA+T":"saySongTitle"
-		}
 	
 	# And in the main app module:
 	def chooseNVDAObjectOverlayClasses(self, obj, clsList):
@@ -780,9 +835,9 @@ Because of the above rule, one should be careful when defining a script for an a
 
 * You can use any modifiers as parts of commands for scripts (for example, Alt+NVDA+letter). However, in order to avoid command conflicts, try minimizing use of commands that programs might use such as Control+letter, Alt+Shift+letter and so on.
 * When assigning keyboard commands, keyboard key labels are case insensitive.
-* You can define a script category to show the user where your add-on script will be used (shown in Input Gestures dialog in NVDA 2013.3 or later). There are two ways of doing this: module level via `scriptCategory` attribute from the add-on module, or designating the category for each script via `script_name.category` attribute. It is recommended that you name your script category the same as the add-on name.
-* You can define the input help mode message for a script by using `__doc__` attribute (commonly known as docstrings). The __doc__ attribute is also used in Input Gestures dialog to show the description for a script.
-* If you need to leave one or more scripts unassigned (for example, if a gesture conflicts with a global command), do not include the gesture binding for the script in the gestures dictionary. This helps minimize gesture conflicts and allows users to assign custom gestures for scripts.
+* You can define a script category to show the user where your add-on script will be used (shown in Input Gestures dialog in NVDA 2013.3 or later). There are two ways of doing this: module level via `scriptCategory` attribute from the add-on module, or designating the category for each script via either `script_name.category` attribute or as part of script decorator by defining the category argument. It is recommended that you name your script category the same as the add-on name.
+* You can define the input help mode message for a script by either using `__doc__` attribute (commonly known as docstrings) or by passing in a short description to description argument of script decorator. Script description is also used in Input Gestures dialog to show the description for a script.
+* If you need to leave one or more scripts unassigned (for example, if a gesture conflicts with a global command), do not include the gesture binding for the script in the gestures dictionary or do not define gesture/gestures argument in script decorator. This helps minimize gesture conflicts and allows users to assign custom gestures for scripts.
 * If there are two objects, A and B and if B inherits from A and both contain same command for a script, you can assign "None" to script name in object B (subclass) to bypass a command when dealing with commands from object B. For example, if F10 is defined for both objects and F10 is not used in object B, you can assign object B's F10 command to "None" so F10 can be sent to the operating system. This is implemented in some NVDA core modules and in StationPlaylist Studio add-on.
 
 ### Events
@@ -810,7 +865,7 @@ For object events, use:
 
 In fact, we have met an actual "event" before: `event_NVDAObject_init`. This is a special event (one of many events defined in NVDA) fired when NVDA meets a new object and initializes it according to your input (see the section on overriding object properties for more information). Let's meet other events you may see while writing your add-on.
 
-### Example 4: Announcing the changed name of a control
+### Example 5: Announcing the changed name of a control
 
 The below code came from one of the add-on app modules.
 
@@ -963,6 +1018,10 @@ Q. My app module that was stored under appModules folder in user configuration f
 
 This is because NVDA 2019.1 will not load custom extension code stored in subfolders of user configuration folder anymore. See the section on scratchpad for details.
 
+Q. Should I convert gestures dictionary and script docstring attribute to script decorator?
+
+It is up to you whether or not you wish to use older gestures dictionary and script docstring or the newer script decorator to define script information. For new add-ons, script decorator is preferred for easily defining script information on the spot.
+
 We did not include programming or Python-related FAQ's, as there are sites which answers questions about Python such as coding style. Consult these documents if you have issues with Python code.
 
 Now that we have covered basic add-on components, let's learn about how to package what you know in your add-on modules themselves: global plugins, app modules, drivers, and enhancers.
@@ -1022,16 +1081,17 @@ The global plugin, named brailleWrite.py, would look like this:
 	
 	import qtbrl # The braille entry module.
 	import globalPluginHandler
+	from scriptHandler import script
 	
 	class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		brlentry = False # Braille entry is not active.
 		
+		@script(
+			description="Toggles braille entry on or off.",
+			gesture="kb:NVDA+X"
+		)
 		def script_toggleBrailleEntry(self, gesture):
 			self.brlentry = True if not self.brlentry else False # Toggle braille entry mode.
-		script_toggleBrailleEntry.__doc__="Toggles braille entry on or off."
-		__gestures={
-			"kb:NVDA+X":"toggleBrailleEntry"
-		}
 
 With this background in mind, try some of the short exercises below.
 
@@ -1084,17 +1144,16 @@ The app module for Notepad would look like this:
 	import appModuleHandler
 	import api
 	import ui
+	from scriptHandler import script
 	
 	class AppModule(appModuleHandler.AppModule):
+	
+		@script(gesture="kb:NVDA+S")
 		def script_sayLineNumber(self, gesture):
 			# Suppose line number is in the form "  ln 1".
 			lineNumList = api.getStatusBar().name.split()
 			lineNum = lineNumLisst[2]+linenumList[3]
 			ui.message(lineNum)
-		
-		__gestures={
-			"kb:NVDA+S":"sayLineNumber"
-		}
 
 So whenever you run Notepad, when you press NVDA+S, NVDA will say line number.
 
