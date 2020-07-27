@@ -505,11 +505,11 @@ The following lists available NVDA core modules and some useful methods and clas
 
 The modules without .py extension are directories, containing specialist modules. There are other useful methods out there in addition to the list above, but the above are the most useful ones. See the NVDA source code documentation for other methods, or see the examples below on how these methods and others are used throughout the life of an add-on.
 
-## Some real-life examples
+### Some real-life examples
 
-Before we get into individual add-on components, let's look at some simplified real-life examples illustrating what we saw so far, as well as some common scenarios you may encounter when writing add-ons.
+Let's go through some simplified real-life examples demonstrating how the components listed above are used in common add-on writing scenarios.
 
-### Example 1: am I on the right app where the focus is located?
+#### Example 1: am I on the right app where the focus is located?
 
 The below code checks whether the navigator object is located somewhere on the same app or not.
 
@@ -523,7 +523,7 @@ The below code checks whether the navigator object is located somewhere on the s
 
 The `api.getNavigatorObject()` function returns the current navigator object, the object you are interested in as opposed to focused object. Each NVDA object includes `appModule` member which records on which app an object is located.
 
-### Example 2: Display a message in a browse mode document
+#### Example 2: Display a message in a browse mode document
 
 In NVDA 2015.2 and later, it became possible to display a message in a browse mode window so people can use browse mode commands to review the message content. The below code displays "Hello world" in a document window.
 
@@ -533,7 +533,7 @@ In NVDA 2015.2 and later, it became possible to display a message in a browse mo
 
 The isHtml flag tells NVDA to treat the message as an HTML text.
 
-### Example 3: Announce the automation ID of a UIA object
+#### Example 3: Announce the automation ID of a UIA object
 
 In UI Automation, automation ID is used to identify different screen elements. The following code displays this information in a browsable window.
 
@@ -546,7 +546,7 @@ In UI Automation, automation ID is used to identify different screen elements. T
 			UIAElement = obj.UIAElement
 			ui.browseableMessage(UIAElement.cachedAutomationId, isHtml=True)
 
-### Example 4: Send keystrokes
+#### Example 4: Send keystrokes
 
 You can ask NVDA to send specific keystrokes by instantiating a keyboard gesture object.
 
@@ -555,7 +555,7 @@ You can ask NVDA to send specific keystrokes by instantiating a keyboard gesture
 	def sendApplicationsKey():
 		keyboardHandler.KeyboardInputGesture.fromName("applications").send()
 
-### Example 5: Stop speech whenever screen content changes if dynamic content change announcement is off
+#### Example 5: Stop speech whenever screen content changes if dynamic content change announcement is off
 
 The below code is a handler for a name change event that stops speech whenever screen content changes if dynamic content change announcement is off.
 
@@ -569,7 +569,7 @@ The below code is a handler for a name change event that stops speech whenever s
 			if not config.conf["presentation"]["reportDynamicContentChanges"]:
 				speech.cancelSpeech()
 
-### Example 6: using script decorator
+#### Example 6: using script decorator
 
 A decorator is a function that wraps and returns another function while performing internal operations. For example, a decorator can make changes to the internals of a function or check something on behalf of another function without the wrapped function being aware of what's happening.
 
