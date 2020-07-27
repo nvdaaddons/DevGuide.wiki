@@ -457,8 +457,9 @@ The following lists available NVDA core modules and some useful methods and clas
 * ARIA support (aria.py): Implements support for Accessible Rich Internet Applications (ARIA).
 * Base object collection (baseObject.py): Contains useful base objects such as scriptable objects (see the chapter on NVDA objects and overlay objects for more information).
 * Braille input and output subsystem (braille.py, brailleInput.py): Controls braille output to and input from braille displays, needed by braille display driver add-ons.
-* Build-in modules (builtin.py): Allows access to builtin modules when working with add-ons.
+* Built-in modules (builtin.py): Allows access to builtin modules when working with add-ons.
 * Configuration (config): Manages configuration and profiles (profiles are available in 2013.3 or later).
+* Content recognition engines (contentRecog packages): adds ability to use OCR and other methods to recognize content in various scenarios. NVDA ships with Windows 10 OCR engine.
 * Controls and states collection (controlTypes.py): Includes dictionaries on control types (roles) and possible states that a control can be in.
 * Events (eventHandler.py): Handles various events such as gaining focus. One function in particular is useful in app modules:
     - `eventHandler.requestEvents(process ID, window class name for the control, event to be requested)`: Allows NVDA to listen to specific events for certain controls while using another app.
@@ -470,7 +471,7 @@ The following lists available NVDA core modules and some useful methods and clas
 * Global Plugin subsystem (globalPluginHandler.py): The module needed for controlling global plugins.
 * NVDA GUI (gui): A collection of classes used by NVDA to display its messages graphically. Includes GUI's for NVDA menu, add-on manager and others.
 * Hardware port utilities and input/output management (hwPortUtils.py, hwIo.py): A set of utilities for communicating over serial and other hardware ports, useful during driver add-on development.
-* IAccessible support (IAccessibleHandler.py, IAccessible objects): Used for supporting Microsoft Active Accessibility (MSAA)/IAccessible controls.
+* IAccessible support (IAccessibleHandler, IAccessible objects): Used for supporting Microsoft Active Accessibility (MSAA)/IAccessible controls.
 * Input management (inputCore.py): Manages input from the user.
 * Java Access Bridge support (JABHandler.py): A collection of methods used for supporting JAB subsystem used for Java applications.
 * Keyboard input (keyboardHandler.py): Supports entering commands from the keyboard.
@@ -480,11 +481,11 @@ The following lists available NVDA core modules and some useful methods and clas
 * Mouse support (mouseHandler.py): Supports mouse commands.
 * NVDA objects collection (NVDAObjects): A collection of NVDA objects or controls used in many applications and standards such as UIA (User Interface Automation). Some objects require special actions to be performed, and these are specified in behaviors module in NVDA objects package. Some of the common ones include:
     - `NVDAObjects.NVDAObject`: the base class for NVDA objects that define events, properties and so on.
+    - `NVDAObjects.behaviors`: a collection of behaviors for specific controls, such as edit fields with or without selection detection, terminals, tool tips, help balloons, a way to simulate table commands in various controls and others.
     - `NVDAObjects.IAccessible`: a collection of MSAA/IAccessible objects, such as working with SysListView32 list views and others.
     - `NVDAObjects.JAB`: a collection of classes used when interfacing with Java applications and Java Access Bridge.
-    - `NVDAObjects.UIA`: various classes for objects powered by UI Automation. Since 2016, it is also the home of a collection of controls used in Microsoft Edge and objects powered by EdgeHTML rendering engine.
+    - `NVDAObjects.UIA`: various classes for objects powered by UI Automation. Since 2016, it is also the home of a collection of controls used in legacy (not Cyromium) Microsoft Edge and objects powered by EdgeHTML rendering engine.
     - `NVDAObjects.Window`: generic windows and other custom objects such as those found in Microsoft Excel.
-    - `NVDAObjects.behaviors`: a collection of behaviors for specific controls, such as edit fields with or without selection detection, terminals, tool tips, help balloons, a way to simulate table commands in various controls and others.
 * Review facility (review.py): assists with working with review cursor.
 * Scripts support (scriptHandler.py): Handles scripts, methods executed due to the user pressing keyboard commands and other input.
     - scriptHandler.script: a decorator that allows information about the bound script to be defined while defining the script itself, including description (input help message), gesture/gestures (commands, the latter used for a list of gestures), and script category.
