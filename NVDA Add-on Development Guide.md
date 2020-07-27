@@ -505,6 +505,10 @@ The following lists available NVDA core modules and some useful methods and clas
 
 The modules without .py extension are directories, containing specialist modules. There are other useful methods out there in addition to the list above, but the above are the most useful ones. See the NVDA source code documentation for other methods, or see the examples below on how these methods and others are used throughout the life of an add-on.
 
+## Some real-life examples
+
+Before we get into individual add-on components, let's look at some simplified real-life examples illustrating what we saw so far, as well as some common scenarios you may encounter when writing add-ons.
+
 ### Example 1: am I on the right app where the focus is located?
 
 The below code checks whether the navigator object is located somewhere on the same app or not.
@@ -587,7 +591,7 @@ Recall the first example where a beep was heard when NVDA+A was pressed. The dra
 
 Throughout this guide, whenever script examples are shown, script decorator will be used unless noted otherwise.
 
-This is just a sample of what various NVDA modules and functions can do in your add-on. We'll tour add-on components and meet more functions throughout this guide.
+This is just a sample of things you can encounter as you write add-ons and how you can use various NVDA components to achieve what you want. We'll tour add-on components and meet more functions throughout this guide.
 
 ## Add-on module components and development tips
 
