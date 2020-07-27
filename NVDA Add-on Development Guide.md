@@ -33,9 +33,7 @@ Please report your experiences with translations, and we will do our best to adj
 
 # NVDA Add-on Development Guide
 
-Latest version: March 2020 for NVDA 2019.3
-
-IMPORTANT: NVDA 2019.3 requires Python 3 development environment. Many examples from this guide will work on both Python 2 and 3 unless otherwise specified.
+Latest version: July 2020 for NVDA 2020.2
 
 ---
 
