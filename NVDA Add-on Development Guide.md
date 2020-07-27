@@ -653,7 +653,7 @@ Here is the code to implement this feature:
 	import appModuleHandler
 	
 	class AppModule(appModuleHandler.AppModule):
-		
+	
 		sliderChildIndex = -1 # The variable to store the child index.
 		
 		def getSliderValue(self):
@@ -666,7 +666,7 @@ In this code, the method `fg.children[index]` is used to retrieve the child with
 However, this code has an issue: what if the slider value is actually within the first child of the actual slider control? One way to fix this is to check the object's role. The modified code looks like this:
 
 	def getSliderValue(self):
-		from controltypes import ROLE_SLIDER # It is possible to import from within a method.
+		from controlTypes import ROLE_SLIDER # It is possible to import from within a method.
 		fg = api.getForegroundObject()
 		slider = fg.lastChild
 		if slider.role == ROLE_SLIDER: return slider.firstChild.value
@@ -701,6 +701,7 @@ An example of the first case: modifying an attribute.
 
 	# Reassign some Delphi forms as window.
 	from controlTypes import ROLE_WINDOW
+	
 	def event_NVDAObject_init(self, obj):
 		if obj.windowClassName == "TForm": obj.role = ROLE_WINDOW
 
@@ -1165,6 +1166,7 @@ Openbook is a scanning and reading program from Freedom scientific. Since Openbo
 	import appModuleHandler
 	
 	class AppModule(appModuleHandler.AppModule):
+	
 		sleepMode = True
 
 With that single line of code, NVDA will enter sleep mode in that program (you should do this only if the program provides speech and/or braille support on its own).
@@ -1182,6 +1184,7 @@ The below code allows NVDA to announce value changes while focused on another ap
 	import eventHandler
 	
 	class AppModule(appModuleHandler.AppModule):
+	
 		def __init__(self, *args, **kwargs):
 			super(AppModule, self).__init__(*args, **kwards)
 			eventHandler.requestEvents(self.processID, "MessengerWindow", "valueChange")
@@ -1429,7 +1432,7 @@ There are two timers you can use: threading.Timer or wx.Timer. The below app mod
 			messageTimer = threading.Timer(10.0, ui.message, args="this is a timer message", ))
 			messageTimer.start()
 
-One limitation with threading.Timer is that it does not support repetetive tasks, and for these, you need to use wx.Timer.
+One limitation with threading.Timer is that it does not support repetitive tasks, and for these, you need to use wx.Timer.
 
 ### Storing and Using Persistent Information Outside Your Add-on
 
