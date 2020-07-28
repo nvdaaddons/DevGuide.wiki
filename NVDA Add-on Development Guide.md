@@ -272,7 +272,7 @@ To create an add-on for NVDA, please make sure your system meets the following r
 
 * NVDA:
     - A version of NVDA is available on your computer (either a portable or installed version will work, but we strongly recommend that you install a copy of NVDA on your development computer). Download NVDA from the [NV Access download page](https://www.nvaccess.org/download/).
-    - Even better: we recommend installing the latest master (alpha) or beta development version to keep up to date with core API changes. You can download the latest snapshots at https://community.nvda-project.org/wiki/Snapshots.
+    - Even better: we recommend installing the latest master (alpha) or beta development version to keep up to date with core API changes. You can download the latest snapshots at https://www.nvaccess.org/files/nvda/snapshots/.
 * Python:
     - Python 3.7 series, version 3.7.8 32-bit for Windows: https://www.python.org/downloads/release/python-378/
     - Although the add-ons community do understand that Python 2 might be required for backward compatibility, we do not recommend using it in production environments.
