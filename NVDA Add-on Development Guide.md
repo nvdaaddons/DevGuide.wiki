@@ -659,6 +659,7 @@ Suppose you are asked by a user to give him the value of a slider in a program u
 
 Here is the code to implement this feature:
 
+```python
 	# Object example 1
 	
 	import api
@@ -672,16 +673,19 @@ Here is the code to implement this feature:
 			fg = api.getForegroundObject()
 			sliderVal = fg.children[self.sliderChildIndex].value
 			return sliderVal
+```
 
 In this code, the method `fg.children[index]` is used to retrieve the child with the given index (here, since we said the toolbar is the last child, the index would be minus 1, or the very last child; we could have used fg.lastChild). Alternatively, you can use `fg.getChild(-1) in certain situations (IAccessible, for example).)
 
 However, this code has an issue: what if the slider value is actually within the first child of the actual slider control? One way to fix this is to check the object's role. The modified code looks like this:
 
+```python
 	def getSliderValue(self):
 		from controlTypes import ROLE_SLIDER # It is possible to import from within a method.
 		fg = api.getForegroundObject()
 		slider = fg.lastChild
 		if slider.role == ROLE_SLIDER: return slider.firstChild.value
+```
 
 Thus, when we know for sure that we're dealing with the slider, the method returns the value of the slider's first child (if that is the case). Note the two equals signs for equality, as opposed to just one equals sign for assignment.
 
@@ -711,16 +715,19 @@ Below examples illustrate the uses of the two overlay and attribute modification
 
 An example of the first case: modifying an attribute.
 
+```python
 	# Reassign some Delphi forms as window.
 	from controlTypes import ROLE_WINDOW
 	
 	def event_NVDAObject_init(self, obj):
 		if obj.windowClassName == "TForm": obj.role = ROLE_WINDOW
+```
 
 This means that whenever we encounter a window with the class name of "TForm", NVDA will treat this as a normal window.
 
 Example 2 deals with an app module which has two objects for dealing with specific parts of a program, then uses chooseNVDAObjectOverlayClasses to assign the logic for each control.
 
+```python
 	#An example of overlay classes
 	
 	class enhancedEdit(IAccessible):
@@ -734,6 +741,7 @@ Example 2 deals with an app module which has two objects for dealing with specif
 	def chooseNVDAObjectOverlayClasses(self, obj, clsList):
 		if obj.windowClassName == "myEdit": clsList.insert(0, enhancedEdit)
 		elif obj.windowClassName == "TWindow": clsList.insert(0, mainWindow)
+```
 
 In both cases, the object that we wish to check must be inserted as the first element of the clsList. The effect is that these custom objects will take precedence when looking up gestures or code (behavior) for the object, and in the developer info, these custom objects will come first when MRO (Method Resolution Order) for the navigator object is displayed.
 
@@ -759,6 +767,7 @@ As of time of writing, NVDA supports input from the keyboard, braille displays w
 
 In this example, we'll define two scripts called "sayHello" and say"GoodBye", then bind them into two separate gestures.
 
+```python
 	# An example fragment for script assignment from a global plugin.
 	import ui
 	
@@ -772,6 +781,7 @@ In this example, we'll define two scripts called "sayHello" and say"GoodBye", th
 		"kb:control+NVDA+1":"sayHello",
 		"kb:Control+NVDA+2":"sayGoodBye"
 	}
+```
 
 Now when you press Control+NVDA+1, NVDA will say, "Hello", and when you press Control+NVDA+2, NVDA will say, "Good bye." This is the basic code on receiving commands and sending messages.
 
@@ -779,8 +789,9 @@ Now when you press Control+NVDA+1, NVDA will say, "Hello", and when you press Co
 
 As we have seen with an example above, script decorator can be used to assign gestures to scripts easily. But script decorator can do more than assign gestures: it can be used to provide additional information such as input help message for a script.
 
-In addition to the modified example 2, the below example will add input help message for both scripts, along with letting Control+NVDA+3 to let NVDA say "good bye".
+In addition to the modified example 2, the below example will add an input help message for both scripts, along with setting Control+NVDA+3 to make NVDA say "good bye".
 
+```python
 	# An example fragment for script decorator usage from a global plugin.
 	import ui
 	from scriptHandler import script
@@ -798,6 +809,7 @@ In addition to the modified example 2, the below example will add input help mes
 	)
 	def script_sayGoodBye(self, gesture):
 		ui.message("Good Bye!")
+```
 
 #### Script decorator arguments
 
@@ -812,6 +824,7 @@ You can pass in the following information about a script to script decorator:
 
 As in specialist objects above, scripts can be assigned to certain objects by specifying gestures dictionary for this particular object. Here is an example from an app module which defines scripts for main window of a media player program, defined using script decorator:
 
+```python
 	# Scripts for objects for a program.
 	from NVDAObjects.IAccessible import IAccessible
 	from scriptHandler import script
@@ -825,6 +838,7 @@ As in specialist objects above, scripts can be assigned to certain objects by sp
 	# And in the main app module:
 	def chooseNVDAObjectOverlayClasses(self, obj, clsList):
 		if obj.windowClassName == "PlayerWindow": clsList.insert(0, Player)
+```
 
 There is something odd going on with this example: normally, when you press NVDA+T, NVDA says the title of the current window, but in this example, it announces the name of the song instead. This is the result of script lookup (see below) where the script for the current object is run instead of title script from global commands. This is a common way of binding new scripts at runtime.
 
@@ -867,14 +881,18 @@ Depending on where the event is defined, you'll need two or four things when def
 
 A typical event routine looks like this:
 
+```python
 	def event_eventName(self, obj, nextHandler):
 		# Do some action.
 		nextHandler()
+```
 
 For object events, use:
 
+```python
 	def event_eventName(self):
 		# Event routine.
+```
 
 In fact, we have met an actual "event" before: `event_NVDAObject_init`. This is a special event (one of many events defined in NVDA) fired when NVDA meets a new object and initializes it according to your input (see the section on overriding object properties for more information). Let's meet other events you may see while writing your add-on.
 
@@ -884,9 +902,11 @@ The below code came from one of the add-on app modules.
 
 Below is a routine for an event which tells you the name of some text on the screen when the text changes.
 
+```python
 	def event_nameChange(self, obj, nextHandler):
 		if obj.windowClassName == "TStaticText": ui.message(obj.name)
 		nextHandler()
+```
 
 As you can see, whenever the text object's name changes, NVDA will announce the new name to the user. The "name change" event is one of the many events that you can define custom actions for in your add-on (the complete list is below).
 
@@ -1035,7 +1055,7 @@ Q. Should I convert gestures dictionary and script docstring attribute to script
 
 It is up to you whether or not you wish to use older gestures dictionary and script docstring or the newer script decorator to define script information. For new add-ons, script decorator is preferred for easily defining script information on the spot.
 
-We did not include programming or Python-related FAQ's, as there are sites which answers questions about Python such as coding style. Consult these documents if you have issues with Python code.
+We did not include programming or Python-related FAQ's, as there are sites which answer questions about Python such as coding style. Consult these documents if you have issues with Python code.
 
 Now that we have covered basic add-on components, let's learn about how to package what you know in your add-on modules themselves: global plugins, app modules, drivers, and enhancers.
 
@@ -1090,6 +1110,7 @@ You are meeting with a client who uses Duxbury braille translator (a popular bra
 
 The global plugin, named brailleWrite.py, would look like this:
 
+```python
 	# An example global plugin.
 	
 	import qtbrl # The braille entry module.
@@ -1105,6 +1126,7 @@ The global plugin, named brailleWrite.py, would look like this:
 		)
 		def script_toggleBrailleEntry(self, gesture):
 			self.brlentry = True if not self.brlentry else False # Toggle braille entry mode.
+```
 
 With this background in mind, try some of the short exercises below.
 
@@ -1153,7 +1175,8 @@ Suppose you wish to find out which line you're editing in Notepad. Assuming that
 
 The app module for Notepad would look like this:
 
-	# The example app module for Notepad, notepad.py.
+```python
+	# Example app module for Notepad, notepad.py.
 	import appModuleHandler
 	import api
 	import ui
@@ -1167,6 +1190,7 @@ The app module for Notepad would look like this:
 			lineNumList = api.getStatusBar().name.split()
 			lineNum = lineNumLisst[2]+linenumList[3]
 			ui.message(lineNum)
+```
 
 So whenever you run Notepad, when you press NVDA+S, NVDA will say line number.
 
@@ -1174,12 +1198,14 @@ So whenever you run Notepad, when you press NVDA+S, NVDA will say line number.
 
 Openbook is a scanning and reading program from Freedom scientific. Since Openbook provides speech, you can tell NVDA to enter sleep mode while Openbook (openbook.exe) is running using the below app module:
 
+```python
 	# Silencing NVDA in openbook, openbook.py.
 	import appModuleHandler
 	
 	class AppModule(appModuleHandler.AppModule):
 	
 		sleepMode = True
+```
 
 With that single line of code, NVDA will enter sleep mode in that program (you should do this only if the program provides speech and/or braille support on its own).
 
@@ -1189,7 +1215,8 @@ You can ask NVDA to handle specific events while focused on another app. This is
 
 The below code allows NVDA to announce value changes while focused on another application.
 
-	# The example app module for a messenger app.
+```python
+	# Example app module for a messenger app.
 	# The object we wish to track has window class name of "MessengerWindow".
 	
 	import appModuleHandler
@@ -1200,6 +1227,7 @@ The below code allows NVDA to announce value changes while focused on another ap
 		def __init__(self, *args, **kwargs):
 			super(AppModule, self).__init__(*args, **kwards)
 			eventHandler.requestEvents(self.processID, "MessengerWindow", "valueChange")
+```
 
 Once defined, even if focused in another app, new messages (values) will be announced.
 
