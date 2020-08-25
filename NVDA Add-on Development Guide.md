@@ -351,6 +351,7 @@ First, if you haven't done so, enable development scratchpad. Then open your use
 
 The below code implements our example. Put this in your .py file as exactly as shown:
 
+```python
 	# Add-on development first example
 	
 	import globalPluginHandler
@@ -364,6 +365,7 @@ The below code implements our example. Put this in your .py file as exactly as s
 		__gestures={
 			"kb:NVDA+A": "doBeep"
 		}
+```
 
 In Python, you make comments by putting hash sign (#) at the start of the comment line.
 
@@ -400,6 +402,7 @@ NVDA doesn't just let you add global commands, but it also allows writing code t
 
 The below code, from NVDA developer Guide, gives a short example of a typical app module: play a short beep when switching to Notepad. Put the below code in notepad.py, which in turn should be placed in appModules folder under scratchpad directory (if enabled) in your user configuration folder in order for it to run.
 
+```python
 	# An example app module.
 	
 	import appModuleHandler
@@ -410,6 +413,7 @@ The below code, from NVDA developer Guide, gives a short example of a typical ap
 		def event_gainFocus(self, obj, nextHandler):
 			tones.beep(256, 200)
 			nextHandler()
+```
 
 ### Example 2 code explanation
 
@@ -520,6 +524,7 @@ Let's go through some simplified real-life examples demonstrating how the compon
 
 The below code checks whether the navigator object is located somewhere on the same app or not.
 
+```python
 	import api
 	import ui
 	
@@ -527,6 +532,7 @@ The below code checks whether the navigator object is located somewhere on the s
 		if obj is None:
 			obj = api.getNavigatorObject()
 		return api.getFocusObject().appModule == obj.appModule
+```
 
 The `api.getNavigatorObject()` function returns the current navigator object, the object you are interested in as opposed to focused object. Each NVDA object includes `appModule` member which records on which app an object is located.
 
@@ -534,16 +540,19 @@ The `api.getNavigatorObject()` function returns the current navigator object, th
 
 In NVDA 2015.2 and later, it became possible to display a message in a browse mode window so people can use browse mode commands to review the message content. The below code displays "Hello world" in a document window.
 
+```python
 	import ui
 	
 	ui.browseableMessage("Hello World!", isHtml=False)
+```
 
-The isHtml flag tells NVDA to treat the message as an HTML text.
+The isHtml flag tells NVDA whether to treat the message as HTML text.
 
 #### Example 3: Announce the automation ID of a UIA object
 
 In UI Automation, automation ID is used to identify different screen elements. The following code displays this information in a browsable window.
 
+```python
 	import ui
 	from NVDAObjects.UIA import UIA
 	
@@ -552,20 +561,24 @@ In UI Automation, automation ID is used to identify different screen elements. T
 		if isinstance(obj, UIA):
 			UIAElement = obj.UIAElement
 			ui.browseableMessage(UIAElement.cachedAutomationId, isHtml=True)
+```
 
 #### Example 4: Send keystrokes
 
 You can ask NVDA to send specific keystrokes by instantiating a keyboard gesture object.
 
+```python
 	import keyboardHandler
 	
 	def sendApplicationsKey():
 		keyboardHandler.KeyboardInputGesture.fromName("applications").send()
+```
 
 #### Example 5: Stop speech whenever screen content changes if dynamic content change announcement is off
 
 The below code is a handler for a name change event that stops speech whenever screen content changes if dynamic content change announcement is off.
 
+```python
 	import appModuleHandler
 	import config
 	import speech
@@ -575,15 +588,17 @@ The below code is a handler for a name change event that stops speech whenever s
 		def event_nameChange(self, obj, nextHandler):
 			if not config.conf["presentation"]["reportDynamicContentChanges"]:
 				speech.cancelSpeech()
+```
 
 #### Example 6: using script decorator
 
 A decorator is a function that wraps and returns another function while performing internal operations. For example, a decorator can make changes to the internals of a function or check something on behalf of another function without the wrapped function being aware of what's happening.
 
-In NvDA 2018.3, a special decorator named scriptHandler.script was introduced to make it easier to define information about a script. A script's description (input help mode message), gesture or gestures (commands bound to this script), and script category can be assigned as you define the script.
+In NVDA 2018.3, a special decorator named scriptHandler.script was introduced to make it easier to define information about a script. A script's description (input help mode message), gesture or gestures (commands bound to this script), and script category can be assigned as you define the script.
 
 Recall the first example where a beep was heard when NVDA+A was pressed. The drawback is that the actual script and the command (gesture) associated with it were defined in different places. You can group them by using script decorator (scriptHandler.script) as shown below.
 
+```python
 	# Add-on development first example global plugin, now edited to use script decorator
 	
 	import globalPluginHandler
@@ -595,6 +610,7 @@ Recall the first example where a beep was heard when NVDA+A was pressed. The dra
 		@scriptHandler.script(gesture="kb:NVDA+A")
 		def script_doBeep(self, gesture):
 			tones.beep(440, 1000)  # Beep a standard middle A for 1 second.
+```
 
 Throughout this guide, whenever script examples are shown, script decorator will be used unless noted otherwise.
 
