@@ -1252,7 +1252,7 @@ The below code allows NVDA to announce value changes while focused on another ap
 	
 		def __init__(self, *args, **kwargs):
 			super(AppModule, self).__init__(*args, **kwards)
-			eventHandler.requestEvents(self.processID, "MessengerWindow", "valueChange")
+			eventHandler.requestEvents("valueChange", self.processID, "MessengerWindow")
 ```
 
 Once defined, even if focused in another app, new messages (values) will be announced.
