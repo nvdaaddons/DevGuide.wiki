@@ -1214,7 +1214,7 @@ The app module for Notepad would look like this:
 		def script_sayLineNumber(self, gesture):
 			# Suppose line number is in the form "  ln 1".
 			lineNumList = api.getStatusBar().name.split()
-			lineNum = lineNumLisst[2]+linenumList[3]
+			lineNum = lineNumList[2]+lineNumList[3]
 			ui.message(lineNum)
 ```
 
@@ -1429,7 +1429,7 @@ Unfortunately, if we just call gui.messageBox directly, it will usually cause NV
 Below is a more complex example, that shows how to return information from a dialog, based upon which button was pressed. Note that there are many more constants you can use, and types of dialog other than messageBox. This section is only an introduction to the subject to get you started.
 
 ```python
-import globalPluginHandler, wx, gui
+import globalPluginHandler
 from scriptHandler import script
 import gui
 import wx
