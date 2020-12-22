@@ -1503,7 +1503,7 @@ There are two timers you can use: threading.Timer or wx.Timer. The below app mod
 	class AppModule(appModuleHandler.AppModule):
 
 		def script_saySomething(self, gesture):
-			messageTimer = threading.Timer(10.0, ui.message, args="this is a timer message", ))
+			messageTimer = threading.Timer(10.0, ui.message, args=("this is a timer message", ))
 			messageTimer.start()
 
 One limitation with threading.Timer is that it does not support repetitive tasks, and for these, you need to use wx.Timer.
