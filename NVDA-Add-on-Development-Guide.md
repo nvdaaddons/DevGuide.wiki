@@ -1469,7 +1469,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		gesture="kb:nvda+shift+t",  # Configure the key
 		description="Run an add-on guide example"  # NVDA input help
 	)
-aaaa
+
 	@script(gesture="kb:nvda+shift+t")		# Configure the key
 	def script_askPointlessQuestion(self, gesture):
 		def askTheQuestion():			# Define an internal function
@@ -1486,7 +1486,33 @@ Do you wish to proceed?""",
 
 ### Using The Log
 
-**Coming soon**
+There are more in-depth things you can do with the log than what will be shown here.
+However, most of the time, all you want to do is write a basic message into the log. To do that, you can import NVDA's log singleton, and call its methods just like any others.
+
+```python
+import globalPluginHandler
+from scriptHandler import script
+from logHandler import log  # This is what you need for logging
+from datetime import date
+
+class GlobalPlugin(globalPluginHandler.GlobalPlugin):
+
+	@script(
+		gesture="kb:nvda+shift+l",  # Configure the key
+		description="Run an add-on guide example"  # NVDA input help
+	)
+	def script_captainsLog(self, gesture):
+		today = date.today().strftime("%Y.%m.%d")
+		log.info(f"NVDA log. Earth date, {today}.")
+		log.warning("These are the add-ons of the screen reader NVDA.")
+		log.debugWarning("Its continuing mission. To seek out new opportunities to improve lives!")
+		log.debug("To empower users!")
+		log.error("and to boldly access software that no screen reader has made accessible before!")
+```
+
+If you run the above in the NVDA scratchpad or a global plugin, and call it by pressing the Shift+NVDA+L key sequence, you will receive between zero and five log entries, depending on how your NVDA logging level is configured in general settings. For example, if your log level is set to "debug", you will find them all there, but only four of them if your log level is set to "debug warning".
+
+Note: while developing add-ons, it is usually wise to have the most debugging that you can, so you can gather information when things go wrong. For that reason, you may want to set your logging level to "debug".
 
 ### Threading
 
