@@ -355,15 +355,15 @@ The below code implements our example. Put this in your .py file as exactly as s
 
 ```python
 # Add-on development first example
-	
+
 import globalPluginHandler
 import tones # We want to hear beeps.
-	
+
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
-	
+
 	def script_doBeep(self, gesture):
 		tones.beep(440, 1000)  # Beep a standard middle A for 1 second.
-	
+
 	__gestures={
 		"kb:NVDA+A": "doBeep"
 	}
@@ -406,12 +406,12 @@ The below code, from NVDA developer Guide, gives a short example of a typical ap
 
 ```python
 # An example app module.
-	
+
 import appModuleHandler
 import tones
-	
+
 class AppModule(appModuleHandler.AppModule):
-		
+
 	def event_gainFocus(self, obj, nextHandler):
 		tones.beep(256, 200)
 		nextHandler()
@@ -529,7 +529,7 @@ The below code checks whether the navigator object is located somewhere on the s
 ```python
 import api
 import ui
-	
+
 def sameApp(obj=None):
 	if obj is None:
 		obj = api.getNavigatorObject()
@@ -544,7 +544,7 @@ In NVDA 2015.2 and later, it became possible to display a message in a browse mo
 
 ```python
 import ui
-	
+
 ui.browseableMessage("Hello World!", isHtml=False)
 ```
 
@@ -557,7 +557,7 @@ In UI Automation, automation ID is used to identify different screen elements. T
 ```python
 import ui
 from NVDAObjects.UIA import UIA
-	
+
 def announceUIAId():
 	obj = api.getFocusObject()
 	if isinstance(obj, UIA):
@@ -570,7 +570,7 @@ You can ask NVDA to send specific keystrokes by instantiating a keyboard gesture
 
 ```python
 import keyboardHandler
-	
+
 def sendApplicationsKey():
 	keyboardHandler.KeyboardInputGesture.fromName("applications").send()
 ```
@@ -583,9 +583,9 @@ The below code is a handler for a name change event that stops speech whenever s
 import appModuleHandler
 import config
 import speech
-	
+
 class AppModule(appModuleHandler.AppModule):
-	
+
 	def event_nameChange(self, obj, nextHandler):
 		if not config.conf["presentation"]["reportDynamicContentChanges"]:
 			speech.cancelSpeech()
@@ -601,13 +601,13 @@ Recall the first example where a beep was heard when NVDA+A was pressed. The dra
 
 ```python
 # Add-on development first example global plugin, now edited to use script decorator
-	
+
 import globalPluginHandler
 import scriptHandler
 import tones
-	
+
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
-	
+
 	@scriptHandler.script(gesture="kb:NVDA+A")
 	def script_doBeep(self, gesture):
 		tones.beep(440, 1000)  # Beep a standard middle A for 1 second.
@@ -678,14 +678,14 @@ Here is the code to implement this feature:
 
 ```python
 # Object example 1
-	
+
 import api
 import appModuleHandler
-	
+
 class AppModule(appModuleHandler.AppModule):
-	
+
 	sliderChildIndex = -1 # The variable to store the child index.
-		
+
 	def getSliderValue(self):
 		fg = api.getForegroundObject()
 		sliderVal = fg.children[self.sliderChildIndex].value
@@ -735,7 +735,7 @@ An example of the first case: modifying an attribute.
 ```python
 	# Reassign some Delphi forms as window.
 	from controlTypes import ROLE_WINDOW
-	
+
 	def event_NVDAObject_init(self, obj):
 		if obj.windowClassName == "TForm": obj.role = ROLE_WINDOW
 ```
@@ -746,15 +746,15 @@ Example 2 deals with an app module which has two objects for dealing with specif
 
 ```python
 #An example of overlay classes
-	
+
 class enhancedEdit(IAccessible):
 	# Some code to be run when window class name is MyEdit.
-	
+
 class MainWindow(IAccessible):
 	# Another code, this time adding custom gestures for main window of the program.
-	
+
 # In the app module:
-	
+
 def chooseNVDAObjectOverlayClasses(self, obj, clsList):
 	if obj.windowClassName == "myEdit": clsList.insert(0, enhancedEdit)
 	elif obj.windowClassName == "TWindow": clsList.insert(0, mainWindow)
@@ -787,13 +787,13 @@ In this example, we'll define two scripts called "sayHello" and say"GoodBye", th
 ```python
 	# An example fragment for script assignment from a global plugin.
 	import ui
-	
+
 	def script_sayHello(self, gesture):
 		ui.message("Hello!")
-	
+
 	def script_sayGoodBye(self, gesture):
 		ui.message("Good Bye!")
-	
+
 	__gestures={
 		"kb:control+NVDA+1":"sayHello",
 		"kb:Control+NVDA+2":"sayGoodBye"
@@ -812,14 +812,14 @@ In addition to the modified example 2, the below example will add an input help 
 	# An example fragment for script decorator usage from a global plugin.
 	import ui
 	from scriptHandler import script
-	
+
 	@script(
 		description="Says Hello",
 		gesture="kb:control+NVDA+1"
 	)
 	def script_sayHello(self, gesture):
 		ui.message("Hello!")
-	
+
 	@script(
 		description="Says good bye",
 		gestures=["kb:Control+NVDA+2", "kb:Control+NVDA+3"]
@@ -845,13 +845,13 @@ As in specialist objects above, scripts can be assigned to certain objects by sp
 # Scripts for objects for a program.
 from NVDAObjects.IAccessible import IAccessible
 from scriptHandler import script
-	
+
 class Player(IAccessible)
-	
+
 	@script(gesture="kb:NVDA+T")
 	def script_saySongName(self, gesture):
 		ui.message(self.songTitle_) #Suppose if that variable has been defined.
-	
+
 	# And in the main app module:
 	def chooseNVDAObjectOverlayClasses(self, obj, clsList):
 		if obj.windowClassName == "PlayerWindow": clsList.insert(0, Player)
@@ -1144,14 +1144,14 @@ The global plugin, named brailleWrite.py, would look like this:
 
 ```python
 # An example global plugin.
-	
+
 import qtbrl # The braille entry module.
 import globalPluginHandler
 from scriptHandler import script
-	
+
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	brlentry = False # Braille entry is not active.
-		
+
 	@script(
 		description="Toggles braille entry on or off.",
 		gesture="kb:NVDA+X"
@@ -1213,9 +1213,9 @@ import appModuleHandler
 import api
 import ui
 from scriptHandler import script
-	
+
 class AppModule(appModuleHandler.AppModule):
-	
+
 	@script(gesture="kb:NVDA+S")
 	def script_sayLineNumber(self, gesture):
 		# Suppose line number is in the form "  ln 1".
@@ -1233,9 +1233,9 @@ Openbook is a scanning and reading program from Freedom scientific. Since Openbo
 ```python
 # Silencing NVDA in openbook, openbook.py.
 import appModuleHandler
-	
+
 class AppModule(appModuleHandler.AppModule):
-	
+
 	sleepMode = True
 ```
 
@@ -1250,12 +1250,12 @@ The below code allows NVDA to announce value changes while focused on another ap
 ```python
 # Example app module for a messenger app.
 # The object we wish to track has window class name of "MessengerWindow".
-	
+
 import appModuleHandler
 import eventHandler
-	
+
 class AppModule(appModuleHandler.AppModule):
-	
+
 	def __init__(self, *args, **kwargs):
 		super(AppModule, self).__init__(*args, **kwards)
 		eventHandler.requestEvents("valueChange", self.processID, "MessengerWindow")
