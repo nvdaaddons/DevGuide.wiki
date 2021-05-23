@@ -1399,9 +1399,9 @@ If you would like to submit your add-on for distribution on community add-ons we
 
 Your add-on:
 
-1. Must be licensed under GNU General Public license (GPL) 2 or later or equivalent which allows a GPL software such as NVDA to incorporate your code while it runs.
+1. Must be licensed under GNU General Public license (GPL) version 2 or later or equivalent which allows a GPL software such as NVDA to incorporate your code while it runs.
 2. Must be written in Python 3. Compatibility with Python 2 is optional but not recommended starting with NVDA 2021.1 base API.
-3. Must be compatible with latest base API release (as of January 2021, base API is 2019.3).
+3. Must be compatible with latest base API release (as of May 2021, base API is 2021.1).
 4. Messages to be presented to users should be made translatable (use _() Gettext function to make messages translatable). Be sure to accompany translatable messages with comments for translators.
 
 ## Advanced Code Examples and Features
