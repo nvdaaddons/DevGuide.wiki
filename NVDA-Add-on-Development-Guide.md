@@ -1406,7 +1406,7 @@ Your add-on:
 
 ## Advanced Code Examples and Features
 
-This chapter is a work in progress. If there is something you would like to see here, or if you have a comment or correction, please contact one of the maintainers.
+This chapter is a work in progress. If there is something you would like to see here, or if you have a comment or correction, please contact one of the maintainers, or ask for it on the add-ons mailing list.
 
 ### Interactive Dialogs
 
