@@ -1219,8 +1219,8 @@ class AppModule(appModuleHandler.AppModule):
 	@script(gesture="kb:NVDA+S")
 	def script_sayLineNumber(self, gesture):
 		# Suppose line number is in the form "  ln 1".
-		lineNumList = api.getStatusBar().name.split()
-		lineNum = lineNumList[2]+lineNumList[3]
+		lineNumList = api.getStatusBar().getChild(1).name.split()
+		lineNum = lineNumList[0]+lineNumList[1]
 		ui.message(lineNum)
 ```
 
