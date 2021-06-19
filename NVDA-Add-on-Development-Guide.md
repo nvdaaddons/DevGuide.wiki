@@ -1,5 +1,19 @@
-# Table of Contents
--
+<!-- A note to translators:
+If you are publishing a translated version of this file off-github, the current table of contents likely won't work.
+It includes "user-content-" at the start of each relative link, because of Github's processing.
+You will have to remove all of those.
+
+It may be better to delete this table of contents entirely, and generate a clean one, either by:
+Deleting everything between the TOC start and end comments, and replacing the whole thing with:
+[TOC]
+Assuming your translation tool supports that markdown extension; or:
+downloading the PERL script we use to generate the table of contents, and running it with the 
+$relativeLinkPreface variable in the CONFIGURATION section set to the empty string "".
+You can download the PERL script at:
+https://github.com/XLTechie/pubtools/raw/master/markdowntoc.pl
+If you take this latter option, you may consider generating the table of contents after the translation, instead of before. This may or may not work.
+Please report your experiences with translations, and we will do our best to adjust things to make it easier.
+-->
 
 [//]: # (Links for use elsewhere in the document)
 [Git]: https://www.git-scm.com
@@ -22,6 +36,125 @@
 Latest version: January 2021 for NVDA 2020.4
 
 ---
+
+[//]: # (Place this line where you want the table of contents to start)
+[Table Of Contents]: <#user-content-table-of-contents> (TOC)
+
+# **TABLE OF CONTENTS**
+
+*A note to screen reader users:* to return to this table of contents, use your heading level 1 browse mode command in the reverse direction.
+
+- [Authors, Contributions, and Copyright](#user-content-authors-contributions-and-copyright)
+- [Introduction](#user-content-introduction)
+- [Audience](#user-content-audience)
+    - [Special note on Python version](#user-content-special-note-on-python-version)
+    - [A special note for scripters of other screen readers](#user-content-a-special-note-for-scripters-of-other-screen-readers)
+    - [A special note about Windows Store version of NVDA](#user-content-a-special-note-about-windows-store-version-of-nvda)
+    - [A very important note about migrating custom extension code to development scratchpad](#user-content-a-very-important-note-about-migrating-custom-extension-code-to-development-scratchpad)
+- [Add-on Basics](#user-content-add-on-basics)
+    - [What are Add-ons?](#user-content-what-are-add-ons)
+    - [What Are Add-on Modules?](#user-content-what-are-add-on-modules)
+    - [What Are Add-on Packages?](#user-content-what-are-add-on-packages)
+    - [Installing NVDA Add-ons](#user-content-installing-nvda-add-ons)
+- [Setting Up Your Add-on Development Environment](#user-content-setting-up-your-add-on-development-environment)
+    - [System Requirements](#user-content-system-requirements)
+    - [Add-on Development Folder Structure](#user-content-add-on-development-folder-structure)
+    - [Add-on folder structure](#user-content-add-on-folder-structure)
+    - [Packaging add-ons](#user-content-packaging-add-ons)
+- [Getting started: Hands-on examples](#user-content-getting-started-hands-on-examples)
+    - [How add-on code is organized](#user-content-how-add-on-code-is-organized)
+    - [Running your add-on in this example chapter](#user-content-running-your-add-on-in-this-example-chapter)
+    - [Example 1: Hear a tone when pressing NVDA+A](#user-content-example-1-hear-a-tone-when-pressing-nvdaa)
+    - [Example 1 code explanation](#user-content-example-1-code-explanation)
+    - [I don't understand those above terms](#user-content-i-dont-understand-those-above-terms)
+    - [Example 2: Generate a tone when switching to Notepad](#user-content-example-2-generate-a-tone-when-switching-to-notepad)
+    - [Example 2 code explanation](#user-content-example-2-code-explanation)
+    - [More new terms please](#user-content-more-new-terms-please)
+    - [A few tips for beginners](#user-content-a-few-tips-for-beginners)
+- [Useful modules from NVDA core](#user-content-useful-modules-from-nvda-core)
+    - [List of useful NVDA core modules and methods](#user-content-list-of-useful-nvda-core-modules-and-methods)
+    - [Some real-life examples](#user-content-some-real-life-examples)
+        - [Example 1: am I on the right app where the focus is located?](#user-content-example-1-am-i-on-the-right-app-where-the-focus-is-located)
+        - [Example 2: Display a message in a browse mode document](#user-content-example-2-display-a-message-in-a-browse-mode-document)
+        - [Example 3: Announce the automation ID of a UIA object](#user-content-example-3-announce-the-automation-id-of-a-uia-object)
+        - [Example 4: Send keystrokes](#user-content-example-4-send-keystrokes)
+        - [Example 5: Stop speech whenever screen content changes if dynamic content change announcement is off](#user-content-example-5-stop-speech-whenever-screen-content-changes-if-dynamic-content-change-announcement-is-off)
+        - [Example 6: using script decorator](#user-content-example-6-using-script-decorator)
+- [Add-on module components and development tips](#user-content-add-on-module-components-and-development-tips)
+    - [The Python Console](#user-content-the-python-console)
+    - [Working with objects on screen](#user-content-working-with-objects-on-screen)
+    - [Examining object hierarchy](#user-content-examining-object-hierarchy)
+    - [Focus vs. navigator object](#user-content-focus-vs-navigator-object)
+    - [Other useful object-related goodies](#user-content-other-useful-object-related-goodies)
+    - [Example 1: Finding the value of a slider in a program](#user-content-example-1-finding-the-value-of-a-slider-in-a-program)
+    - [Specialist objects and overriding object properties at runtime](#user-content-specialist-objects-and-overriding-object-properties-at-runtime)
+    - [Examples of overlay classes and modified roles](#user-content-examples-of-overlay-classes-and-modified-roles)
+    - [Input and output: scripts and UI messages](#user-content-input-and-output-scripts-and-ui-messages)
+    - [Example 2: A basic script dictionary and message output](#user-content-example-2-a-basic-script-dictionary-and-message-output)
+    - [Example 3: script information using script decorator](#user-content-example-3-script-information-using-script-decorator)
+        - [Script decorator arguments](#user-content-script-decorator-arguments)
+    - [Example 4: Scripts for specific objects](#user-content-example-4-scripts-for-specific-objects)
+    - [Script lookup order and command conflicts](#user-content-script-lookup-order-and-command-conflicts)
+    - [A few other remarks on scripts](#user-content-a-few-other-remarks-on-scripts)
+    - [Events](#user-content-events)
+    - [Example 5: Announcing the changed name of a control](#user-content-example-5-announcing-the-changed-name-of-a-control)
+    - [List of possible events](#user-content-list-of-possible-events)
+    - [Events within objects](#user-content-events-within-objects)
+    - [Other components](#user-content-other-components)
+    - [Let's build an add-on](#user-content-lets-build-an-add-on)
+    - [Add-on planning and development tips](#user-content-add-on-planning-and-development-tips)
+    - [Do's and don'ts](#user-content-dos-and-donts)
+    - [Frequently Asked Questions about add-on components and development](#user-content-frequently-asked-questions-about-add-on-components-and-development)
+- [Introduction to global plugins](#user-content-introduction-to-global-plugins)
+    - [Typical development plan for global plugins](#user-content-typical-development-plan-for-global-plugins)
+    - [The global plugin code](#user-content-the-global-plugin-code)
+    - [When to write or not write global plugins](#user-content-when-to-write-or-not-write-global-plugins)
+    - [A Few more things to remember about global plugins](#user-content-a-few-more-things-to-remember-about-global-plugins)
+    - [Example 1: Writing computer braille using QWERTY keyboard](#user-content-example-1-writing-computer-braille-using-qwerty-keyboard)
+    - [Exercises](#user-content-exercises)
+- [Introduction to app modules](#user-content-introduction-to-app-modules)
+    - [Differences between app modules and global plugins](#user-content-differences-between-app-modules-and-global-plugins)
+    - [App module development process and strategies](#user-content-app-module-development-process-and-strategies)
+    - [Example 2: Simple app module in Notepad](#user-content-example-2-simple-app-module-in-notepad)
+    - [Example 3: Silencing NVDA in Openbook](#user-content-example-3-silencing-nvda-in-openbook)
+    - [Example 4: Announcing control property changes while using another app](#user-content-example-4-announcing-control-property-changes-while-using-another-app)
+    - [Useful app module properties and methods](#user-content-useful-app-module-properties-and-methods)
+    - [Other remarks on app modules](#user-content-other-remarks-on-app-modules)
+- [Drivers](#user-content-drivers)
+    - [Driver components](#user-content-driver-components)
+    - [A Few important things to remember before, during and after driver development](#user-content-a-few-important-things-to-remember-before-during-and-after-driver-development)
+    - [Typical driver development steps](#user-content-typical-driver-development-steps)
+- [Enhancers](#user-content-enhancers)
+    - [Enhancer components](#user-content-enhancer-components)
+    - [A Few important things to remember before, during and after enhancer development](#user-content-a-few-important-things-to-remember-before-during-and-after-enhancer-development)
+    - [Typical enhancer development steps](#user-content-typical-enhancer-development-steps)
+- [Sharing your add-on and experience with others](#user-content-sharing-your-add-on-and-experience-with-others)
+    - [The NVDA Add-ons list](#user-content-the-nvda-add-ons-list)
+    - [The NVDA Community Add-ons web site and code repository](#user-content-the-nvda-community-add-ons-web-site-and-code-repository)
+    - [Submitting your add-on for review](#user-content-submitting-your-add-on-for-review)
+        - [Add-on review checklist](#user-content-add-on-review-checklist)
+- [Advanced Code Examples and Features](#user-content-advanced-code-examples-and-features)
+    - [Interactive Dialogs](#user-content-interactive-dialogs)
+        - [Introduction](#user-content-introduction)
+        - [Example 1: A Basic Dialog](#user-content-example-1-a-basic-dialog)
+        - [Example 2: A Three-Way Dialog](#user-content-example-2-a-three-way-dialog)
+    - [Using The Log](#user-content-using-the-log)
+    - [Threading](#user-content-threading)
+        - [Introduction](#user-content-introduction)
+        - [Threading scenarios](#user-content-threading-scenarios)
+        - [Threading examples](#user-content-threading-examples)
+    - [Storing and Using Persistent Information Outside Your Add-on](#user-content-storing-and-using-persistent-information-outside-your-add-on)
+- [Miscellaneous information](#user-content-miscellaneous-information)
+- [Appendices](#user-content-appendices)
+    - [Appendix A: add-on terms dictionary](#user-content-appendix-a-add-on-terms-dictionary)
+    - [Appendix B: Programming and Python concepts every add-on developer needs to know](#user-content-appendix-b-programming-and-python-concepts-every-add-on-developer-needs-to-know)
+    - [Appendix C: Add-on type comparison](#user-content-appendix-c-add-on-type-comparison)
+    - [Appendix D: notes and references for scripters of other screen readers](#user-content-appendix-d-notes-and-references-for-scripters-of-other-screen-readers)
+    - [Appendix E: Python 2 versus 3](#user-content-appendix-e-python-2-versus-3)
+
+---
+
+[//]: # (End of TOC)
 
 ## Authors, Contributions, and Copyright
 
