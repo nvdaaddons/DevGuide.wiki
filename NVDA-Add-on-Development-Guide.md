@@ -528,7 +528,6 @@ The below code checks whether the navigator object is located somewhere on the s
 
 ```python
 import api
-import ui
 
 def sameApp(obj=None):
 	if obj is None:
