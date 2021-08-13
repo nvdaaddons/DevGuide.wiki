@@ -48,6 +48,7 @@ Latest version: January 2021 for NVDA 2020.4
 - [Introduction](#user-content-introduction)
 - [Audience](#user-content-audience)
     - [Special note on Python version](#user-content-special-note-on-python-version)
+    - [Special note on NVDA backward compatibility](#user-content-special-note-on-nvda-backward-compatibility)
     - [A special note for scripters of other screen readers](#user-content-a-special-note-for-scripters-of-other-screen-readers)
     - [A special note about Windows Store version of NVDA](#user-content-a-special-note-about-windows-store-version-of-nvda)
     - [A very important note about migrating custom extension code to development scratchpad](#user-content-a-very-important-note-about-migrating-custom-extension-code-to-development-scratchpad)
@@ -189,6 +190,18 @@ If you are new to NVDA add-on or core development, we recommend that you get to 
 Until 2019, NVDA and add-ons were written primarily in Python 2, specifically 2.7. As of July 2019, NVDA was transitioned to use Python 3.7, with some add-on developers modifying their add-on source code to run on Python 2 and 3. With the release of NVDA 2019.3 in February 2020, Python 3 transition is complete. Be sure to keep an eye on NVDA development and add-ons mailing lists, as well as relevant development documentation and notices regarding news on Python 3 and NVDA. For more information on Python 2 versus 3, please read Appendix E.
 
 This guide will use strictly Python 3 code.
+
+### Special note on NVDA backward compatibility
+
+To modernize NVDA source code and to respond to screen reader usage changes, NV Access has adopted an annual backward compatibility policy in 2020. For each calendar year, the first major version (year.1) is designated "backwards incompatible" release where changes affecting add-ons will be incorporated. These include changes to names of functions and classes, as well as removing deprecated code. Because these changes will affect many add-ons, developers must test their add-ons for compatiblity once the first beta of the backwards incompatible version of NVDA is released.
+
+List of backwards incompatible NVDA releases and their highlights:
+
+* 2019.3: Python 3
+* 2021.1: dependency updates
+* 2022.1: control types refactor
+
+Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of August 2021, 2021.1 is assumed). Exceptions will be documented in appropriate places.
 
 ### A special note for scripters of other screen readers
 
