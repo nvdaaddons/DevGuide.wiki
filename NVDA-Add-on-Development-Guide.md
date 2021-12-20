@@ -117,10 +117,11 @@ Latest version: August 2021 for NVDA 2021.2
 - [Introduction to app modules](#user-content-introduction-to-app-modules)
     - [Differences between app modules and global plugins](#user-content-differences-between-app-modules-and-global-plugins)
     - [App module development process and strategies](#user-content-app-module-development-process-and-strategies)
-    - [Example 2: Simple app module in Notepad](#user-content-example-2-simple-app-module-in-notepad)
-    - [Example 3: Silencing NVDA in Openbook](#user-content-example-3-silencing-nvda-in-openbook)
-    - [Example 4: Announcing control property changes while using another app](#user-content-example-4-announcing-control-property-changes-while-using-another-app)
+    - [Example 1: Simple app module in Notepad](#user-content-example-1-simple-app-module-in-notepad)
+    - [Example 2: Silencing NVDA in Openbook](#user-content-example-2-silencing-nvda-in-openbook)
+    - [Example 3: Announcing control property changes while using another app](#user-content-example-3-announcing-control-property-changes-while-using-another-app)
     - [Useful app module properties and methods](#user-content-useful-app-module-properties-and-methods)
+    - [Example 4: Customizing status bars as seen by NVDA](#user-content-example-3-customizing-status-bars-as-seen-by-nvda)
     - [Other remarks on app modules](#user-content-other-remarks-on-app-modules)
 - [Drivers](#user-content-drivers)
     - [Driver components](#user-content-driver-components)
@@ -1227,7 +1228,7 @@ As you write app modules, try these tips:
 2. If possible, test your app module using two or more versions of the program to make sure your app module works with those versions.
 3. You should not incorporate all desired features in version 1.0 - leave some of them for a future release.
 
-### Example 2: Simple app module in Notepad
+### Example 1: Simple app module in Notepad
 
 Suppose you wish to find out which line you're editing in Notepad. Assuming that Notepad will show status bar at all times, you wish to assign a key combination to read the current line number.
 
@@ -1252,9 +1253,9 @@ class AppModule(appModuleHandler.AppModule):
 
 So whenever you run Notepad, when you press NVDA+S, NVDA will say line number.
 
-### Example 3: Silencing NVDA in Openbook
+### Example 2: Silencing NVDA in Openbook
 
-Openbook is a scanning and reading program from Freedom scientific. Since Openbook provides speech, you can tell NVDA to enter sleep mode while Openbook (openbook.exe) is running using the below app module:
+Openbook is a scanning and reading program from Vispero (formerly Freedom scientific). Since Openbook provides speech, you can tell NVDA to enter sleep mode while Openbook (openbook.exe) is running using the below app module:
 
 ```python
 # Silencing NVDA in openbook, openbook.py.
@@ -1267,7 +1268,7 @@ class AppModule(appModuleHandler.AppModule):
 
 With that single line of code, NVDA will enter sleep mode in that program (you should do this only if the program provides speech and/or braille support on its own).
 
-### Example 4: Announcing control property changes while using another app
+### Example 3: Announcing control property changes while using another app
 
 You can ask NVDA to handle specific events while focused on another app. This is done by calling eventHandler.requestEvents in app module's __init__ method. In order to invoke this, you need process ID (PID) for the application, window class name for the object and the name of the event to be handled.
 
@@ -1302,8 +1303,37 @@ Once defined, even if focused in another app, new messages (values) will be anno
 * appPath: records the path to the app executable.
 * appArchitecture: the intended processor architecture for the app e.g. x86, AMD64, ARM64.
 * isWindowsStoreApp: applicable on Windows 8, 8.1, and 10, determines if the app is hosted inside an app container such as a Store app.
+* statusBar: informs NVDA that an app places status bar somewhere other than bottom of the screen or requires other ways to obtain the status bar.
 
 And other properties. Type dir(obj.appModule) from [Python Console] for the complete list.
+
+
+### Example 4: Customizing status bars as seen by NVDA
+
+Typically, status bars are located at the bottom of the app window, but sometimes NVDA cannot locate status bars easily. You can customize status bar retrieval routine from an app module through a getter method (methods prefixed with "_get_").
+
+The below app module tells NVDA that a UIA control with a unique Automation Id should be treated as a status bar.
+
+```python
+# Example app module for an audio editor.
+# The status bar cannot be retrieved using methods provided by NVDA.
+# However a UIA element with a unique Automation Id shows status bar text.
+
+import appModuleHandler
+import api
+from NVDAObjects.UIA import UIA
+
+class AppModule(appModuleHandler.AppModule):
+
+	def _get_statusBar(self):
+		fg = api.getForegroundObject()
+		for element in fg.children:
+			if isinstance(element, UIA) and element.UIAAutomationId == "StatusBar":
+				return element
+		raise NotImplementedError
+```
+
+As long as this audio editor is in use, NVDA will use the status bar retrieval method defined in the app module to obtain status bar text.
 
 ### Other remarks on app modules
 
