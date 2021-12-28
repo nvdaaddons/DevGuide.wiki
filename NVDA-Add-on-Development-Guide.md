@@ -153,7 +153,6 @@ Latest version: December 2021 for NVDA 2021.3
     - [Appendix B: Programming and Python concepts every add-on developer needs to know](#user-content-appendix-b-programming-and-python-concepts-every-add-on-developer-needs-to-know)
     - [Appendix C: Add-on type comparison](#user-content-appendix-c-add-on-type-comparison)
     - [Appendix D: notes and references for scripters of other screen readers](#user-content-appendix-d-notes-and-references-for-scripters-of-other-screen-readers)
-    - [Appendix E: Python 2 versus 3](#user-content-appendix-e-python-2-versus-3)
 
 ---
 
@@ -188,7 +187,7 @@ If you are new to NVDA add-on or core development, we recommend that you get to 
 
 ### Special note on Python version
 
-Until 2019, NVDA and add-ons were written primarily in Python 2, specifically 2.7. As of July 2019, NVDA was transitioned to use Python 3.7, with some add-on developers modifying their add-on source code to run on Python 2 and 3. With the release of NVDA 2019.3 in February 2020, Python 3 transition is complete. Be sure to keep an eye on NVDA development and add-ons mailing lists, as well as relevant development documentation and notices regarding news on Python 3 and NVDA. For more information on Python 2 versus 3, please read Appendix E.
+Until 2019, NVDA and add-ons were written primarily in Python 2, specifically 2.7. As of July 2019, NVDA was transitioned to use Python 3.7, with some add-on developers modifying their add-on source code to run on Python 2 and 3. With the release of NVDA 2019.3 in February 2020, Python 3 transition is complete, and from January 2022, Python 3 is required. Be sure to keep an eye on NVDA development and add-ons mailing lists, as well as relevant development documentation and notices regarding news on Python 3 and NVDA.
 
 This guide will use strictly Python 3 code.
 
@@ -303,7 +302,6 @@ To create an add-on for NVDA, please make sure your system meets the following r
     - Even better: we recommend installing the latest master (alpha) or beta development version to keep up to date with core API changes. You can download the latest snapshots at https://www.nvaccess.org/files/nvda/snapshots/.
 * Python:
     - Python 3.7 series, version 3.7.9 32-bit for Windows: https://www.python.org/downloads/release/python-379/
-    - Although the add-ons community do understand that Python 2 might be required for backward compatibility, we do not recommend using it in production environments.
 * SCons 3, version 3.1.2 or later for generating add-on packages: http://www.scons.org/
 * Markdown 2.0.1 or later for generating add-on documentation: https://pypi.python.org/pypi/Markdown/2.0.1
 * The GNU Gettext package for Windows for message localization support. The build can be found at: http://gnuwin32.sourceforge.net/downlinks/gettext.php
@@ -1076,7 +1074,7 @@ One way to fix this is using threads (separate, independent  operations in a pro
 
 Q. I would like to port a module written in Python 2 syntax for use as an NVDA add-on.
 
-This cannot be done easily. One handy module for this purpose is six, which allows running Python 2 and 3 code. NVDA 2019.3 and later is strictly a Python 3 release.
+This cannot be done easily. One handy module for this purpose is six, which allows running Python 2 and 3 code. NVDA 2019.3 and later is strictly a Python 3 release, and from January 2022 onwards, Python 3 is required.
 
 Q. My add-on uses GUI facility, and after installing NVDA 2018.3, I get errors related to wxPython.
 
@@ -1461,7 +1459,7 @@ Your add-on:
 1. Must be licensed under or use an arrangement compatible with GNU General Public license (GPL) version 2 or later or equivalent which allows a GPL software such as NVDA to incorporate your code while it runs.
 	* The above statement applies to any part of the add-on that uses functionality provided by NVDA such as functions, classes, and modules.
 	* Third-party modules can be included as long as you have appropriate license to do so (such as premission from vendors of proprietary software and/or using modules with licenses compatible with GPL 2 such as 3-Clause BSD license).
-2. Must be written in Python 3. Compatibility with Python 2 is optional but not recommended starting with NVDA 2021.1 base API.
+2. Must be written in Python 3.
 3. Must be compatible with latest base API release (as of January 2022, base API is 2021.1).
 4. Messages to be presented to users should be made translatable (use _() Gettext function to make messages translatable). Be sure to accompany translatable messages with comments for translators.
 
@@ -1773,7 +1771,7 @@ If you write scripts for screen readers such as JAWS for Windows or Window-Eyes,
 | I need certain features in order for my code to work better | hasattr(module, something) | This allows you to check for existence of a feature/attribute you need, as it then allows you to support old and new code paths. |
 | Windows version | winVersion.getWinVer() | This returns current Windows version (Windows release name, major.minor.build, installation type (workstation, server, domain controller), and service pack if any). You can also compare the version returned against a specific Windows release from winVersion module e.g. winVersion.getWinVer() >= winVersion.WIN81. |
 | Is 64-bit Windows | os.environ["PROCESSOR_ARCHITEW6432"] in ("AMD64", "ARM64") or os.path.exists(r"C:\Program Files (X86) | The environment variable method is more reliable. Starting from 2017.4, both AMD64 or ARM64 must be checked, especially when supporting Windows 10 on ARM. |
-| Registry access | winreg module | "_winreg" in Python 2. |
+| Registry access | winreg module | |
 | Open a website with the default web browser | os.startfile(URL) | |
 | Download headers for a file on the web | resource = urllib.urlopen(URL) | |
 | Work with JSON data | json module | |
@@ -1792,21 +1790,3 @@ If you write scripts for screen readers such as JAWS for Windows or Window-Eyes,
 | I want to release version 1.0 of my code with everything included | NEVER DO THAT UNLESS YOU KNOW WHY,  know WHAT YOU ARE DOING, OR SPECIFIED BY A CONTRACT YOU SIGNED! | |
 | I wish to bring a feature from another screen reader to NVDA | Justify why and plan accordingly | |
 | I want to contribute features of my add-on to NVDA screen reader | Send in a pull request and prepare to answer questions from reviewers | Sometimes, a feature or two from an add-on do land in NVDA screen reader but after going through pull request review process. For more information, see NV Access's contributing guidelines. |
-
-### Appendix E: Python 2 versus 3
-
-The following describes notable changes between Python 2 and 3 and tips for making your add-on Python 2 and 3 compatible.
-
-| Concept or task | Python 2| Python 3 | Compatibility tips |
-| ------- | --------- | -------- | -------- |
-| Print text | print text | print(text) | The latter also works on Python 2. |
-| Default text format | ANSI | Unicode | Unicode is preferred. To do so, prefix text with a "u". |
-| Range | xrange | range | If you are not concerned with performance, use range. |
-| Reduce/accumulate | reduce | functools.reduce | |
-| Map and filter returns | list | iterator | If you want maximum compatibility, wrap a call to map or filter inside a list function call. |
-| Exception aliasing | exception, e | exception as e | The latter works on Python 2. |
-| Relative import | import relativeModule | from . import relativeModule | The latter also works on Python 2. |
-| Registry access | _winreg | winreg | For maximum compatibility, use winreg, and on Python 2, import _winreg as winreg. |
-| Dictionary item/key/value iteration | dict.iteritems/iterkeys/itervalues | dict.items/keys/values | In case of dict.keys, one can just iterate through the dictionary itself. |
-| Strictly integer division | / | // | The former now performs regular division on Python 3. |
-| Class definition | class someclass: content | class someclass(object): content | The latter also works on Python 2. |
