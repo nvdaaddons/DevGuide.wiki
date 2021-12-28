@@ -134,8 +134,8 @@ Latest version: December 2021 for NVDA 2021.3
 - [Sharing your add-on and experience with others](#user-content-sharing-your-add-on-and-experience-with-others)
     - [The NVDA Add-ons list](#user-content-the-nvda-add-ons-list)
     - [The NVDA Community Add-ons web site and code repository](#user-content-the-nvda-community-add-ons-web-site-and-code-repository)
-    - [Submitting your add-on for review](#user-content-submitting-your-add-on-for-review)
-        - [Add-on review checklist](#user-content-add-on-review-checklist)
+    - [Publishing add-ons for community distribution](#user-content-publishing-add-ons-for-community-distribution)
+        - [Add-on submission checklist](#user-content-add-on-submission-checklist)
 - [Advanced Code Examples and Features](#user-content-advanced-code-examples-and-features)
     - [Interactive Dialogs](#user-content-interactive-dialogs)
         - [Introduction](#user-content-introduction)
@@ -1424,7 +1424,7 @@ This chapter is designed to give some guidance on add-on release and maintenance
 
 ### The NVDA Add-ons list
 
-If you want to keep in touch with your add-on users or want to learn from or contribute your add-on to others, please subscribe to [NVDA add-ons list][4]. This is a low traffic list devoted to discussing current and future add-ons, as well as to review other add-ons created by members of the community or have your add-on reviewed by other add-on developers around the world.
+If you want to keep in touch with your add-on users or want to learn from or contribute your add-on to others, please subscribe to [NVDA add-ons list][4]. This is a low traffic list devoted to discussing current and future add-ons, as well as to send and receive feedback on add-ons, including yours.
 
 ### The NVDA Community Add-ons web site and code repository
 
@@ -1441,23 +1441,28 @@ Some of the useful and educational add-on repositories are:
 * [NVDA Remote Support by Christopher Toth and Tyler Spivey](https://github.com/nvdaremote/nvdaremote): a popular add-on used for remote troubleshooting and technical support, provides examples of how various external Python libraries are used.
 * [StationPlaylist by Joseph Lee](https://github.com/josephsl/stationPlaylist): improves usage of StationPlaylist Studio, provides interesting examples on overlay classes and app API, use of threads, and add-on dialogs and other user interfaces.
 
-### Submitting your add-on for review
+### Publishing add-ons for community distribution
 
-If you would like to submit your add-on for distribution on community add-ons website, you must request a review from a member of the add-ons community as follows:
+If you would like to submit your add-on for distribution on community add-ons website, follow these steps:
 
 1. If you haven't, subscribe to NVDA Add-ons mailing list.
-2. Ask the community to review your add-on. Be sure to specify name, author, brief description of the add-on, and public code repository if possible.
-3. Community members will review and comment on your add-on, including license and copyright, user experience, documentation, and security.
-4. If your add-on is accepted for community add-ons website distribution, a maintainer of the community add-ons website will register your add-on. This includes creating a new entry for your add-on and preparing localization support.
-5. Optionally, after your add-on is accepted, you can ask the community for more detailed reviews. These can include improving messages, GUI layout, advanced security audit, compatibility testing, and porting to newer Python versions.
+2. Make sure your add-on meets the community submission checklist (see the next section).
+3. When you are ready, introduce the add-on. Be sure to specify name, author, brief description of the add-on, and public code repository if possible.
+4. Ask for community feedback. This is so that members (potential users and add-on authors) can use your add-on, report bugs, suggest features and changes, among other things.
+5. If you believe your add-on is ready for community distribution, inform the community and register the add-on with community add-ons repository, or ask a community member to register the add-on on your behalf.
+6. Once your add-on is published on community add-ons website, inform various communities, including users.
+7. For add-on updates, perform steps 4 through 6 and add a brief changelog that describes what the update contains. Make sure you go over the submission checklist again.
+8. Optionally, ask the community for more detailed feedback, including code audit, interface messages, additional compatibility checks, detailed security testing, and so on.
 
-#### Add-on review checklist
+#### Add-on submission checklist
 
 Your add-on:
 
-1. Must be licensed under GNU General Public license (GPL) version 2 or later or equivalent which allows a GPL software such as NVDA to incorporate your code while it runs.
+1. Must be licensed under or use an arrangement compatible with GNU General Public license (GPL) version 2 or later or equivalent which allows a GPL software such as NVDA to incorporate your code while it runs.
+	* The above statement applies to any part of the add-on that uses functionality provided by NVDA such as functions, classes, and modules.
+	* Third-party modules can be included as long as you have appropriate license to do so (such as premission from vendors of proprietary software and/or using modules with licenses compatible with GPL 2 such as 3-Clause BSD license).
 2. Must be written in Python 3. Compatibility with Python 2 is optional but not recommended starting with NVDA 2021.1 base API.
-3. Must be compatible with latest base API release (as of May 2021, base API is 2021.1).
+3. Must be compatible with latest base API release (as of January 2022, base API is 2021.1).
 4. Messages to be presented to users should be made translatable (use _() Gettext function to make messages translatable). Be sure to accompany translatable messages with comments for translators.
 
 ## Advanced Code Examples and Features
