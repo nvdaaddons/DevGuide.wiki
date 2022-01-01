@@ -84,7 +84,13 @@ In the past, it wasn't possible to toggle between these two modes, but in recent
 
 ## Touch passthrough
 
-## Coordinate announcement beep
+When NVDA starts on touch devices, it takes over touchscreen interaction. As a result, when trying to perform gestures outside of screen reading context, it becomes necessary to exit NVDA to restore touch functioality. To overcome this, a passthrough mode was introduced in 2017 to allow NVDA to "turn off" touch interaction.
+
+In essence, touch passthrough mode disables NVDA's touch support. Prior to 2020, the best way to toggle touch support was terminating and initializing touch handler. Terminating touch handler enabled passthrough mode, while loading touch handler disables passthrough mode, thereby restoring NVDA's touch interaction support. The ad-don went further and allowed turning off touch support when NVDA starts, and to indicat always on passthrough mode, a beep was played at startup.
+
+In addition to toggling passthrough mode manually, it was also possible to enable passthrough for up to ten seconds. This used a timer that was started when enabling passthrough, with the only job of this timer being reinitializing touch handler after expiration.
+
+In 2020, manual touchscreen toggle option was added to NVDA. Apart from timer-based passthrough and startup beep, features described above became part of NVDA.
 
 ## Conclusion
 
