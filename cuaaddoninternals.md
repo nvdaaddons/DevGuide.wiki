@@ -22,21 +22,45 @@ Control Usage Assistant went through a dramatic change in 2019. Not only roles t
 
 ## Add-on components and mechanics
 
-Control Usage Assistant is a global plugin consisting of three components spread over four files:
+Control Usage Assistant is a global plugin consisting of three components:
 
-* Help message presentation (__init__.py, helpmessages.py), responsible for displaying help messages upon request.
+* Help message presentation (__init__.py), responsible for displaying help messages upon request.
 * Role-based help messages (controltypeshelp.py), records help messages for controls based on their roles.
 * Messages from specific NVDA objects and apps (nvdaobjectshelp.py), presents help messages for specific NVDA objects such as table cells and in apps such as PowerPoint.
 
-As described below, it is not merely enough to define help messages for different roles and objects - sometimes NVDA checks additoinal things such as whether browse mode is on or off before presenting the most appropriate message for the given situation.
-
-### Help message presentation
+As described below, it is not merely enough to define help messages for different roles and objects - sometimes NVDA checks additional things such as whether browse mode is on or off before presenting the most appropriate message for the given situation.
 
 ### Help text: control roles
 
+From its beginning, Control Usage Assistant relies on control roles to present help messages. For example, help message for a button would be shown as, "press Space to activate this button." These messages come from a map defined in control roles help module, with each role mapped to a help message.
+
 ### Help text: objects and apps
 
-### Special situations
+Sometimes it is useful to provide more context when working with specific controls found in various apps. For example, on Windows 10 search field, it isn't enough to tell the user to type text, so a message about the purpose of the search field is announced, namely asking users to enter search terms.
 
-## Conclusion
+Two maps are used to house help messages for controls and apps:
 
+* Control help messages: a map of NVDA objects to contextual messages is provided to handle cases such as search fields and table cells.
+* App-specific controls: a map of controls found in apps is provided to provide messages in cases such as reviewing slides in PowerPoint.
+
+### Help message presentation
+
+To make it easy to extend the add-on, help message presentation is divided into three parts:
+
+1. Actual help message script.
+2. Help message retriever.
+3. Special situations.
+
+When NVDA+H is pressed, a list of help messages is gathered in the following order:
+
+1. If the focused control provides a special method that returns a help message for itself, whatever the object says will be used.
+2. Help messages for objects is retrieved through method resolution order (MRO). For example, if focused on a PowerPoint slide, NVDA will check if the object class is recorded in objects help messages map, and since it is present, the recorded help message will be retrieved.
+3. If MRO method fails, control role is consulted. This is the point where NVDA may check for special situations (see below).
+4. If no help message is present, NVDA will add an error message.
+5. NVDA will add a reminder message on closing the help screen.
+
+The contents of help messages list (if any) is then concatenated and then presented as a browse mode document.
+
+#### Special situations
+
+One special situation NVDA checks is browse mode. If focused on a form field such as a radio button while browse mode is active, NVDA will add a variant of control role messages for the focused control. If focus mode is active and if a document is focused, NVDA will add a reminder about switching to browse mode.
