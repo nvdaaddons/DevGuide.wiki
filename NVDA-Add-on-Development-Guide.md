@@ -141,6 +141,10 @@ Latest version: December 2021 for NVDA 2021.3
         - [Introduction](#user-content-introduction)
         - [Example 1: A Basic Dialog](#user-content-example-1-a-basic-dialog)
         - [Example 2: A Three-Way Dialog](#user-content-example-2-a-three-way-dialog)
+    - [Settings Dialogs And Panels](#user-content-settings-dialogs-and-panels)
+        - [Introduction](#user-content-introduction)
+        - [Settings Panel Ingredients](#user-content-settings-panel-ingredients)
+        - [Example: A Basic Settings Panel](#user-content-example-a-basic-settings-panel)
     - [Using The Log](#user-content-using-the-log)
     - [Threading](#user-content-threading)
         - [Introduction](#user-content-introduction)
@@ -1541,6 +1545,70 @@ Do you wish to proceed?""",
 			else: return
 			gui.messageBox("You answered %s to the pointless question." %(answer), "Silly Answer", wx.OK)
 		wx.CallAfter(askTheQuestion)
+```
+
+### Settings Dialogs And Panels
+
+#### Introduction
+
+As noted above, dialogs are useful in allowing users to interact with add-on features. One variation of a dilaog is a settings dialog where users can configure add-on features themselves.
+
+Settings dialogs can be done in two ways: dedicated settings dialog, or as a panel in NVDA Settings dialog. A dedicated settings dialog is useful if settings are divided into sections, such as dedicated panels of their own. In contrast, settings panels are used to integrate add-on settings as though they are part of NVDA settings.
+
+Prior to NVDA 2018.2, only a dedicated settings dialog was supported. NVDA 2018.2 introduced settings panel for use by add-ons. This guide will discuss settings panels exclusively since dedicated settings dialogs are variation of interactive dialogs (see above for details).
+
+#### Settings Panel Ingredients
+
+To create settings panels, you must come up with a way to store add-on settings and make it configurable. A common way to do this is include a configuration specification (confspec) which will be used to configure add-on options.
+
+In addition to configuration specification, you must import NVDA GUI helpers, as well as define a class that inherits from gui.SettingsPanel class with the following defined:
+
+* title (required): the name of the panel.
+* makeSettings (required): a method to populate settings.
+* onSave (required): react to OK button.
+* isValid (optional): validate settings befor saving.
+* postSave (optional): take action after OK button is clicked.
+* onDiscard (optional): respond to Cancel button being clicked.
+
+Lastly, when the add-on is run, add the just define panel to NVDA settings panels list and remove it when the add-on is being terminated.
+
+#### Example: A Basic Settings Panel
+
+The below example is a global plugin with a settings panel with a simple checkbox.
+
+```python
+# A global plugin with a simple settings panel
+
+import globalPluginHandler
+import gui
+import wx
+
+sampleOption = False
+
+class OptionsPanel(gui.SettingsPanel):
+	title = _("Simple Settings")
+
+	def makeSettings(self, settingsSizer):
+		sHelper = gui.guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
+		self.OptionCheckBox = sHelper.addItem(
+			wx.CheckBox(self, label=_("A simple checkbox"))
+		)
+		self.OptionCheckBox.SetValue(sampleOption)
+
+	def onSave(self):
+		global sampleOption
+		sampleOption = self.optionCheckBox.IsChecked()
+
+
+class GlobalPlugin(globalPluginHandler.GlobalPlugin):
+
+	def __init__(self):
+		super(GlobalPlugin, self).__init__()
+		gui.settingsDialogs.NVDASettingsDialog.categoryClasses.append(OptionsPanel)
+
+	def terminate(self):
+		super(GlobalPlugin, self).terminate()
+		gui.settingsDialogs.NVDASettingsDialog.categoryClasses.remove(OptionsPanel)
 ```
 
 ### Using The Log
