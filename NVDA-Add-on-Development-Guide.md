@@ -237,7 +237,7 @@ If you are coming from NVDA 2018.4 or earlier, you may recall that you are able 
 
 ### A very important note about control types module changes in NVDA 2021.2
 
-NVDA 2021.2 introduces control types refactor that changes how control roles and sates are specified. In older NvDA releases, control roles are written as controlTypes.ROLE_*, and states are written as controlTypes.STATE_*. With control types refactor, roles and states must be written as controlTypes.Role.* and controlTypes.State.*, respectively. For example:
+NVDA 2021.2 introduces control types refactor that changes how control roles and states are specified. In older NVDA releases, control roles are written as controlTypes.ROLE_*, and states are written as controlTypes.STATE_*. With control types refactor, roles and states must be written as controlTypes.Role.* and controlTypes.State.*, respectively. For example:
 
 * Editable text role:
     * 2021.1 and earlier: controlTypes.ROLE_EDITABLETEXT
@@ -1551,7 +1551,7 @@ Do you wish to proceed?""",
 
 #### Introduction
 
-As noted above, dialogs are useful in allowing users to interact with add-on features. One variation of a dilaog is a settings dialog where users can configure add-on features themselves.
+As noted above, dialogs are useful in allowing users to interact with add-on features. One variation of a dialog is a settings dialog where users can configure add-on features themselves.
 
 Settings dialogs can be done in two ways: dedicated settings dialog, or as a panel in NVDA Settings dialog. A dedicated settings dialog is useful if settings are divided into sections, such as dedicated panels of their own. In contrast, settings panels are used to integrate add-on settings as though they are part of NVDA settings.
 
