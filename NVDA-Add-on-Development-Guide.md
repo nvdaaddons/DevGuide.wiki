@@ -1489,6 +1489,7 @@ The following code will create a basic dialog, providing the user with two very 
 
 ```python
 import wx  # We need this for working with dialogs and windows
+
 import gui  # We need this for working with dialogs and windows
 import globalPluginHandler
 from scriptHandler import script
