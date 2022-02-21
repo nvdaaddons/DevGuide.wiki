@@ -1534,20 +1534,32 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		gesture="kb:nvda+shift+t",  # Configure the key
 		description="Run an add-on guide example"  # NVDA input help
 	)
-
-	@script(gesture="kb:nvda+shift+t")		# Configure the key
 	def script_askPointlessQuestion(self, gesture):
-		def askTheQuestion():			# Define an internal function
-			result = gui.messageBox("""Warning! You are about to answer a pointless question.
-Fortunately you have this great window to do it in!
-Do you wish to proceed?""",
-				"Silly Question", wx.YES_NO | wx.NO_DEFAULT | wx.CANCEL)
-			if result == wx.YES: answer = "yes"
-			elif result == wx.NO: answer = "no"
-			else: return
-			gui.messageBox("You answered %s to the pointless question." %(answer), "Silly Answer", wx.OK)
+		"""This script prompts the user with yes/no, and returns the result as a string."""
+		def askTheQuestion():
+			# This nested function asks the user a yes/no question, and also offers a cancel
+			# option. The yes/no is returned ; or the dialog is closed on cancel.
+			result = gui.messageBox(
+				"Warning! You are about to answer a pointless question.\n"
+				"Fortunately you have this great window to do it in!\n"
+				"Do you wish to proceed?",
+				"Pointless Question", wx.YES_NO | wx.NO_DEFAULT | wx.CANCEL)
+			if result == wx.YES:
+				answer = "yes"
+			elif result == wx.NO:
+				answer = "no"
+			else:
+				# Cancel was chosen or the dialog was closed by other means.
+				return
+			# Getting this far means that either yes or no was chosen.
+			# Let's report the answer to the user.
+			gui.messageBox(f"You answered {answer} to the pointless question.", "Pointless Answer", wx.OK)
+		# Ask the question to the user, by calling the above nested function.
 		wx.CallAfter(askTheQuestion)
 ```
+
+When you run this script, a dialog is created. It contains some text, and three buttons: yes, no, and cancel. As you can see, a flag is given to WX that tells it that the no button should be the default--this is optional of course. Then we use wx.CallAfter to run the nested function.
+In this case the nested function presents the dialog to the user, and then optionally shows another dialog which indicates the result. You could have just as easily changed state on some object, or signalled a different thread, with the outcome of the question, depending upon your needs.
 
 ### Settings Dialogs And Panels
 
