@@ -33,7 +33,7 @@ Please report your experiences with translations, and we will do our best to adj
 
 # NVDA Add-on Development Guide
 
-Latest version: December 2021 for NVDA 2021.3
+Latest version: March 2022 for NVDA 2022.1
 
 ---
 
@@ -168,7 +168,7 @@ This guide is primarily maintained, and was originally written, by Joseph Lee ([
 
 Valuable contributions and corrections from the community are welcome.
 
-NVDA is copyright 2006-2021 NV Access Limited. Microsoft Windows, Microsoft Office, Win32 API, and other Microsoft  products are copyright Microsoft Corporation. the IAccessible package is copyright by IBM and the Linux Foundation. Python is copyright by Python Software Foundation. Other products mentioned are copyrighted by their respective copyright holders.
+NVDA is copyright 2006-2022 NV Access Limited. Microsoft Windows, Microsoft Office, Win32 API, and other Microsoft  products are copyright Microsoft Corporation. the IAccessible package is copyright by IBM and the Linux Foundation. Python is copyright by Python Software Foundation. Other products mentioned are copyrighted by their respective copyright holders.
 
 ## Introduction
 
@@ -205,7 +205,7 @@ List of backwards incompatible NVDA releases and their highlights:
 * 2021.1: dependency updates
 * 2022.1: control types refactor
 
-Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of August 2021, 2021.1 is assumed). Exceptions will be documented in appropriate places.
+Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of March 2022, 2022.1 is assumed). Exceptions will be documented in appropriate places.
 
 ### A special note for scripters of other screen readers
 
@@ -246,7 +246,7 @@ NVDA 2021.2 introduces control types refactor that changes how control roles and
     * 2021.1 and earlier: controlTypes.STATE_CHECKABLE
     * 2021.2 and later: controlTypes.State.CHECKABLE
 
-The older way of specifying control roles and states will be removed in NVDA 2022.1. Unless otherwise stated, this guide will use the newer style.
+The older way of specifying control roles and states is removed in NVDA 2022.1. Unless otherwise stated, this guide will use the newer style.
 
 ## Add-on Basics
 
@@ -1116,7 +1116,7 @@ Q. I need to manipulate environment variables such as system path.
 
 An effective way to do this is prepending a desired string (such as the path to an executable you need to run) to existing environment variable value. This allows your add-on to work with modified values without breaking NVDA and/or Windows components while NVDA is running.
 
-Q. After installing NVDA 2022.1, parts of add-ons that use control types module reports errors.
+Q. After installing NVDA 2022.1, parts of add-ons that use control types module report errors.
 
 Control types module (controlTypes) was refactored in NVDA 2021.2 which was completed in 2022.1. Specifically, roles and states definitions have changed from ROLE_*/STATE_* to Role.* and State.*, respectively. You can support older and newer NVDA Releases by doing an attribute check (hasattr) for role and state constatns.
 
@@ -1486,7 +1486,7 @@ Your add-on:
 	* The above statement applies to any part of the add-on that uses functionality provided by NVDA such as functions, classes, and modules.
 	* Third-party modules can be included as long as you have appropriate license to do so (such as premission from vendors of proprietary software and/or using modules with licenses compatible with GPL 2 such as 3-Clause BSD license).
 2. Must be written in Python 3.
-3. Must be compatible with latest base API release (as of January 2022, base API is 2021.1).
+3. Must be compatible with latest base API release (as of March 2022, base API is 2022.1).
 4. Messages to be presented to users should be made translatable (use _() Gettext function to make messages translatable). Be sure to accompany translatable messages with comments for translators.
 
 ## Advanced Code Examples and Features
