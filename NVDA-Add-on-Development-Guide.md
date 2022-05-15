@@ -1503,7 +1503,7 @@ To create and use dialogs, you need to import two modules: GUI (import gui) and 
 
 In short:
 * gui provides methods for constructing and displaying some standard dialogs.
-* wx provides the actual implementation for those dialogs, and provides many of the constants and extended options you will need to really make use of dialogs effectively.
+* wx provides the actual implementation for those dialogs, and supplies many of the constants and extended options you will need to really make use of dialogs effectively.
 
 #### Example 1: A Basic Dialog
 
