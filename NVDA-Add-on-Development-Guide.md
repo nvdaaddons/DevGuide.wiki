@@ -33,7 +33,7 @@ Please report your experiences with translations, and we will do our best to adj
 
 # NVDA Add-on Development Guide
 
-Latest version: March 2022 for NVDA 2022.1
+Latest version: May 2022 for NVDA 2022.1
 
 ---
 
@@ -205,7 +205,7 @@ List of backwards incompatible NVDA releases and their highlights:
 * 2021.1: dependency updates
 * 2022.1: control types refactor
 
-Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of March 2022, 2022.1 is assumed). Exceptions will be documented in appropriate places.
+Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of May 2022, 2022.1 is assumed). Exceptions will be documented in appropriate places.
 
 ### A special note for scripters of other screen readers
 
@@ -1118,7 +1118,7 @@ An effective way to do this is prepending a desired string (such as the path to 
 
 Q. After installing NVDA 2022.1, parts of add-ons that use control types module report errors.
 
-Control types module (controlTypes) was refactored in NVDA 2021.2 which was completed in 2022.1. Specifically, roles and states definitions have changed from ROLE_*/STATE_* to Role.* and State.*, respectively. You can support older and newer NVDA Releases by doing an attribute check (hasattr) for role and state constatns.
+Control types module (controlTypes) was refactored in NVDA 2021.2 which was completed in 2022.1. Specifically, roles and states definitions have changed from ROLE_*/STATE_* to Role.* and State.*, respectively. You can support older and newer NVDA Releases by doing an attribute check (hasattr) for role and state constants.
 
 Q. Why are add-on commands still available when NVDA is running in secure screens?
 
@@ -1486,7 +1486,7 @@ Your add-on:
 	* The above statement applies to any part of the add-on that uses functionality provided by NVDA such as functions, classes, and modules.
 	* Third-party modules can be included as long as you have appropriate license to do so (such as premission from vendors of proprietary software and/or using modules with licenses compatible with GPL 2 such as 3-Clause BSD license).
 2. Must be written in Python 3.
-3. Must be compatible with latest base API release (as of March 2022, base API is 2022.1).
+3. Must be compatible with latest base API release (as of May 2022, base API is 2022.1).
 4. Messages to be presented to users should be made translatable (use _() Gettext function to make messages translatable). Be sure to accompany translatable messages with comments for translators (of the form: "`# Translators: description of message`", above the string containing the message).
 
 ## Advanced Code Examples and Features
