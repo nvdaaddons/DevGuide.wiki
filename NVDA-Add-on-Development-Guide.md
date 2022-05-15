@@ -1570,23 +1570,33 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				"Warning! You are about to answer a pointless question.\n"
 				"Fortunately you have this great window to do it in!\n"
 				"Do you wish to proceed?",
-				"Pointless Question", wx.YES_NO | wx.NO_DEFAULT | wx.CANCEL)
+				# Translators: the title of a dialog which asks the user a pointless question.
+				_("Pointless Question"), wx.YES_NO | wx.NO_DEFAULT | wx.CANCEL)
 			if result == wx.YES:
-				answer = "yes"
+				# Translators: optionally shown to the user if "yes" was chosen in the Pointless Question dialog.
+				answer = _("yes")
 			elif result == wx.NO:
-				answer = "no"
+				# Translators: optionally shown to the user if "yes" was chosen in the Pointless Question dialog.
+				answer = _("no")
 			else:
 				# Cancel was chosen or the dialog was closed by other means.
 				return
 			# Getting this far means that either yes or no was chosen.
 			# Let's report the answer to the user.
-			gui.messageBox(f"You answered {answer} to the pointless question.", "Pointless Answer", wx.OK)
+			gui.messageBox(
+				# Translators: a message in a dialog showing a variable answer to the user.
+				_(f"You answered {answer} to the pointless question."),
+				# Translators: the title of a dialog showing information to the user.
+				_("Pointless Answer"), wx.OK
+			)
 		# Ask the question to the user, by calling the above nested function.
 		wx.CallAfter(askTheQuestion)
 ```
 
 When you run this script, a dialog is created. It contains some text, and three buttons: yes, no, and cancel. As you can see, a flag is given to WX that tells it that the no button should be the default--this is optional of course. Then we use wx.CallAfter to run the nested function.
 In this case the nested function presents the dialog to the user, and then optionally shows another dialog which indicates the result. You could have just as easily changed state on some object, or signalled a different thread, with the outcome of the question, depending upon your needs.
+
+Exercise for the reader: did you notice anything we forgot to make translatable in the above code?
 
 ### Settings Dialogs And Panels
 
