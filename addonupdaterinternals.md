@@ -10,7 +10,7 @@ NVDA is no stranger to change. Every year, NV Access updates NVDA, sometimes to 
 
 Whenever add-ons change, users are asked to visit NVDA Community Add-ons website to browse and download updates. But what if users wanted to apply add-on updates without having to visit add-on repositories? Enter Add-on Updater, an add-on designed to update add-ons, including Add-on Updater itself. The purpose of Add-on Updater is to check for, download, and install add-on updates while notifying users about updates, as well as offering settings such as update channel and not updating certain add-ons. While there has been calls to let NVDA itself check for add-on updates, Add-on Updater serves as a proof of concept in response to such requests.
 
-In NVDA Add-on Internals: Add-on Updater, we will tour how this add-on works, as well as how design decisions and keeping up with changes can have an impact on add-on maintenance.
+In NVDA Add-on Internals: Add-on Updater, we will tour how this add-on works, as well as how design decisions and keeping up with changes can have an impact on add-on maintenance. The add-on source code repository can be fond at https://gitub.com/josephsl/addonupdater.
 
 IMPORTANT: Add-on Updater is a proof of concept for an NVDA issue on add-on updating (NVDA issue 3208). Therefore, when NVDA itself supports add-on update feature, this add-on will be discontinued.
 
