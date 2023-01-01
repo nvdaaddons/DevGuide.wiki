@@ -150,7 +150,7 @@ Latest version: May 2022 for NVDA 2022.1
         - [Introduction](#user-content-introduction)
         - [Threading scenarios](#user-content-threading-scenarios)
         - [Threading examples](#user-content-threading-examples)
-    - [Storing and Using Persistent Information Outside Your Add-on](#user-content-storing-and-using-persistent-information-outside-your-add-on)
+    - [Using external Python modules](#user-content-using-external-python-modules)
 - [Miscellaneous information](#user-content-miscellaneous-information)
 - [Appendices](#user-content-appendices)
     - [Appendix A: add-on terms dictionary](#user-content-appendix-a-add-on-terms-dictionary)
@@ -1746,9 +1746,31 @@ There are two timers you can use: threading.Timer or wx.Timer. The below app mod
 
 One limitation with threading.Timer is that it does not support repetitive tasks, and for these, you need to use wx.Timer.
 
-### Storing and Using Persistent Information Outside Your Add-on
+## Using external Python modules
 
-**Coming Soon**
+While NVDA uses many Python libraries (standard library and third-party modules), not all modules from Python standard library are available. Among these are concurrent.futures, parts of multiprocessing module facility, and parts of XML modues (note that multiprocessing module cannot be used in NVDA).
+
+In addition to modules from the standard library, Python can be enriched with third-party modules from sources such as Python Package Index (PyPI). These external modules allow programs to access web services and databases, read and parse thousands of file formats, improve programmer productivity such as error checking modules, and other functionality. Examples of third-party packages include requests, psutil, pillow, and markdown.
+
+To include additional Python modules in an add-on, the contents of the module must be copied to the add-on source directory. Instead of a single app modue or a global plugin module, a folder must be created to house an __init__.py to store your code as well as folders for external libraries you wish to use. For example, to use psutil to obtain information such as network statistics from a global plugin, create a folder with the same name as the global plugin name you are using, put an __init__.py file to store your global plugin code, download psutil from PyPI, then copy the psutil folder from Python instlalation directory (under lib/site-packages folder) to the global plugin directory you've created. Then from __init__.py file, import psutil (see below for possible ways).
+
+You can import external modules in a number of ways:
+
+* Relative import: the benefit of this method is that additional modules will be limited in scope to your add-on.
+* Path manipulation: any modules loaded with this method will be visible throughout NVDA namespace.
+
+For example, to use psutil (available from PyPI), provided that the psutil folder was copied to a folder underneath global plugins directory, you can use either method such as relative import from your module where psutil is going to be used:
+
+	from . import psutil
+
+Or load it after manipulating load paths:
+
+	import sys
+	sys.path.append(os.path.dirname(__file__))
+	import psutil
+	sys.path.remove(os.path.dirname(__file__))
+
+Sometimes using relative imports will cause Python to raise "module not found" error if parts of the external library is importing a namespace package. If this happens, use path manipulation to import the external library. The latter is useful if you need to include modules from Python standard library not included with NVDA (for examlpe, xml.sax).
 
 ## Miscellaneous information
 
