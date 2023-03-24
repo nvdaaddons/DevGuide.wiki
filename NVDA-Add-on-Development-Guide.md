@@ -1308,7 +1308,7 @@ import eventHandler
 class AppModule(appModuleHandler.AppModule):
 
 	def __init__(self, *args, **kwargs):
-		super(AppModule, self).__init__(*args, **kwards)
+		super(AppModule, self).__init__(*args, **kwargs)
 		eventHandler.requestEvents("valueChange", self.processID, "MessengerWindow")
 ```
 
