@@ -136,7 +136,7 @@ Latest version: July 2023 for NVDA 2023.1 with parts of 2023.2
     - [The NVDA Community Add-ons web site, NV Access add-on store, and code repository](#user-content-the-nvda-community-add-ons-web-site-nv-access-add-on-store-and-code-repository)
     - [Publishing add-ons for community distribution](#user-content-publishing-add-ons-for-community-distribution)
         - [Add-on submission checklist](#user-content-add-on-submission-checklist)
-        - [NV Access add-on store submission process]((#user-content-nv-access-add-on-store-submission-process)
+        - [NV Access add-on store submission process](#user-content-nv-access-add-on-store-submission-process)
 - [Advanced Code Examples and Features](#user-content-advanced-code-examples-and-features)
     - [Interactive Dialogs](#user-content-interactive-dialogs)
         - [Introduction](#user-content-introduction)
