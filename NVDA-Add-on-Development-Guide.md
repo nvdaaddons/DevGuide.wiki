@@ -33,7 +33,7 @@ Please report your experiences with translations, and we will do our best to adj
 
 # NVDA Add-on Development Guide
 
-Latest version: May 2022 for NVDA 2022.1
+Latest version: July 2023 for NVDA 2023.1 with parts of 2023.2
 
 ---
 
