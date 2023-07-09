@@ -308,11 +308,18 @@ To create an add-on for NVDA, please make sure your system meets the following r
 * Python:
     - Python 3.7 series, version 3.7.9 32-bit for Windows: https://www.python.org/downloads/release/python-379/
 * SCons 3, version 3.1.2 or later for generating add-on packages: http://www.scons.org/
-* Markdown 2.0.1 or later for generating add-on documentation: https://pypi.python.org/pypi/Markdown/2.0.1
-* The GNU Gettext package for Windows for message localization support. The build can be found at: http://gnuwin32.sourceforge.net/downlinks/gettext.php
-    - Once downloaded, copy these two exe files to your add-on development folder. See the next section for a description of the add-on folder structure.
-        + msgfmt.exe
-        + xgettext.exe
+* Markdown 2.0.1 or later for generating add-on documentation: https://pypi.python.org/pypi/Markdown/2.0.1.
+* Optionally, you can pip install both scons and markdown from the command prompt, specifying the version if you wish.
+* The GNU Gettext package for Windows for message localization support. You can choose one of the following options: 
+  * Manual Installation: Download the GNU Gettext package for Windows from http://gnuwin32.sourceforge.net/downlinks/gettext.php
+
+    Once downloaded, install the application and add its executables to your environment variable. If you didn't change the directory during installation, the default location is: "C:\Program Files (x86)\GnuWin32\GetText\bin".
+  * Automatic Installation: Download and install the Gettext for Windows installer from https://mlocati.github.io/articles/gettext-iconv-windows.html.
+
+    I'll recommend the static option during download, and not the shared.
+    During the installation process, make sure to check the following options:
+    * "&Add application directory to your environmental &PATH"
+    * Set GETTEXTCLDRDIR environment variable (useful for msginit)
 * If you are developing support for a program, speech synthesizer, or braille display, install the needed software and hardware.
 * Optional Items:
     - Git 2.25.0 or later if you wish to upload the add-on to a repository such as [Bitbucket] or [Github] (optional. See below). You can use various Git clients, such as [Git Bash], [Cygwin's Git][Git for Cygwin], and [TortoiseGit].
@@ -322,9 +329,9 @@ Note: if you're using Windows 10 Anniversary Update or later and wish to use Ubu
 
 ### Add-on Development Folder Structure
 
-When writing add-ons, it is recommended that you store your add-on code in separate folders, one per add-on. If you chose to download the add-on template, the folder structure will be automatically created.
+When writing add-ons, it is recommended that you store your add-on code in separate folders, one per add-on. If you choose to download the add-on template, the folder structure will be automatically created.
 
-Once you install the needed dependencies (see above), paste the Gettext package executables into this add-on folder. Skip this if you plan to build your add-on using WSL Bash.
+Once you install the needed dependencies (see above), see the section on how to package addons below.
 
 ### Add-on folder structure
 
