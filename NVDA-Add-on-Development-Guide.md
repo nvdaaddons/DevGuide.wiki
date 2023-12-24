@@ -192,9 +192,13 @@ If you are new to NVDA add-on or core development, we recommend that you get to 
 
 ### Special note on Python version
 
-Until 2019, NVDA and add-ons were written primarily in Python 2, specifically 2.7. As of July 2019, NVDA was transitioned to use Python 3.7, with some add-on developers modifying their add-on source code to run on Python 2 and 3. With the release of NVDA 2019.3 in February 2020, Python 3 transition is complete, and from January 2022, Python 3 is required. Be sure to keep an eye on NVDA development and add-ons mailing lists, as well as relevant development documentation and notices regarding news on Python 3 and NVDA.
+Until 2019, NVDA and add-ons were written primarily in Python 2, specifically 2.7. As of July 2019, NVDA was transitioned to use Python 3.7, with some add-on developers modifying their add-on source code to run on Python 2 and 3. With the release of NVDA 2019.3 in February 2020, Python 3 transition is complete, and from January 2022, Python 3 is required.
 
-This guide will use strictly Python 3 code.
+Subsequently, NVDA was upgraded to:
+
+* Python 3.11: NVDA 2024.1 (early 2024)
+
+Be sure to keep an eye on NVDA development and add-ons mailing lists, as well as relevant development documentation and notices regarding news on Python 3 and NVDA. This guide will use strictly Python 3 code.
 
 ### Special note on NVDA backward compatibility
 
@@ -316,7 +320,7 @@ To create an add-on for NVDA, please make sure your system meets the following r
     Once downloaded, install the application and add its executables to your environment variable. If you didn't change the directory during installation, the default location is: "C:\Program Files (x86)\GnuWin32\GetText\bin".
   * Automatic Installation: Download and install the Gettext for Windows installer from https://mlocati.github.io/articles/gettext-iconv-windows.html.
 
-    I'll recommend the static option during download, and not the shared.
+    We recommend the static option during download, and not the shared.
     During the installation process, make sure to check the following options:
     * "&Add application directory to your environmental &PATH"
     * Set GETTEXTCLDRDIR environment variable (useful for msginit)
