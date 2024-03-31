@@ -209,8 +209,10 @@ List of backwards incompatible NVDA releases and their highlights:
 * 2019.3: Python 3
 * 2021.1: dependency updates
 * 2022.1: control types refactor
+* 2023.1: new extension points
+* 2024.1: Python 3.11 upgrade
 
-Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of May 2022, 2022.1 is assumed). Exceptions will be documented in appropriate places.
+Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of April 2024, 2024.1 is assumed). Exceptions will be documented in appropriate places.
 
 ### A special note for scripters of other screen readers
 
@@ -1499,12 +1501,12 @@ Your add-on:
 	* The above statement applies to any part of the add-on that uses functionality provided by NVDA such as functions, classes, and modules.
 	* Third-party modules can be included as long as you have appropriate license to do so (such as premission from vendors of proprietary software and/or using modules with licenses compatible with GPL 2 such as 3-Clause BSD license).
 2. Must be written in Python 3.
-3. Must be compatible with latest base API release (as of July 2023, base API is 2023.1).
+3. Must be compatible with latest base API release (as of April 2024, base API is 2024.1).
 4. Messages to be presented to users should be made translatable (use _() Gettext function to make messages translatable). Be sure to accompany translatable messages with comments for translators (of the form: "`# Translators: description of message`", above the string containing the message).
 5. Add-ons to be registered on NV Access add-on store (see below for steps) must:
 	* Use major.minor.patch or a similar scheme of the form number.number.number.
 	* Minimum NVDA version must be 2019.1.
-	* Last tested version must be the latest alpha version or earlier (as of July 2023, 2023.2 is the latest tested version value possible).
+	* Last tested version must be the latest alpha version or earlier (as of April 2024, 2024.2 is the latest tested version value possible).
 	* Add-on URL must start with https.
 
 #### NV Access add-on store submission process
@@ -1513,7 +1515,7 @@ Your add-on:
 2. Open [NV Access add-on store submission form](https://github.com/nvaccess/addon-datastore/issues/new?assignees=nvaccess&labels=autoSubmissionFromIssue&projects=&template=registerAddon.yml&title=%5BSubmit+add-on%5D%3A+) (you must be logged into GitHub to fill out this form).
 3. Fill out the form (submission name (typically add-on name and version), add-on package download URL, source URL, publisher (itHub username or your name and email address if needed), add-on channel (stable/beta/dev), license type (typically GPL v2), license URL).
 4. Select submit button.
-5. Submission results will be sent via email. If successful, a GitHub Actions notification will be shown with the submission issue closed. If not, failure reason wil be displayed.
+5. Submission results will be sent via email. If successful, a GitHub Actions notification will be shown with the submission issue closed. If not, failure reason wil be displayed. For first-time add-on submitters (for new add-ons), approval from NV Access is required.
 
 ## Advanced Code Examples and Features
 
