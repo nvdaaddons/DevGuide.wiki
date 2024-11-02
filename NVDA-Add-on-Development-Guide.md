@@ -33,7 +33,7 @@ Please report your experiences with translations, and we will do our best to adj
 
 # NVDA Add-on Development Guide
 
-Latest version: January 2024 for NVDA 2024.1
+Latest version: November 2024 for NVDA 2024.4
 
 ---
 
@@ -212,7 +212,7 @@ List of backwards incompatible NVDA releases and their highlights:
 * 2023.1: new extension points
 * 2024.1: Python 3.11 upgrade
 
-Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of April 2024, 2024.1 is assumed). Exceptions will be documented in appropriate places.
+Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of November 2024, 2024.1 is assumed). Exceptions will be documented in appropriate places.
 
 ### A special note for scripters of other screen readers
 
@@ -312,7 +312,7 @@ To create an add-on for NVDA, please make sure your system meets the following r
     - A version of NVDA is available on your computer (either a portable or installed version will work, but we strongly recommend that you install a copy of NVDA on your development computer). Download NVDA from the [NV Access download page](https://www.nvaccess.org/download/).
     - Even better: we recommend installing the latest master (alpha) or beta development version to keep up to date with core API changes. You can download the latest snapshots at https://www.nvaccess.org/files/nvda/snapshots/.
 * Python:
-    - Python 3.11 series, version 3.11.6 or later (32-bit for Windows): https://www.python.org/downloads/release/python-3117/
+    - Python 3.11 series, version 3.11.9 or later (32-bit for Windows): https://www.python.org/downloads/release/python-3117/
 * SCons 4, version 4.6.0 or later for generating add-on packages: http://www.scons.org/
 * Markdown 3.5.1 or later for generating add-on documentation: https://pypi.python.org/pypi/Markdown/3.5.1/
 * Optionally, you can pip install both scons and markdown from the command prompt, specifying the version if you wish.
@@ -328,7 +328,7 @@ To create an add-on for NVDA, please make sure your system meets the following r
     * Set GETTEXTCLDRDIR environment variable (useful for msginit)
 * If you are developing support for a program, speech synthesizer, or braille display, install the needed software and hardware.
 * Optional Items:
-    - Git 2.34.0 or later if you wish to upload the add-on to a repository such as [Bitbucket] or [Github] (optional. See below). You can use various Git clients, such as [Git Bash], [Cygwin's Git][Git for Cygwin], and [TortoiseGit].
+    - Git 2.43.0 or later if you wish to upload the add-on to a repository such as [Bitbucket] or [Github] (optional. See below). You can use various Git clients, such as [Git Bash], [Cygwin's Git][Git for Cygwin], and [TortoiseGit].
     - The [NVDA Community Add-on Template][add-on template] for ease of add-on file and folder packaging and management (optional).
 
 Note: if you're using Windows 10 Anniversary Update or later and wish to use Ubuntu on Windows (AKA [Windows Subsystem for Linux][WSL]), Python is already installed. You can then use Advanced Packaging Tool (APT) to obtain SCons and Gettext. You can then use pip to download and install Markdown.
@@ -1124,7 +1124,7 @@ The following is baseline coding style for add-ons, deriving from NVDA screen re
 
 Q. I noticed that NVDA does not come with all Python libraries.
 
-Most notably, NVDA does not ship with asyncio. You must include additional libraries inside your add-on component folder.
+Most notably, NVDA earlier than 2024.1 does not ship with asyncio. You must include additional libraries inside your add-on component folder.
 
 Q. I need to manipulate environment variables such as system path.
 
@@ -1340,11 +1340,10 @@ Once defined, even if focused in another app, new messages (values) will be anno
 * disableBrowseModeByDefault: some apps are essentially web documents, and as such, browse mode will be invoked. You must set this value to True if you want to force NVDA to treat this application as a proper aplication i.e. disable browse mode.
 * appPath: records the path to the app executable.
 * appArchitecture: the intended processor architecture for the app e.g. x86, AMD64, ARM64.
-* isWindowsStoreApp: applicable on Windows 8, 8.1, and 10, determines if the app is hosted inside an app container such as a Store app.
+* isWindowsStoreApp: applicable on Windows 8, 8.1, 10, and 11, determines if the app is hosted inside an app container such as a Store app.
 * statusBar: informs NVDA that an app places status bar somewhere other than bottom of the screen or requires other ways to obtain the status bar.
 
 And other properties. Type dir(obj.appModule) from [Python Console] for the complete list.
-
 
 ### Example 4: Customizing status bars as seen by NVDA
 
@@ -1501,12 +1500,12 @@ Your add-on:
 	* The above statement applies to any part of the add-on that uses functionality provided by NVDA such as functions, classes, and modules.
 	* Third-party modules can be included as long as you have appropriate license to do so (such as premission from vendors of proprietary software and/or using modules with licenses compatible with GPL 2 such as 3-Clause BSD license).
 2. Must be written in Python 3.
-3. Must be compatible with latest base API release (as of April 2024, base API is 2024.1).
+3. Must be compatible with latest base API release (as of November 2024, base API is 2024.1).
 4. Messages to be presented to users should be made translatable (use _() Gettext function to make messages translatable). Be sure to accompany translatable messages with comments for translators (of the form: "`# Translators: description of message`", above the string containing the message).
 5. Add-ons to be registered on NV Access add-on store (see below for steps) must:
 	* Use major.minor.patch or a similar scheme of the form number.number.number.
 	* Minimum NVDA version must be 2019.1.
-	* Last tested version must be the latest alpha version or earlier (as of April 2024, 2024.2 is the latest tested version value possible).
+	* Last tested version must be the latest alpha version or earlier (as of November 2024, 2025.1 is the latest tested version value possible).
 	* Add-on URL must start with https.
 
 #### NV Access add-on store submission process
