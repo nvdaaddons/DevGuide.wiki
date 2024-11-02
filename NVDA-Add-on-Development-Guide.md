@@ -1505,7 +1505,7 @@ Your add-on:
 5. Add-ons to be registered on NV Access add-on store (see below for steps) must:
 	* Use major.minor.patch or a similar scheme of the form number.number.number.
 	* Minimum NVDA version must be 2019.1.
-	* Last tested version must be the latest alpha version or earlier (as of November 2024, 2025.1 is the latest tested version value possible).
+	* Last tested version must be the latest alpha version or earlier (as of November 2024, 2025.1 is the latest tested version value possible for add-ons under development/testing and 2024.4 for stable add-on releases).
 	* Add-on URL must start with https.
 
 #### NV Access add-on store submission process
