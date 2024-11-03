@@ -255,6 +255,10 @@ NVDA 2021.2 introduces control types refactor that changes how control roles and
 
 The older way of specifying control roles and states is removed in NVDA 2022.1. Unless otherwise stated, this guide will use the newer style.
 
+### Add-on distribution process for NV Access add-on Store
+
+Since NVDA 2023.2, NVDA includes a built-in add-on store to browse, install, update, and remove add-ons, replacing add-ons manager. While you can publish your add-ons from the place of your choosing (GitHub, custom website), NVDA community recommends using the add-on store when publishing add-ons. Details are provided toward the end of this guide.
+
 ## Add-on Basics
 
 ### What are Add-ons?
@@ -297,7 +301,7 @@ add-on.
 
 ### Installing NVDA Add-ons
 
-You can install NVDA-approved add-on packages via the Add-ons Manager, found on NVDA's tools menu. Alternatively, you can open any .nvda-addon file 
+You can install NVDA-approved add-on packages via the add-on store, found on NVDA's tools menu. Alternatively, you can open any .nvda-addon file 
 you may have created or downloaded, by selecting it in your Windows file manager, and it should launch the add-on install process.
 
 ## Setting Up Your Add-on Development Environment
