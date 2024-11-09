@@ -131,6 +131,7 @@ Latest version: November 2024 for NVDA 2024.4
     - [Enhancer components](#user-content-enhancer-components)
     - [A Few important things to remember before, during and after enhancer development](#user-content-a-few-important-things-to-remember-before-during-and-after-enhancer-development)
     - [Typical enhancer development steps](#user-content-typical-enhancer-development-steps)
+- [Custom braille tables and speech symbol dictionaries](#user-content-custom-braille-tables-and-speech-symbol-dictionaries)
 - [Sharing your add-on and experience with others](#user-content-sharing-your-add-on-and-experience-with-others)
     - [The NVDA Add-ons list](#user-content-the-nvda-add-ons-list)
     - [The NVDA Community Add-ons web site, NV Access add-on store, and code repository](#user-content-the-nvda-community-add-ons-web-site-nv-access-add-on-store-and-code-repository)
@@ -264,7 +265,7 @@ Since NVDA 2023.2, NVDA includes a built-in add-on store to browse, install, upd
 ### What are Add-ons?
 
 Add-ons are additional small programs that extend NVDA's functionality or support for applications. This may include adding global features, enhancing 
-support for an application, adding support for newer braille displays or speech synthesizers, or enhancing visual usage of NVDA via vision enhancers.
+support for an application, supporting additional braille displays or speech synthesizers, enhancing visual usage of NVDA via vision enhancers, or adding custom processing modules for speech synbols and braille input and output.
 
 A fully constructed add-on will consist of the add-on Python code itself, contained in one or more modules (more on that in the next section), and 
 usually some documentation, and other support files. If that sounds daunting: don't worry, we will start small, with examples, and only with Python 
@@ -279,8 +280,8 @@ Throughout this guide, whenever we refer to "add-ons", you can assume that they 
 
 ### What Are Add-on Modules?
 
-Add-ons can act globally (across all of NVDA), in a specific application or program, behind the scenes (at the hardware or software level), or enhance NVDA experience for visual audiences. We call these four 
-major areas "modules". Every add-on contains at least one module, which is just one or more Python files designed to act in one of those four specific 
+Add-ons can act globally (across all of NVDA), in a specific application or program, behind the scenes (at the hardware or software level), enhance NVDA experience for visual audiences, or improve speech and braille output. We call these five 
+major areas "modules". Every add-on contains at least one module, which is just one or more Python files designed to act in one of those five specific 
 areas. Additionally, if it makes sense for the add-on you are developing, your add-on can include more than one module. For example, if your add-on 
 provides better accessibility for a specific application, but also provides global commands that work anywhere in NVDA, you would be using two modules.
 
@@ -288,8 +289,11 @@ Currently, NVDA supports these add-on module types:
 
 * Global plugin: A global plugin adds features for NVDA which can be used anywhere, such as OCR capability.
 * App module: An app module allows enhanced support for a specific program. App modules only run as long as the program runs. They change how NVDA reacts to the windows and controls in the running application. 
-* Driver: A driver allows a program to talk to hardware, and in some cases, other software. Currently you can write drivers for new braille displays or speech synthesizers.
+* Driver: A driver allows a program to talk to hardware, and in some cases, other software. Currently you can write drivers for braille displays or speech synthesizers.
 * Enhancer: An enhancer is used to improve NVDA experience for different groups of users as they use computers. Currently one enhancer type, "vision enhancement provider", is supported.
+* Processor and presenter: special enhancers adding custom braille tables and speech symbol dictionaries.
+
+Note: global plugins, app modules, drivers, vision enhancement providers, and custom braille tables are housed in standalone module folders, whereas speech symbol dictionaries are part of add-on's locale folder. Custom braille table development requires familiarity with Liblouis table specification (the table format is not covered in this guide), and speech symbol dictionaries follow NVDA's speech dictionary file format documented in the NVDA development guide.
 
 ### What Are Add-on Packages?
 
@@ -348,7 +352,7 @@ Once you install the needed dependencies (see above), see the section on how to 
 Each add-on folder, at a minimum, must contain the following files and folders:
 
 * manifest.ini to store manifest information such as add-on name, author, and compatibility range (minimum version, last tested version).
-* An "addon" subfolder with the add-on module directory underneath this subfolder (appModules, globalPlugins, synthDrivers, brailleDisplays, visionEnhancementProviders). One or more module folders can be specified.
+* An "addon" subfolder with the add-on module directory underneath this subfolder (appModules, globalPlugins, synthDrivers, brailleDisplays, visionEnhancementProviders, brailleTables). One or more module folders can be specified.
 
 If you are using the add-on template, the folder structure will automatically be created, so you need to create only the addon subfolder and the add-on module folder(s) and code inside this folder. See the readme file in the template folder for more information on customizing your add-on manifest using the template files.
 
@@ -366,6 +370,8 @@ For more information on add-on management, see the management chapter in this gu
 So are you ready to start your adventure with add-ons, but not sure as to how to bring it to life? If that is you, please go through this chapter, as it gives you basic information to get you started with add-ons and give you tips on writing code.
 
 Note: for this chapter, we will not use the actual add-on packages. Instead, we'll use scratchpad plugin folders - a number of subdirectories located in a folder called "scratchpad", which in turn is a subfolder of your NVDA user configuration folder (available from Start Menu/Screen if NVDA is installed) to store our example Python files.
+
+IMPORTANT: this chapter covers Python modules (global plugins, app modules, drivers, vision enhancement providers). Custom braile tables and speech symbol dictionaries will be covered later in this guide.
 
 To edit .py files, you need a word processor which can handle .py files. The best one we recommend is Notepad++.
 
@@ -665,6 +671,8 @@ Throughout this guide, whenever script examples are shown, script decorator will
 This is just a sample of things you can encounter as you write add-ons and how you can use various NVDA components to achieve what you want. We'll tour add-on components and meet more functions throughout this guide.
 
 ## Add-on module components and development tips
+
+IMPORTANT: this chapter mainly covers Python modules. Information on custom braille tables and speech symbol dictionaries will be covered later in this guide.
 
 An add-on module consists of a number of components. This includes handling input and output, working with different NVDA objects, reacting to events, storing configuration and more.
 
@@ -1158,7 +1166,7 @@ Unless the add-on is designed for these tasks in mind from secure screens, your 
 
 We did not include programming or Python-related FAQ's, as there are sites which answer questions about Python such as coding style. Consult these documents if you have issues with Python code.
 
-Now that we have covered basic add-on components, let's learn about how to package what you know in your add-on modules themselves: global plugins, app modules, drivers, and enhancers.
+Now that we have covered basic add-on components, let's learn about how to package what you know in your add-on modules themselves: global plugins, app modules, drivers, and enhancers. If you are looking for information on custom braille tables and speech symbol dictionaries, skip the next four chapters.
 
 ## Introduction to global plugins
 
@@ -1195,6 +1203,7 @@ You should not write a global plugin if:
 
 1. If you wish to enhance support for a single application.
 2. You are writing support for speech synthesizers or braille displays.
+3. You are defining custom braille tables and/or speech symbol dictionaries (these are not Python files and thus are not global plugins in a normal sense).
 
 ### A Few more things to remember about global plugins
 
@@ -1456,6 +1465,21 @@ An enhancer such as vision enhancement provider will look similar to a combinati
 ### Typical enhancer development steps
 
 When writing enhancers such as vision enhancement providers, you may wish to follow the recommended steps for driver and global plugin development (planning, talking to users, user test, etc.). As these modules will affect NVDA experience globally (even when switching configuration profiles), make sure the enhancer does not degrade user experience for people not needing it.
+
+## Custom braille tables and speech symbol dictionaries
+
+IMPORTANT: this section covers modules that are not primarily written in Python and requires some knowledge of NVDA and/or its dependencies.
+
+So far, we met modules primarily written in Python, including global plugins, app modules, drivers, and enhancers. This chapter covers more advanced module types where they require knowledge of NVDA internals and/or its dependencies. These modules are not primarily written in Python and are meant for specialized uses.
+
+In addition to Python modules (see above), add-ons can include custom braille tables and speech symbol dictionaries, collectively known as processors and presenters. A custom braille table adds additional braille output and input tables, and a speech symbol dictionary enhances speech processing by adding additional pronunciation rules. These modules are useful in situations where reading and writing uncommon languages and symbols using speech and/or braille are useful such as studying ancient languages.
+
+Developing these module types require:
+
+* Custom braille table: familiarity with Liblouis braille translator and its braille table format
+* Speech symbol dictionary: NVDA's speech dictionary file format
+
+Note: custom braille tables were introduced in NVDA 2024.3, and speech symbol dictionaries can be included starting with NVDA 2024.4.
 
 ## Sharing your add-on and experience with others
 
