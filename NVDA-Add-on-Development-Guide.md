@@ -33,7 +33,7 @@ Please report your experiences with translations, and we will do our best to adj
 
 # NVDA Add-on Development Guide
 
-Latest version: November 2024 for NVDA 2024.4
+Latest version: January 2025 for NVDA 2024.4.2/2025.1 (preview)
 
 ---
 
@@ -170,7 +170,7 @@ This guide is primarily maintained, and was originally written, by Joseph Lee ([
 
 Valuable contributions and corrections from the community are welcome.
 
-NVDA is copyright 2006-2024 NV Access Limited. Microsoft Windows, Microsoft Office, Win32 API, and other Microsoft  products are copyright Microsoft Corporation. the IAccessible package is copyright by IBM and the Linux Foundation. Python is copyright by Python Software Foundation. Other products mentioned are copyrighted by their respective copyright holders.
+NVDA is copyright 2006-2025 NV Access Limited. Microsoft Windows, Microsoft Office, Win32 API, and other Microsoft  products are copyright Microsoft Corporation. the IAccessible package is copyright by IBM and the Linux Foundation. Python is copyright by Python Software Foundation. Other products mentioned are copyrighted by their respective copyright holders.
 
 ## Introduction
 
@@ -213,7 +213,7 @@ List of backwards incompatible NVDA releases and their highlights:
 * 2023.1: new extension points
 * 2024.1: Python 3.11 upgrade
 
-Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of November 2024, 2024.1 is assumed). Exceptions will be documented in appropriate places.
+Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of January 2025, 2024.1 is assumed with 2025.1 in preview). Exceptions will be documented in appropriate places.
 
 ### A special note for scripters of other screen readers
 
@@ -1528,12 +1528,12 @@ Your add-on:
 	* The above statement applies to any part of the add-on that uses functionality provided by NVDA such as functions, classes, and modules.
 	* Third-party modules can be included as long as you have appropriate license to do so (such as premission from vendors of proprietary software and/or using modules with licenses compatible with GPL 2 such as 3-Clause BSD license).
 2. Must be written in Python 3.
-3. Must be compatible with latest base API release (as of November 2024, base API is 2024.1).
+3. Must be compatible with latest base API release (as of January 2025, base API is 2024.1 (2025.1 exists and is a preview)).
 4. Messages to be presented to users should be made translatable (use _() Gettext function to make messages translatable). Be sure to accompany translatable messages with comments for translators (of the form: "`# Translators: description of message`", above the string containing the message).
 5. Add-ons to be registered on NV Access add-on store (see below for steps) must:
 	* Use major.minor.patch or a similar scheme of the form number.number.number.
 	* Minimum NVDA version must be 2019.1.
-	* Last tested version must be the latest alpha version or earlier (as of November 2024, 2025.1 is the latest tested version value possible for add-ons under development/testing and 2024.4 for stable add-on releases).
+	* Last tested version must be the latest alpha version or earlier (as of January 2025, 2025.1 is the latest tested version value possible for add-ons under development/testing and 2024.4.2 for stable add-on releases).
 	* Add-on URL must start with https.
 
 #### NV Access add-on store submission process
