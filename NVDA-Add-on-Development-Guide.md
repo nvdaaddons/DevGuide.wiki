@@ -212,7 +212,8 @@ List of backwards incompatible NVDA releases and their highlights:
 * 2021.1: dependency updates
 * 2022.1: control types refactor
 * 2023.1: new extension points
-* 2024.1: Python 3.11 upgrade
+* 2024.1: Python 3.11 upgrade, speech on demand mode for scripts
+* 2025.1: Windows Audio Session (WAS) API replaces WinMM for audio output, GUI MessageDialog API
 
 Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of January 2025, 2024.1 is assumed with 2025.1 in preview). Exceptions will be documented in appropriate places.
 
@@ -1200,6 +1201,14 @@ In addition to script execution noted above, the following issues should be cons
 * File operations: add-ons can perform file and folder operations such as creating, renaming, deleting, reading, and writing files and folders, and this is a security risk if performed from secure screens.
 
 Unless the add-on is designed for these tasks in mind from secure screens, your add-on should keep the above issues in mind. The best action is advising users to not install affected add-ons to secure screens.
+
+Q. My speech add-on does not work after installing NVDA 2025.1.
+
+If the add-on wants to know the audio output device at startup as part of nvwave.WavePlayer call, the path for obtaining this data has changed in NVDA 2025.1 from config.conf["speech"]["outputDevice"] to config.conf["audio"]["outputDevice"]. You can use one of the following workarounds:
+
+* Import versionInfo at the top of the module, then create a variable to record either "speech" or "audio" depending on version, then pass in this string variable when calling nvwave.WavePlayer's outputDevice parameter (config.conf[variable]["outputDevice"]).
+* Use dict.get method to obtain the output device (config.conf["speech"].get("outputDevice", config.conf["audio"]["outputDevice"]).
+* Do not specify outputDevice argument in nvwave.WavePlayer as NVDA itself will fetch the default audio output device.
 
 We did not include programming or Python-related FAQ's, as there are sites which answer questions about Python such as coding style. Consult these documents if you have issues with Python code.
 
