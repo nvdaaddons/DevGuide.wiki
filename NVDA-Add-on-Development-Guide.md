@@ -2015,7 +2015,7 @@ If you write scripts for screen readers such as JAWS for Windows or Window-Eyes,
 | Let me know if this is a snapshot build | __debug__ | If yes (True), this is a snapshot build, otherwise this is a release version. |
 | I need certain features in order for my code to work better | hasattr(module, something) | This allows you to check for existence of a feature/attribute you need, as it then allows you to support old and new code paths. |
 | Windows version | winVersion.getWinVer() | This returns current Windows version (Windows release name, major.minor.build, installation type (workstation, server, domain controller), and service pack if any). You can also compare the version returned against a specific Windows release from winVersion module e.g. winVersion.getWinVer() >= winVersion.WIN81. |
-| Is 64-bit Windows | os.environ["PROCESSOR_ARCHITEW6432"] in ("AMD64", "ARM64") or os.path.exists(r"C:\Program Files (X86) | The environment variable method is more reliable. Starting from 2017.4, both AMD64 or ARM64 must be checked, especially when supporting Windows 10 on ARM. |
+| Is 64-bit Windows | winVersion.getWinVer().processorArchitecture in ("AMD64", "ARM64") | Both AMD64 and ARM64 must be checked especially when supporting Windows 10 or 11 on ARM. |
 | Registry access | winreg module | |
 | Open a website with the default web browser | os.startfile(URL) | |
 | Download headers for a file on the web | resource = urllib.urlopen(URL) | |
