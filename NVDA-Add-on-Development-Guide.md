@@ -82,6 +82,7 @@ Latest version: January 2025 for NVDA 2024.4.2/2025.1 (preview)
         - [Example 4: Send keystrokes](#user-content-example-4-send-keystrokes)
         - [Example 5: Stop speech whenever screen content changes if dynamic content change announcement is off](#user-content-example-5-stop-speech-whenever-screen-content-changes-if-dynamic-content-change-announcement-is-off)
         - [Example 6: using script decorator](#user-content-example-6-using-script-decorator)
+        - [Example 7: speech on demand script](#user-content-example-7-speech-on-demand-script)
 - [Add-on module components and development tips](#user-content-add-on-module-components-and-development-tips)
     - [The Python Console](#user-content-the-python-console)
     - [Working with objects on screen](#user-content-working-with-objects-on-screen)
@@ -666,7 +667,29 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		tones.beep(440, 1000)  # Beep a standard middle A for 1 second.
 ```
 
-Throughout this guide, whenever script examples are shown, script decorator will be used unless noted otherwise.
+#### Example 7: speech on demand script
+
+Sometimes it is helpful to let NVDA stay silent while working on something and offer commands to report status such as screen content. If you are defining scripts to announce screen content and other informational commands, you can let your script participate in speech on demand mode, a mode in NVDA 2024.1 and later to let NVDA announce various information while silencing other commands.
+
+Recall the previous example where a beep was heard when NVDA+A was pressed. If you want the user to hear a beep while silencing other commands, you can tweak the above example by adding a "speakOnDemand" flag to the script decorator as follows:
+
+```python
+# Add-on development example global plugin with a speech on demand script
+
+import globalPluginHandler
+import scriptHandler
+import tones
+
+class GlobalPlugin(globalPluginHandler.GlobalPlugin):
+
+	@scriptHandler.script(gesture="kb:NVDA+A", speakOnDemand=True)
+	def script_doBeep(self, gesture):
+		tones.beep(440, 1000)  # Beep a standard middle A for 1 second.
+```
+
+There are caveats with speak on demand mode and are documented as a frequently asked question later in this guide.
+
+Throughout this guide, whenever script examples are shown, script decorator without speak on demand mode will be used unless noted otherwise.
 
 This is just a sample of things you can encounter as you write add-ons and how you can use various NVDA components to achieve what you want. We'll tour add-on components and meet more functions throughout this guide.
 
@@ -859,9 +882,9 @@ Now when you press Control+NVDA+1, NVDA will say, "Hello", and when you press Co
 
 ### Example 3: script information using script decorator
 
-As we have seen with an example above, script decorator can be used to assign gestures to scripts easily. But script decorator can do more than assign gestures: it can be used to provide additional information such as input help message for a script.
+As we have seen with an example above, script decorator can be used to assign gestures to scripts easily. But script decorator can do more than assign gestures: it can be used to provide additional information such as input help message or let the script participate in speech on demand mode.
 
-In addition to the modified example 2, the below example will add an input help message for both scripts, along with setting Control+NVDA+3 to make NVDA say "good bye".
+In addition to the modified example 2, the below example will add an input help message for both scripts, along with setting Control+NVDA+3 to make NVDA say "good bye", the latter available in speech on demand mode.
 
 ```python
 	# An example fragment for script decorator usage from a global plugin.
@@ -870,14 +893,15 @@ In addition to the modified example 2, the below example will add an input help 
 
 	@script(
 		description="Says Hello",
-		gesture="kb:control+NVDA+1"
+		gesture="kb:control+NVDA+1",
 	)
 	def script_sayHello(self, gesture):
 		ui.message("Hello!")
 
 	@script(
 		description="Says good bye",
-		gestures=["kb:Control+NVDA+2", "kb:Control+NVDA+3"]
+		gestures=["kb:Control+NVDA+2", "kb:Control+NVDA+3"],
+		speakOnDemand=True,
 	)
 	def script_sayGoodBye(self, gesture):
 		ui.message("Good Bye!")
@@ -891,19 +915,21 @@ You can pass in the following information about a script to script decorator:
 * category: the category associated with this script, used to group the script under an appropriate category in input gestures dialog.
 * gesture: a single gesture bound to the script.
 * gestures: a list of gestures bound to this script.
+* speakOnDemand: set it to True to make the script available in speech on demand mode (NVDA 2024.1 and later); default is False.
 
 ### Example 4: Scripts for specific objects
 
-As in specialist objects above, scripts can be assigned to certain objects by specifying gestures dictionary for this particular object. Here is an example from an app module which defines scripts for main window of a media player program, defined using script decorator:
+As in specialist objects above, scripts can be assigned to certain objects by specifying gestures dictionary for this particular object. Here is an example from an app module which defines scripts for main window of a media player program, defined using script decorator and made available in speech on demand mode:
 
 ```python
 # Scripts for objects for a program.
+# By default, speakOnDemand is False (unavailable in speech on demand mode).
 from NVDAObjects.IAccessible import IAccessible
 from scriptHandler import script
 
 class Player(IAccessible)
 
-	@script(gesture="kb:NVDA+T")
+	@script(gesture="kb:NVDA+T", speakOnDemand=True)
 	def script_saySongName(self, gesture):
 		ui.message(self.songTitle_) #Suppose if that variable has been defined.
 
@@ -1127,6 +1153,17 @@ Q. Should I convert gestures dictionary and script docstring attribute to script
 
 It is up to you whether or not you wish to use older gestures dictionary and script docstring or the newer script decorator to define script information. For new add-ons, script decorator is preferred for easily defining script information on the spot.
 
+Q. I want my script to say something in speech on demand mode.
+
+NVDA 2024.1 introduces speech on demand, useful when users wish to not hear NVDA while performing some commands but wish to hear information such as system status. If your add-on includes scripts to announce information, you can let the script participate in speech on demand mode by setting "speakOnDemand" to "True" in the script decorator (see speech on demand script example above for details).
+
+Q. Is there anything to know about speech on demand mode?
+
+Speech on demand mode is designed to let NVDA provide informational messages such as screen content on the fly while silencing other commands. Depending on your needs:
+
+* Offer speech on demand mode if announcing critical screen content using keyboard commands or report information gathered via the add-on on demand.
+* Do not define "speakOnDemand" if the script changes add-on or NVDA settings or perform operations such as navigating to a different screen area or opens dialogs.
+
 Q. What is the recommended coding style for add-ons?
 
 The following is baseline coding style for add-ons, deriving from NVDA screen reader coding style:
@@ -1237,6 +1274,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	def script_toggleBrailleEntry(self, gesture):
 		self.brlentry = True if not self.brlentry else False # Toggle braille entry mode.
 ```
+
+Notice that this command is unavailable in speech on demand mode. See frequently asked questions for an explanation. Also, the add-on that implements braille entry using computer keyboards actually exists (called PCKBBRL).
 
 With this background in mind, try some of the short exercises below.
 
@@ -1946,6 +1985,7 @@ If you write scripts for screen readers such as JAWS for Windows or Window-Eyes,
 | Handling multiple presses of a keystroke | scriptHandler.getLastScriptRepeatCount() | 0 means the command was pressed once. |
 | I want to assign Control+Alt+number row to a script | @scriptHandler.script(gestures=[f"kb:control+alt+{i}" for i in range(10)]) | This uses a combination of a decorator and formatted string literals (f strings) defined inside a list comprehension. |
 | providing input help message | @scriptHandler.script(description=inputHelpMessage) | Effectively, a script's description (assigned to its docstring) is treated as its input help message. |
+| Speech on demand | @scriptHandler.script(speakOnDemand=True) | This argument is not included by default but can be set to True if you wish to announce information while the user is using the add-on and NVDA is set to speech on demand mode. |
 | Handle name changes | event_nameChange(self, obj, nextHandler) | The body should consist of what should be done, ending with a call -to nextHandler() function. |
 | Live region change announcements | event_liveRegionChange(self, obj, nextHandler) | By default, new text will be spoken and/or brailled. |
 | Instantly transform a window into a dialog | In chooseNVDAObjectOverlayClasses(self, obj, clsList): if you found the window you want: clsList.insert(0, NVDAObjects.Behaviors.Dialog) | Be sure to identify this window that is really a dialog. If done correctly, contents of this "dialog" will be announced automatically. |
