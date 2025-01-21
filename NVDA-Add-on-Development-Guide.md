@@ -688,10 +688,10 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		ui.message("I am NVDA")
 ```
 
-Compare this with the below example where "speakOnDemand" fag is added:
+Compare this with the below example where "speakOnDemand" flag is added:
 
 ```python
-# Add-on development example global plugin without speech on demand flag
+# Add-on development example global plugin with speech on demand flag
 
 import globalPluginHandler
 import scriptHandler
