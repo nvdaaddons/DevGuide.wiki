@@ -1160,7 +1160,7 @@ NVDA 2024.1 introduces speech on demand, useful when users wish to not hear NVDA
 
 Q. Is there anything to know about speech on demand mode?
 
-Speech on demand mode is designed to let NVDA provide informational messages such as screen content on the fly while silencing other commands. Depending on your needs:
+Speech on demand mode is designed to let NVDA provide informational messages such as screen content when some commands are performed while silencing announcements from other commands. Depending on your needs:
 
 * Offer speech on demand mode if announcing critical screen content using keyboard commands or report information gathered via the add-on on demand.
 * Do not define "speakOnDemand" if the script changes add-on or NVDA settings or perform operations such as navigating to a different screen area or opens dialogs.
@@ -1284,7 +1284,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self.brlentry = True if not self.brlentry else False # Toggle braille entry mode.
 ```
 
-Notice that this command is unavailable in speech on demand mode. See frequently asked questions for an explanation. Also, the add-on that implements braille entry using computer keyboards actually exists (called PCKBBRL).
+Notice that this command will not announce anything in speech on demand mode. See frequently asked questions for an explanation. Also, the add-on that implements braille entry using computer keyboards actually exists (called PCKBBRL).
 
 With this background in mind, try some of the short exercises below.
 
