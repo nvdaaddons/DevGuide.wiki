@@ -672,23 +672,39 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 Sometimes it is helpful to let NVDA stay silent while working on something and offer commands to report status such as screen content. If you are defining scripts to announce screen content and other informational commands, you can let your script participate in speech on demand mode, a mode in NVDA 2024.1 and later to let NVDA announce various information while silencing other commands.
 
-Recall the previous example where a beep was heard when NVDA+A was pressed. If you want the user to hear a beep while silencing other commands, you can tweak the above example by adding a "speakOnDemand" flag to the script decorator as follows:
+In the below example, NVDA will say "I am NVDA" when Control+NVDA+1 (number row 1) is pressed. A follow-up example will tweak it slightly.
 
 ```python
-# Add-on development example global plugin with a speech on demand script
+# Add-on development example global plugin without speech on demand flag
 
 import globalPluginHandler
 import scriptHandler
-import tones
+import ui
 
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
-	@scriptHandler.script(gesture="kb:NVDA+A", speakOnDemand=True)
-	def script_doBeep(self, gesture):
-		tones.beep(440, 1000)  # Beep a standard middle A for 1 second.
+	@scriptHandler.script(gesture="kb:control+NVDA+1")
+	def script_sayGreeting(self, gesture):
+		ui.message("I am NVDA")
 ```
 
-There are caveats with speak on demand mode and are documented as a frequently asked question later in this guide.
+Compare this with the below example where "speakOnDemand" fag is added:
+
+```python
+# Add-on development example global plugin without speech on demand flag
+
+import globalPluginHandler
+import scriptHandler
+import ui
+
+class GlobalPlugin(globalPluginHandler.GlobalPlugin):
+
+	@scriptHandler.script(gesture="kb:control+NVDA+1", speakOnDemand=True)
+	def script_sayGreeting(self, gesture):
+		ui.message("I am NVDA")
+```
+
+In summary, without speak on demand flag (default is False), NVDA will not say "I am NVDA" when Control+NVDA+1 is pressed while in speech on demand mode. But with the "speakOnDemand" flag, NVDA will say "I am NVDA" even in speech on demand mode. There are caveats with speak on demand mode and are documented as a frequently asked question later in this guide.
 
 Throughout this guide, whenever script examples are shown, script decorator without speak on demand mode will be used unless noted otherwise.
 
