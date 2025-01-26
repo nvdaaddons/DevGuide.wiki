@@ -508,7 +508,10 @@ Note: for readers who are scripters for other screen readers, see Appendix D on 
 
 The following lists useful NVDA core modules and some methods and classes found in those modules:
 
-* Addon Handler (addonHandler.py): The module which implements the add-on subsystem. The addonHandler.initTranslation() method is used to initialize internationalization support for your add-on.
+* Add-on Handler (addonHandler): The module which implements the add-on subsystem:
+    - `addonHandler.initTranslation()`: Initializes internationalization support for your add-on.
+    - `addonHandler.getCodeAddon()`: Retrieves the running instance of the add-on at the location of the function call, useful if wishing to locate add-on data such as name or version.
+    - `addonHandler.isCLIParamKnown`: An accumulating decider to let the add-on define and handle custom command-line switches (discussed below).
 * NVDA basic API (api.py): A collection of core methods used throughout NVDA, such as obtaining focus and navigator object, setting focus and so on. Some of the most useful functions are:
     - `api.getFocusObject()`: Retrieves the focused control (returns the object with focus).
     - `api.getNavigatorObject()`: Fetches the current navigator object. If NVDA is set to follow system focus, the focus and navigator object will be the same, otherwise a different object is returned.
@@ -516,31 +519,38 @@ The following lists useful NVDA core modules and some methods and classes found 
     - These have a corresponding method to set a certain object as the focus or navigator object. Note that this lets NVDA see the new focus or navigator object but does not actually change system focus.
     - `api.getDesktopObject()`: returns the shell (topmost level) object.
     - `api.copyToClip(text to be copied, optionally notify success or failure)`: copies text to the clipboard and optionally let NVDA notify the user about this operation.
-* App Module subsystem (appModuleHandler.py, appModules): The subsystem in charge of handling app modules (see the chapter on app modules for more information).
+* App Module subsystem (appModuleHandler.py, appModules): The subsystem in charge of handling app modules (see the chapter on app modules for more information). A useful function for the app module add-ons is:
+    - `appModuleHandler.registerExecutableWithAppModule(alias executable name, base app module name)`: Informs NVDA to load the base app module if an alias app is running (discussed in detail in the ap modules chapter).
 * ARIA support (aria.py): Implements support for Accessible Rich Internet Applications (ARIA).
 * Base object collection (baseObject.py): Contains useful base objects such as scriptable objects (see the chapter on NVDA objects and overlay objects for more information).
 * Braille input and output subsystem (braille.py, brailleInput.py): Controls braille output to and input from braille displays, needed by braille display driver add-ons.
+* Braille display detector (bdDetect.py): Enables braille display device detection, needed by braille display drivers as part of their global plugin module if the display supports automatic hardware detection.
+* Browse mode management (browseMod.py): Offers support for browse mode features such as single-letter navigation command definitions.
 * Built-in modules (builtin.py): Allows access to builtin modules when working with add-ons.
 * Configuration (config): Manages configuration and profiles (profiles are available in 2013.3 or later).
 * Content recognition engines (contentRecog packages): adds ability to use OCR and other methods to recognize content in various scenarios. NVDA offers built-in support for Windows OCR engine (Windows 10 and 11).
 * Controls and states collection (controlTypes): Includes enumerations and dictionaries on control types (roles) and possible states that a control can be in.
+* Core routines (core.py): Provides essential routines and features such as the main GUI loop.
+* Display model support (displayModel.py): Provides features to work with text written directly to the screen.
 * Events (eventHandler.py): Handles various events such as gaining focus. One function in particular is useful in app modules:
     - `eventHandler.requestEvents(event to be requested, process ID, window class name for the control)`: Allows NVDA to listen to specific events for certain controls while using another app.
-* Extension points (extensionPoints): provides a way to let add-ons and other modules define and respond to specific action such as profile switches, actions in an add-on and so on. The following extension points are defined:
-    - `extensionPoints.Action`: notifies when something happens e.g. profile switches.
-    - `extensionPoints.Decider`: decides whether to process something further e.g. processing keyboard input from a remote system.
-    - `extensionPoints.Filter`: modifies a given text for further processing e.g. advanced speech sequences.
+    - `eventHandler.isPendingEvents(event name, object)`: Reports if events passed in for the specified object are pending.
+* Extension points (extensionPoints): Provides a way to let add-ons and other modules define and respond to specific action such as profile switches, actions in an add-on and so on. The following extension points are defined:
+    - `extensionPoints.Action`: Notifies when something happens e.g. profile switches.
+    - `extensionPoints.Decider`: Decides whether to process something further e.g. processing keyboard input from a remote system.
+    - `extensionPoints.AccumulatingDecider`: Similar to decider except all deciders will contribute to a decision to process something such as handling add-on specific command-line switches.
+    - `extensionPoints.Filter`: Modifies a given text for further processing e.g. advanced speech sequences.
 * Global Commands collection (globalCommands.py): A list of global commands available while using NVDA (see section on script scope for more information).
 * Global Plugin subsystem (globalPluginHandler.py): The module needed for controlling global plugins.
-* NVDA GUI (gui): A collection of classes used by NVDA to display its messages graphically. Includes GUI's for NVDA menu, add-on manager and others.
-* Hardware port utilities and input/output management (hwPortUtils.py, hwIo.py): A set of utilities for communicating over serial and other hardware ports, useful during driver add-on development.
+* NVDA GUI (gui): A collection of classes used by NVDA to display its messages graphically. Includes GUI's for NVDA menu, settings panels and others.
+* Hardware port utilities and input/output management (hwPortUtils.py, hwIo): A set of utilities for communicating over serial and other hardware ports, useful during driver add-on development.
 * IAccessible support (IAccessibleHandler, IAccessible objects): Used for supporting Microsoft Active Accessibility (MSAA)/IAccessible controls.
 * Input management (inputCore.py): Manages input from the user.
 * Java support (JABHandler.py, JAB objects): A collection of methods used for supporting JAB (Java Access Bridge) subsystem used for Java applications.
 * Keyboard input (keyboardHandler.py): Supports entering commands from the keyboard.
 * Logging facility (logHandler.py): Allows a module to write logs to be viewed by a developer or a user via Log Viewer. It includes the following class:
     - `logHandler.Log`: The class which implements logging facility.
-* Math content presentation (MathPress packages): allows NVDA to recognize and interact with various math content and markup. NVDA ships with MathML support package and support for Math Player is included in 2015.2 or later.
+* Math content presentation (MathPress packages): Allows NVDA to recognize and interact with various math content and markup. NVDA ships with MathML support package and support for Math Player is included in 2015.2 or later.
 * Mouse support (mouseHandler.py): Supports mouse commands.
 * NVDA objects collection (NVDAObjects): A collection of NVDA objects or controls used in many applications and standards such as UIA (User Interface Automation). Some objects require special actions to be performed, and these are specified in behaviors module in NVDA objects package. Some of the common ones include:
     - `NVDAObjects.NVDAObject`: the base class for NVDA objects that define events, properties and so on.
@@ -549,6 +559,9 @@ The following lists useful NVDA core modules and some methods and classes found 
     - `NVDAObjects.JAB`: a collection of classes used when interfacing with Java applications and Java Access Bridge.
     - `NVDAObjects.UIA`: various classes for objects powered by UI Automation. Since 2016, it is also the home of a collection of controls used in legacy (not Chromium) Microsoft Edge and objects powered by EdgeHTML rendering engine.
     - `NVDAObjects.Window`: generic windows and other custom objects such as those found in Microsoft Excel.
+* Audio device and output management (nvwave.py): Provides support for playing wave sounds:
+    - `nvwave.getOutputDeviceNames(): Lists available audio devices connected and active on the system.
+    - `nvwave.playWaveFile(file name)`: Plays the specified wave file (file path must exist).
 * Review facility (review.py): assists with working with review cursor.
 * Scripts support (scriptHandler.py): Handles scripts, methods executed due to the user pressing keyboard commands and other input.
     - scriptHandler.script: a decorator that allows information about the bound script to be defined while defining the script itself, including description (input help message), gesture/gestures (commands, the latter used for a list of gestures), and script category.
@@ -563,6 +576,7 @@ The following lists useful NVDA core modules and some methods and classes found 
     - `ui.message(message to be spoken/brailled, speech priority, optional braille message)`: Speaks or brailles the message (a string surrounded by quotes). Optionally, speech priority can be specified to interrupt what the speech synthesizer is saying when announcing the message, as well as output a different message on braille displays.
     - `ui.browseableMessage(message to be shown, title, HTML or not)`: displays some text and an optional title in a web browser window. If you want to use HTML markup, set isHTML argument to True.
 * UIA support (UIAHandler.py, UIA objects): Used for supporting UIA (User Interface Automation) controls.
+* Useful utility features (utils): Offers utilities such as display enumeration strings and scheduling tasks.
 * Virtual buffers (virtualBuffers): Handles virtual buffer documents such as web sites.
 * Windows version specifications and checks (winVersion.py): provides constants representing Windows releases and comparing Windows releases.
     - winVersion.getWinVer(): returns the current Windows release (Windows release name, major.minor.build, installation type, and service pack if any). This data can be compared with other Windows releases such as detecting specific Windows 10 release such as October 2018 Update e.g. winVersion.getWinVer() >= winVersion.WIN10_1809.
