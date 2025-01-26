@@ -1907,7 +1907,7 @@ One limitation with threading.Timer is that it does not support repetitive tasks
 
 ## Using external Python modules
 
-While NVDA uses many Python libraries (standard library and third-party modules), not all modules from Python standard library are available. Among these are concurrent.futures, parts of multiprocessing module facility, and parts of XML modules (note that multiprocessing module cannot be used in NVDA).
+While NVDA uses many Python libraries (standard library and third-party modules), not all modules from Python standard library are available. Among these are parts of concurrent.futures, parts of multiprocessing module facility, and parts of XML modules (note that multiprocessing module cannot be used in NVDA).
 
 In addition to modules from the standard library, Python can be enriched with third-party modules from sources such as Python Package Index (PyPI). These external modules allow programs to access web services and databases, read and parse thousands of file formats, improve programmer productivity such as error checking modules, and other functionality. Examples of third-party packages include requests, psutil, pillow, and markdown.
 
