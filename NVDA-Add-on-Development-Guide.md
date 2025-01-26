@@ -1905,7 +1905,7 @@ There are two timers you can use: threading.Timer or wx.Timer. The below app mod
 
 One limitation with threading.Timer is that it does not support repetitive tasks, and for these, you need to use wx.Timer.
 
-## Using external Python modules
+### Using external Python modules
 
 While NVDA uses many Python libraries (standard library and third-party modules), not all modules from Python standard library are available. Among these are parts of concurrent.futures, parts of multiprocessing module facility, and parts of XML modules (note that multiprocessing module cannot be used in NVDA).
 
