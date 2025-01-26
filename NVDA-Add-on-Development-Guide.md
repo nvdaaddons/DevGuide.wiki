@@ -522,7 +522,7 @@ The following lists useful NVDA core modules and some methods and classes found 
 * Braille input and output subsystem (braille.py, brailleInput.py): Controls braille output to and input from braille displays, needed by braille display driver add-ons.
 * Built-in modules (builtin.py): Allows access to builtin modules when working with add-ons.
 * Configuration (config): Manages configuration and profiles (profiles are available in 2013.3 or later).
-* Content recognition engines (contentRecog packages): adds ability to use OCR and other methods to recognize content in various scenarios. NVDA ships with Windows 10 OCR engine.
+* Content recognition engines (contentRecog packages): adds ability to use OCR and other methods to recognize content in various scenarios. NVDA offers built-in support for Windows OCR engine (Windows 10 and 11).
 * Controls and states collection (controlTypes): Includes enumerations and dictionaries on control types (roles) and possible states that a control can be in.
 * Events (eventHandler.py): Handles various events such as gaining focus. One function in particular is useful in app modules:
     - `eventHandler.requestEvents(event to be requested, process ID, window class name for the control)`: Allows NVDA to listen to specific events for certain controls while using another app.
@@ -562,7 +562,7 @@ The following lists useful NVDA core modules and some methods and classes found 
 * User interface messages (ui.py): Includes various functions for speech and/or braille output, including:
     - `ui.message(message to be spoken/brailled, speech priority, optional braille message)`: Speaks or brailles the message (a string surrounded by quotes). Optionally, speech priority can be specified to interrupt what the speech synthesizer is saying when announcing the message, as well as output a different message on braille displays.
     - `ui.browseableMessage(message to be shown, title, HTML or not)`: displays some text and an optional title in a web browser window. If you want to use HTML markup, set isHTML argument to True.
-* UIA support (UIAHandler.py, UIA objects): Used for supporting UIA (User Interface Automation) controls (Windows 7 and later).
+* UIA support (UIAHandler.py, UIA objects): Used for supporting UIA (User Interface Automation) controls.
 * Virtual buffers (virtualBuffers): Handles virtual buffer documents such as web sites.
 * Windows version specifications and checks (winVersion.py): provides constants representing Windows releases and comparing Windows releases.
     - winVersion.getWinVer(): returns the current Windows release (Windows release name, major.minor.build, installation type, and service pack if any). This data can be compared with other Windows releases such as detecting specific Windows 10 release such as October 2018 Update e.g. winVersion.getWinVer() >= winVersion.WIN10_1809.
@@ -1415,7 +1415,7 @@ Once defined, even if focused on another app, new messages (values) will be anno
 * disableBrowseModeByDefault: some apps are essentially web documents, and as such, browse mode will be invoked. You must set this value to True if you want to force NVDA to treat this application as a proper application i.e. disable browse mode.
 * appPath: records the path to the app executable.
 * appArchitecture: the intended processor architecture for the app e.g. x86, AMD64, ARM64.
-* isWindowsStoreApp: applicable on Windows 8, 8.1, 10, and 11, determines if the app is hosted inside an app container such as a Store app.
+* isWindowsStoreApp: determines if the app is hosted inside an app container such as a Store app.
 * statusBar: informs NVDA that an app places status bar somewhere other than bottom of the screen or requires other ways to obtain the status bar.
 
 And other properties. Type dir(obj.appModule) from [Python Console] for the complete list.
