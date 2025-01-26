@@ -1074,20 +1074,22 @@ Another useful component is mathematical text presentation library (mathPres). T
 
 If you wish to store settings for your add-on, use ConfigObj or NVDA's built-in configuration manager to store configuration files and settings. ConfigObj defines settings as a collection of dictionaries that can be updated in real time. You can also pass in validation map to allow NVDA's configuration manager (config.conf)to validate settings for your add-on and let add-on settings become profile-specific settings.
 
-Finally, you can ask NVDA to perform some routines while the add-on is loading or being terminated. This is done by defining `__init__` and `terminate` method for the add-on. Depending on the plugin type, use:
+Finally, you can ask NVDA to perform some routines while the add-on is loading or being terminated. This is done by defining `__init__` (constructor) and `terminate` method for the add-on. Depending on the plugin type, use:
 
 * For global plugin:
   ```python
 	  def __init__(self):
   		# The routine to do when the global plugin loads.
   		# Warning! You should always call super method first in order to initialize various foundations correctly.
-  		super(GlobalPlugin, self).__init__()
+  		# You will see actual examples of its use later in this guide.
+  		super().__init__()
   ```
 * For app modules:
   ```
   	def __init__(self, *args, **kwargs):
-  		super(AppModule, self).__init__(*args, **kwargs)
+  		super().__init__(*args, **kwargs)
   		# What NVDA should do when the app module loads.
+  		# You will see actual examples of its use later in this guide.
   ```
 * For terminating, regardless of the add-on type:
   ```
@@ -1414,7 +1416,7 @@ import eventHandler
 class AppModule(appModuleHandler.AppModule):
 
 	def __init__(self, *args, **kwargs):
-		super(AppModule, self).__init__(*args, **kwargs)
+		super().__init__(*args, **kwargs)
 		eventHandler.requestEvents("valueChange", self.processID, "MessengerWindow")
 ```
 
@@ -1811,11 +1813,11 @@ class OptionsPanel(gui.SettingsPanel):
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 	def __init__(self):
-		super(GlobalPlugin, self).__init__()
+		super().__init__()
 		gui.settingsDialogs.NVDASettingsDialog.categoryClasses.append(OptionsPanel)
 
 	def terminate(self):
-		super(GlobalPlugin, self).terminate()
+		super().terminate()
 		gui.settingsDialogs.NVDASettingsDialog.categoryClasses.remove(OptionsPanel)
 ```
 
