@@ -123,6 +123,7 @@ Latest version: January 2025 for NVDA 2024.4.2/2025.1 (preview)
     - [Example 3: Announcing control property changes while using another app](#user-content-example-3-announcing-control-property-changes-while-using-another-app)
     - [Useful app module properties and methods](#user-content-useful-app-module-properties-and-methods)
     - [Example 4: Customizing status bars as seen by NVDA](#user-content-example-3-customizing-status-bars-as-seen-by-nvda)
+    - [Supporting multiple apps with one app module](#user-content-supporting-multiple-apps-with-one-app-module)
     - [Other remarks on app modules](#user-content-other-remarks-on-app-modules)
 - [Drivers](#user-content-drivers)
     - [Driver components](#user-content-driver-components)
@@ -1272,6 +1273,8 @@ You might consider writing a global plugin if:
 
 1. You or a user wishes to use a certain feature everywhere.
 2. You need to support the same controls across different applications, provided that the control behaves the same in these programs.
+3. You need to register app module aliases. See the app modules chapter on how to do this.
+4. Define add-on specific command-line switches. This is covered in advanced code examples section.
 
 You should not write a global plugin if:
 
@@ -1461,13 +1464,38 @@ class AppModule(appModuleHandler.AppModule):
 
 As long as this audio editor is in use, NVDA will use the status bar retrieval method defined in the app module to obtain status bar text.
 
+### Supporting multiple apps with one app module
+
+You can inform NVDA to use one app module to support multiple apps. For example, you can define an app module for a 32-bit version of a program and later reuse it to support 64-bit app version, or support a single app with changes to its executable name over time. NVDA ships examples of both cases.
+
+Instead of writing multiple app modules with duplicated code, you can either alias a module by importing everything from one module to another or register the base app module for use when loading the derived app module. The below code is all that's needed to alias one app module from another (the code is placed in the alias/derived app module):
+
+`from appName import *`\
+
+Where appName is the name of the app module and * (asterisk or star) means import everything.
+
+Alternatively, you can register an app alias but this involves bundling a global plugin with the registration happening as the plugin loads. The following code, a simplification of an actual add-on code, registers an alias of "app2" for "app1" to let app1 app module support app2 without duplicating the app module code:
+
+```python
+# App alias registration global plugin.
+
+import globalPluginHandler
+import appModuleHandler
+
+class GlobalPlugin(globalPluginHandler.GlobalPlugin):
+
+	def __init__(self):
+		super().__init__()
+		# App2 is supported through App1 app module.
+		appModuleHandler.registerExecutableWithAppModule("app2", "app1")
+```
+
+This is one of a handful of cases where a global plugin must be bundled together with app module(s) to support apps.
+
 ### Other remarks on app modules
 
 * If you find that different versions of the program are laid out differently e.g. locations for controls are different, then you can write code which can handle these cases. There are a number of options you can choose from: adding some constants in your app module to handle different object locations, writing code for these controls (one per version) in custom objects which will be chosen in overlay class method and so on.
 * If possible, try working with services that the app provides, such as COM (Component Object Model) methods (for example, Outlook app module), API's the app provides (such as Winamp) and so on.
-* To support an application that works the same as another program (especially if you're writing an app module for a 64-bit version of a 32-bit program for which you also wrote an app module), use the following code fragment (called aliasing):\
-  `from appName import *`\
-  where appName is the name of the app module and * (asterisk or star) means import everything. For an example of this, look at NVDA's app modules for Miranda32 and Miranda64.
 * If you wish to extend an app module that comes with NVDA, use the following code fragment (this is called overriding the built-in module):\
   `from nvdaBuiltin.appModules.appName import *`\
   Where appName is the app module you wish to extend. For example, if you wish to support different controls in Windows calculator (calc.py), use:\
