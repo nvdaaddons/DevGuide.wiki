@@ -155,6 +155,11 @@ Latest version: January 2025 for NVDA 2024.4.2/2025.1 (preview)
         - [Threading scenarios](#user-content-threading-scenarios)
         - [Threading examples](#user-content-threading-examples)
     - [Using external Python modules](#user-content-using-external-python-modules)
+    - [Defining add-on specific command-line options](#user-content-defining-add-on-specific-command-line-options)
+        - [Introduction](#user-content-introduction)
+        - [Command-line options processing mechanics](#user-content-command-line-options-processing-mechanics)
+        - [Example: handling add-on specific command-line options](#user-content-example-handling-add-on-specific-command-line-options)
+        - [Notes on add-on specific command-line processing](#user-content-defining-add-on-specific-command-line-options)
 - [Miscellaneous information](#user-content-miscellaneous-information)
 - [Appendices](#user-content-appendices)
     - [Appendix A: add-on terms dictionary](#user-content-appendix-a-add-on-terms-dictionary)
@@ -1930,6 +1935,51 @@ Or load it after manipulating load paths:
 	sys.path.remove(os.path.dirname(__file__))
 
 Sometimes using relative imports will cause Python to raise "module not found" error if parts of the external library import a namespace package. If this happens, use path manipulation to import the external library. The latter is useful if you need to include modules from Python standard library not included with NVDA (for example, xml.sax).
+
+### Defining add-on specific command-line options
+
+#### Introduction
+
+NVDA offers several command-line options (switches) to change its operation. These include "--disable-addons" to disable add-ons at startup, "-s" to start in secure screen mode, and "--install-silent" to silently install NVDA. A complete list of available command-line options can be found inNVDA's user guide and any of these can be added while specifying NVDA's executable path or from Windows Run dialog.
+
+Starting with NVDA 2022.1, add-ons can also add their own command-line options. For example, an add-on can disable specific settings from the command line or enable experimental flags or behavior when specified in Run dialog. A notable add-on with command-line options is StationPlaylist, and add-on specific command-line options change how add-on settings are loaded and managed.
+
+#### Command-line options processing mechanics
+
+Once specified, all command-line options are recorded in `sys.argv` (array of argument values at program startup). This list is then converted into flags stored in `globalVars.appArgs. For example, the "-m" option to disable startup sound and other routines is initially housed in `sys.argv` and then converted into `globalVars.appArgs.minimal` flag. Command-line options NVDA is unaware of are then stored in `globalVars.unknownAppArgs` list, including add-on specific switches.
+
+While loading add-ons, NVDA will iterate through handlers bound to `addonHandler.isCLIParamKnown` accumulating decider. Any add-on wishing to define and parse command-line options must include a global plugin (this is also a must even if the add-on solely consists of app modules) with a function to process add-on specific options such as setting up flags for use by add-on components. The function is then registered as a respondent to `addonHandler.isCLIParamKnown` decider as part of the global plugin constructor.
+
+#### Example: handling add-on specific command-line options
+
+The following code, adapted from StationPlaylist add-on, provides a minimal example of command-line processing:
+
+```python
+import sys
+import globalPluginHandler
+
+
+# Process add-on specific command-line options.
+def processArgs(cliArgument: str) -> bool:
+	splAddonCLIParems = ("--spl-configinmemory", "--spl-normalprofileonly")
+	if cliArgument in splAddonCLIParems:
+		sys.argv.remove(cliArgument)
+		return True
+	return False
+
+
+class GlobalPlugin(globalPluginHandler.GlobalPlugin):
+
+	def __init__(self):
+		super().__init__()
+		addonHandler.isCLIParamKnown.register(processArgs)
+```
+
+#### Notes on add-on specific command-line processing
+
+* Add-on specific command-line processing is useful if you wish to let users test experimental features or change add-on behavior provided that users understand the consequences. Due to this, any custom command-line options defined by the add-on must be documented with effects clearly stated.
+* Command-line processing must occur inside a global plugin. This means even if an add-on consists of ap modules, a global plugin must be included if it wishes to define its own command-line options.
+* Both the command-line options processor and the call to register this processor must be part of the global plugin, the latter as part of the global plugin class constructor.
 
 ## Miscellaneous information
 
