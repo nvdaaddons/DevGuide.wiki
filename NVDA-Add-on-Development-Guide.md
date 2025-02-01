@@ -32,7 +32,7 @@ Please report your experiences with translations, and we will do our best to adj
 
 # NVDA Add-on Development Guide
 
-Latest version: January 2025 for NVDA 2024.4.2/2025.1 (preview)
+Latest version: February 2025 for NVDA 2024.4.2/2025.1 (preview)
 
 ---
 
@@ -220,7 +220,7 @@ List of backwards incompatible NVDA releases and their highlights:
 * 2024.1: Python 3.11 upgrade, speech on demand mode for scripts
 * 2025.1: Windows Audio Session (WAS) API replaces WinMM for audio output, GUI MessageDialog API
 
-Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of January 2025, 2024.1 is assumed with 2025.1 in preview). Exceptions will be documented in appropriate places.
+Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of February 2025, 2024.1 is assumed with 2025.1 in preview). Exceptions will be documented in appropriate places.
 
 ### A special note for scripters of other screen readers
 
