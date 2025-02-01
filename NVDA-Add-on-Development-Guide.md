@@ -22,7 +22,6 @@ Please report your experiences with translations, and we will do our best to adj
 [NVDA GitHub page]: https://github.com/nvaccess/nvda
 [NVDA Developer Guide]: https://www.nvaccess.org/files/nvda/documentation/developerGuide.html
 [Design Overview]: https://github.com/nvaccess/nvda/wiki/DesignOverview
-[NVDA Community Add-ons web site]: https://addons.nvda-project.org
 [add-on template]: https://github.com/nvdaaddons/AddonTemplate/archive/master.zip
 [Python Console]: <https://www.nvaccess.org/files/nvda/documentation/developerGuide.html#PythonConsole> (Python Console in NVDA Developer Guide)
 [Using Win32 API]: http://www.zlotowicz.pl/nvda/winapi.mdwn (Using Win32 API in your add-on)
@@ -136,7 +135,7 @@ Latest version: January 2025 for NVDA 2024.4.2/2025.1 (preview)
 - [Custom braille tables and speech symbol dictionaries](#user-content-custom-braille-tables-and-speech-symbol-dictionaries)
 - [Sharing your add-on and experience with others](#user-content-sharing-your-add-on-and-experience-with-others)
     - [The NVDA Add-ons list](#user-content-the-nvda-add-ons-list)
-    - [The NVDA Community Add-ons web site, NV Access add-on store, and code repository](#user-content-the-nvda-community-add-ons-web-site-nv-access-add-on-store-and-code-repository)
+    - [The NV Access add-on store and code repository](#user-content-the-nv-access-add-on-store-and-code-repository)
     - [Publishing add-ons for community distribution](#user-content-publishing-add-ons-for-community-distribution)
         - [Add-on submission checklist](#user-content-add-on-submission-checklist)
         - [NV Access add-on store submission process](#user-content-nv-access-add-on-store-submission-process)
@@ -1600,11 +1599,11 @@ This chapter is designed to give some guidance on add-on release and maintenance
 
 If you want to keep in touch with your add-on users or want to learn from or contribute your add-on to others, please subscribe to [NVDA add-ons list][4]. This is a low traffic list devoted to discussing current and future add-ons, as well as to send and receive feedback on add-ons, including yours.
 
-### The NVDA Community Add-ons web site, NV Access add-on store, and code repository
+### The NV Access add-on store and code repository
 
-To download or learn more about various add-ons created by NVDA users, visit [NVDA Community Add-ons web site]. You can browse currently available add-ons, view add-ons under development and read add-on development guidelines. Alternatively, if you are using NVDA 2023.2 or later, you can browse, install, and update community add-ons published on NV Access add-on store. See below on how to publish add-ons to the add-on store.
+To download or learn more about various add-ons created by NVDA users, visit NV Access add-on store accessible from NVDA menu/Tools. From the add-on store, you can browse, install, and update community add-ons, enable or disable add-ons, and view compatible or incompatible add-ons installed or published to the add-on store. See below on how to publish add-ons to the add-on store.
 
-For developers wishing to read the code that powers various add-ons, you can search for add-on repositories stored on [GitHub]. The NVDA community add-on developers use [Git] for version control.
+For developers wishing to read the code that powers various add-ons, you can search for add-on repositories stored on [GitHub], which is also accessible when selecting "source code" from an add-on's context menu in the add-on store. The NVDA community add-on developers use [Git] for version control.
 
 Some of the useful and educational add-on repositories are:
 
@@ -1617,17 +1616,16 @@ Some of the useful and educational add-on repositories are:
 
 ### Publishing add-ons for community distribution
 
-If you would like to submit your add-on for distribution on NV Access add-on store and make them appear on community add-ons website, follow these steps:
+If you would like to submit your add-on for distribution on NV Access add-on store, follow these steps:
 
 1. If you haven't, subscribe to NVDA Add-ons mailing list.
 2. Make sure your add-on meets the community submission checklist (see the next section).
 3. When you are ready, introduce the add-on. Be sure to specify name, author, brief description of the add-on, and public code repository if possible.
 4. Ask for community feedback. This is so that members (potential users and add-on authors) can use your add-on, report bugs, suggest features and changes, among other things.
 5. If you believe your add-on is ready for community distribution, inform the community and register the add-on on NV Access add-on store (GitHub username is required to fill out an online submission form). The add-on store registration steps are outlined below.
-6. Optionally, you can ask community members to post the add-on documentation on community add-ons website after add-on store registration completes.
-7. Once your add-on is published on community add-ons website and/or add-on store, inform various communities, including users.
-8. For add-on updates, perform steps 4 through 7 and add a brief changelog that describes what the update contains. Make sure you go over the submission checklist again.
-9. Optionally, ask the community for more detailed feedback, including code audit, interface messages, additional compatibility checks, detailed security testing, and so on.
+6. Once your add-on is published on the add-on store, inform various communities, including users.
+7. For add-on updates, perform steps 4 through 6 and add a brief changelog that describes what the update contains. Make sure you go over the submission checklist again.
+8. Optionally, ask the community for more detailed feedback, including code audit, interface messages, additional compatibility checks, detailed security testing, and so on.
 
 #### Add-on submission checklist
 
@@ -1637,12 +1635,12 @@ Your add-on:
 	* The above statement applies to any part of the add-on that uses functionality provided by NVDA such as functions, classes, and modules.
 	* Third-party modules can be included as long as you have appropriate license to do so (such as permission from vendors of proprietary software and/or using modules with licenses compatible with GPL 2 such as 3-Clause BSD license).
 2. Must be written in Python 3.
-3. Must be compatible with latest base API release (as of January 2025, base API is 2024.1 (2025.1 exists and is a preview)).
+3. Must be compatible with latest base API release (as of February 2025, base API is 2024.1 (2025.1 exists and is a preview)).
 4. Messages to be presented to users should be made translatable (use _() Gettext function to make messages translatable). Be sure to accompany translatable messages with comments for translators (of the form: "`# Translators: description of message`", above the string containing the message).
 5. Add-ons to be registered on NV Access add-on store (see below for steps) must:
 	* Use major.minor.patch or a similar scheme of the form number.number.number.
 	* Minimum NVDA version must be 2019.1.
-	* Last tested version must be the latest alpha version or earlier (as of January 2025, 2025.1 is the latest tested version value possible for add-ons under development/testing and 2024.4.2 for stable add-on releases).
+	* Last tested version must be the latest alpha version or earlier (as of February 2025, 2025.1 is the latest tested version value possible for add-ons under development/testing and 2024.4.2 for stable add-on releases).
 	* Add-on URL must start with https.
 
 #### NV Access add-on store submission process
