@@ -681,7 +681,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 #### Example 7: speech on demand script
 
-Sometimes it is helpful to let NVDA stay silent while working on something and offer commands to report status such as screen content. If you are defining scripts to announce screen content and other informational commands, you can let your script participate in speech on demand mode, a mode in NVDA 2024.1 and later to let NVDA announce various information while silencing other commands.
+Sometimes it is helpful to let NVDA stay silent while working on something and offer commands to report status such as screen content. If you are defining scripts to announce screen content and other informational commands, you can let your script participate in speech on demand mode, a mode to let NVDA announce various information while silencing other commands.
 
 In the below example, NVDA will say "I am NVDA" when Control+NVDA+1 (number row 1) is pressed. A follow-up example will tweak it slightly.
 
@@ -715,7 +715,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		ui.message("I am NVDA")
 ```
 
-In summary, without speak on demand flag (default is False), NVDA will not say "I am NVDA" when Control+NVDA+1 is pressed while in speech on demand mode. But with the "speakOnDemand" flag, NVDA will say "I am NVDA" even in speech on demand mode. There are caveats with speak on demand mode and are documented as a frequently asked question later in this guide.
+In summary, without speak on demand flag (default is False), NVDA will not say "I am NVDA" when Control+NVDA+1 is pressed while in speech on demand mode. But with the "speakOnDemand" flag, NVDA will say "I am NVDA" even in speech on demand mode. There are caveats with speech on demand mode and are documented as a frequently asked question later in this guide.
 
 Throughout this guide, whenever script examples are shown, script decorator without speak on demand mode will be used unless noted otherwise.
 
@@ -943,7 +943,7 @@ You can pass in the following information about a script to the script decorator
 * category: the category associated with this script, used to group the script under an appropriate category in input gestures dialog.
 * gesture: a single gesture bound to the script.
 * gestures: a list of gestures bound to this script.
-* speakOnDemand: set it to True to make the script available in speech on demand mode (NVDA 2024.1 and later); default is False.
+* speakOnDemand: set it to True to make the script available in speech on demand mode; default is False.
 
 ### Example 4: Scripts for specific objects
 
@@ -1185,7 +1185,7 @@ It is up to you whether or not you wish to use older gestures dictionary and scr
 
 Q. I want my script to say something in speech on demand mode.
 
-NVDA 2024.1 introduces speech on demand, useful when users wish to not hear NVDA while performing some commands but wish to hear information such as system status. If your add-on includes scripts to announce information, you can let the script participate in speech on demand mode by setting "speakOnDemand" to "True" in the script decorator (see speech on demand script example above for details).
+If your add-on includes scripts to announce information, you can let the script participate in speech on demand mode by setting "speakOnDemand" to "True" in the script decorator (see speech on demand script example above for details).
 
 Q. Is there anything to know about speech on demand mode?
 
