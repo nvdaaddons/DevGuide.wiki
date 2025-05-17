@@ -7,8 +7,7 @@ It may be better to delete this table of contents entirely, and generate a clean
 Deleting everything between the TOC start and end comments, and replacing the whole thing with:
 [TOC]
 Assuming your translation tool supports that markdown extension; or:
-downloading the PERL script we use to generate the table of contents, and running it with the 
-$relativeLinkPreface variable in the CONFIGURATION section set to the empty string "".
+downloading the PERL script we use to generate the table of contents, and running it with the $relativeLinkPreface variable in the CONFIGURATION section set to the empty string "".
 You can download the PERL script at:
 https://github.com/XLTechie/pubtools/raw/master/markdowntoc.pl
 If you take this latter option, you may consider generating the table of contents after the translation, instead of before. This may or may not work.
@@ -186,7 +185,7 @@ For more information on NVDA development, please visit the [NVDA GitHub page]. B
 
 ## Audience
 
-This guide is designed for: 
+This guide is designed for:
 
 * Python beginners
 * People new to NVDA development
@@ -271,12 +270,9 @@ Since NVDA 2023.2, NVDA includes a built-in add-on store to browse, install, upd
 
 ### What are Add-ons?
 
-Add-ons are additional small programs that extend NVDA's functionality or support for applications. This may include adding global features, enhancing 
-support for an application, supporting additional braille displays or speech synthesizers, enhancing visual usage of NVDA via vision enhancers, or adding custom processing modules for speech symbols and braille input and output.
+Add-ons are additional small programs that extend NVDA's functionality or support for applications. This may include adding global features, enhancing support for an application, supporting additional braille displays or speech synthesizers, enhancing visual usage of NVDA via vision enhancers, or adding custom processing modules for speech symbols and braille input and output.
 
-A fully constructed add-on will consist of the add-on Python code itself, contained in one or more modules (more on that in the next section), and 
-usually some documentation, and other support files. If that sounds daunting: don't worry, we will start small, with examples, and only with Python 
-code. The rest of the support structure for an add-on will come later.
+A fully constructed add-on will consist of the add-on Python code itself, contained in one or more modules (more on that in the next section), and usually some documentation, and other support files. If that sounds daunting: don't worry, we will start small, with examples, and only with Python code. The rest of the support structure for an add-on will come later.
 
 Note: add-ons are sometimes called "Plugins", especially in the [NVDA Developer Guide]. Although they may appear to be similar, these terms are different:
 
@@ -294,7 +290,7 @@ Additionally, if it makes sense for the add-on you are developing, your add-on c
 Currently, NVDA supports these add-on module types:
 
 * Global plugin: A global plugin adds features for NVDA which can be used anywhere, such as OCR capability.
-* App module: An app module allows enhanced support for a specific program. App modules only run as long as the program runs. They change how NVDA reacts to the windows and controls in the running application. 
+* App module: An app module allows enhanced support for a specific program. App modules only run as long as the program runs. They change how NVDA reacts to the windows and controls in the running application.
 * Driver: A driver allows a program to talk to hardware, and in some cases, other software. Currently you can write drivers for braille displays or speech synthesizers.
 * Enhancer: An enhancer is used to improve NVDA experience for different groups of users as they use computers. Currently one enhancer type, "vision enhancement provider", is supported.
 * Processor and presenter: special enhancers adding custom braille tables and speech symbol dictionaries.
@@ -303,11 +299,9 @@ Note: global plugins, app modules, drivers, vision enhancement providers, and cu
 
 ### What Are Add-on Packages?
 
-A package is the single file which contains the code, documentation, and other elements which make up a fully functioning add-on, which is 
-intended to be robust enough to be distributed to the public. Each NVDA add-on package is a normal zip file with a file extension of .nvda-addon instead of .zip.
+A package is the single file which contains the code, documentation, and other elements which make up a fully functioning add-on, which is intended to be robust enough to be distributed to the public. Each NVDA add-on package is a normal zip file with a file extension of .nvda-addon instead of .zip.
 
-If making an add-on package sounds like a lot of work: don't worry, you don't have to make a package just to start writing and testing your first 
-add-on.
+If making an add-on package sounds like a lot of work: don't worry, you don't have to make a package just to start writing and testing your first add-on.
 
 ### Installing NVDA Add-ons
 
@@ -329,7 +323,7 @@ To create an add-on for NVDA, please make sure your system meets the following r
 * SCons 4, version 4.6.0 or later for generating add-on packages: http://www.scons.org/
 * Markdown 3.5.1 or later for generating add-on documentation: https://pypi.python.org/pypi/Markdown/3.5.1/
 * Optionally, you can pip install both scons and markdown from the command prompt, specifying the version if you wish.
-* The GNU Gettext package for Windows for message localization support. You can choose one of the following options: 
+* The GNU Gettext package for Windows for message localization support. You can choose one of the following options:
   * Manual Installation: Download the GNU Gettext package for Windows from http://gnuwin32.sourceforge.net/downlinks/gettext.php
 
     Once downloaded, install the application and add its executables to your environment variable. If you didn't change the directory during installation, the default location is: "C:\Program Files (x86)\GnuWin32\GetText\bin".
@@ -1128,19 +1122,19 @@ Here are a few things you should do and not do throughout add-on development:
 
 ### Frequently Asked Questions about add-on components and development
 
-Q. When I try to obtain an object using an index, it fetches an object one after the index I wrote.  
+Q. When I try to obtain an object using an index, it fetches an object one after the index I wrote.
 
 This is the side effect of zero-based indexing (count starts at 0).
 
-Q. When importing a module, NVDA says it cannot locate the module.  
+Q. When importing a module, NVDA says it cannot locate the module.
 
 Did you type the correct name of the module? Did you extract the module files in the correct location? Try fixing the typo, look at the import path and try importing again.
 
-Q. What is the difference between simple review and normal review and which one should I use?  
+Q. What is the difference between simple review and normal review and which one should I use?
 
 Simple review excludes layout objects such as windows, grouping and so on which are placed for layout purposes. Normal review includes these as well. The choice of using simple review or normal review depends on your situation.
 
-Q. The command for my app module does not work in my app module; instead, NVDA does something else.  
+Q. The command for my app module does not work in my app module; instead, NVDA does something else.
 
 Check if a global plugin which uses the command is installed. First, disable the global plugin and try again.
 
