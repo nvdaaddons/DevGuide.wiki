@@ -260,7 +260,7 @@ NVDA 2021.2 introduces control types refactor that changes how control roles and
     * 2021.1 and earlier: controlTypes.STATE_CHECKABLE
     * 2021.2 and later: controlTypes.State.CHECKABLE
 
-The older way of specifying control roles and states is removed in NVDA 2022.1. Unless otherwise stated, this guide will use the newer style.
+The older way of specifying control roles and states is deprecated in NVDA 2022.1 and kept for compatibility. Unless otherwise stated, this guide will use the newer style.
 
 ### Add-on distribution process for NV Access add-on Store
 
@@ -360,7 +360,7 @@ If you are using the add-on template, the folder structure will automatically be
 There are two ways of packaging add-ons:
 
 1. To package your add-on manually, zip up (compress) your add-on folder as a .zip file, then rename the file extension to .nvda-addon.
-2. To use the add-on template with SCons, open Command Prompt with administrator mode (Windows Vista or later) or Bash on Ubuntu on Windows (Windows 10 Anniversary Update with WSL enabled), change to your add-on folder and type `scons`.
+2. To use the add-on template with SCons, open Command Prompt with administrator mode or Bash on Ubuntu on Windows (Windows 10 Anniversary Update with WSL enabled), change to your add-on folder and type `scons`.
 
 For more information on add-on management, see the management chapter in this guide.
 
