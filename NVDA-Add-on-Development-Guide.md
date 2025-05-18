@@ -661,7 +661,7 @@ class AppModule(appModuleHandler.AppModule):
 
 A decorator is a function that wraps and returns another function while performing internal operations. For example, a decorator can make changes to the internals of a function or check something on behalf of another function without the wrapped function being aware of what's happening.
 
-In NVDA 2018.3, a special decorator named scriptHandler.script was introduced to make it easier to define information about a script. A script's description (input help mode message), gesture or gestures (commands bound to this script), and script category can be assigned as you define the script.
+NVDA includes a decorator named scriptHandler.script to make it easier to define information about a script. A script's description (input help mode message), gesture or gestures (commands bound to this script), script category, and participation in speech on demand mode (let NVDA anounce things while keeping other scripts silent, see below example) can be assigned as you define the script.
 
 Recall the first example where a beep was heard when NVDA+A was pressed. The drawback is that the actual script and the command (gesture) associated with it were defined in different places. You can group them by using script decorator (scriptHandler.script) as shown below.
 
