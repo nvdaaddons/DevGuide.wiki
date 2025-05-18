@@ -319,9 +319,9 @@ To create an add-on for NVDA, please make sure your system meets the following r
     - A version of NVDA is available on your computer (either a portable or installed version will work, but we strongly recommend that you install a copy of NVDA on your development computer). Download NVDA from the [NV Access download page](https://www.nvaccess.org/download/).
     - Even better: we recommend installing the latest master (alpha) or beta development version to keep up to date with core API changes. You can download the latest snapshots at https://www.nvaccess.org/files/nvda/snapshots/.
 * Python:
-    - Python 3.11 series, version 3.11.9 or later (32-bit for Windows): https://www.python.org/downloads/release/python-3117/
-* SCons 4, version 4.6.0 or later for generating add-on packages: http://www.scons.org/
-* Markdown 3.5.1 or later for generating add-on documentation: https://pypi.python.org/pypi/Markdown/3.5.1/
+    - Python 3.11 series, version 3.11.9 or later (32-bit for Windows): https://www.python.org/downloads/release/python-3119/
+* SCons 4, version 4.8.1 or later for generating add-on packages: http://www.scons.org/
+* Markdown 3.7 or later for generating add-on documentation: https://pypi.python.org/pypi/Markdown/3.7/
 * Optionally, you can pip install both scons and markdown from the command prompt, specifying the version if you wish.
 * The GNU Gettext package for Windows for message localization support. You can choose one of the following options:
   * Manual Installation: Download the GNU Gettext package for Windows from http://gnuwin32.sourceforge.net/downlinks/gettext.php
@@ -335,7 +335,7 @@ To create an add-on for NVDA, please make sure your system meets the following r
     * Set GETTEXTCLDRDIR environment variable (useful for msginit)
 * If you are developing support for a program, speech synthesizer, or braille display, install the needed software and hardware.
 * Optional Items:
-    - Git 2.43.0 or later if you wish to upload the add-on to a repository such as [Bitbucket] or [Github] (optional. See below). You can use various Git clients, such as [Git Bash], [Cygwin's Git][Git for Cygwin], and [TortoiseGit].
+    - Git 2.49.0 or later if you wish to upload the add-on to a repository such as [Bitbucket] or [Github] (optional. See below). You can use various Git clients, such as [Git Bash], [Cygwin's Git][Git for Cygwin], and [TortoiseGit].
     - The [NVDA Community Add-on Template][add-on template] for ease of add-on file and folder packaging and management (optional).
 
 Note: if you're using Windows 10 Anniversary Update or later and wish to use Ubuntu on Windows (AKA [Windows Subsystem for Linux][WSL]), Python is already installed. You can then use Advanced Packaging Tool (APT) to obtain SCons and Gettext. You can then use pip to download and install Markdown.
