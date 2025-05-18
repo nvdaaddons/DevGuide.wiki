@@ -264,7 +264,7 @@ The older way of specifying control roles and states is removed in NVDA 2022.1. 
 
 ### Add-on distribution process for NV Access add-on Store
 
-Since NVDA 2023.2, NVDA includes a built-in add-on store to browse, install, update, and remove add-ons, replacing add-ons manager. While you can publish your add-ons from the place of your choosing (GitHub, custom website), NVDA community recommends using the add-on store when publishing add-ons. Details are provided toward the end of this guide.
+NVDA includes a built-in add-on store to browse, install, update, and remove add-ons. While you can publish your add-ons from the place of your choosing (GitHub, custom website), NVDA community recommends using the add-on store when publishing add-ons. Details are provided toward the end of this guide.
 
 ## Add-on Basics
 
@@ -606,7 +606,7 @@ The `api.getNavigatorObject()` function returns the current navigator object, th
 
 #### Example 2: Display a message in a browse mode document
 
-In NVDA 2015.2 and later, it became possible to display a message in a browse mode window so people can use browse mode commands to review the message content. The below code displays "Hello world" in a document window.
+It is possible to display a message in a browse mode window so people can use browse mode commands to review the message content. The below code displays "Hello world" in a document window.
 
 ```python
 import ui
@@ -988,7 +988,7 @@ Because of the above rule, one should be careful when defining a script for an a
 
 * You can use any modifiers as parts of commands for scripts (for example, Alt+NVDA+letter). However, in order to avoid command conflicts, try minimizing use of commands that programs might use such as Control+letter, Alt+Shift+letter and so on.
 * When assigning keyboard commands, keyboard key labels are case insensitive.
-* You can define a script category to show the user where your add-on script will be used (shown in Input Gestures dialog in NVDA 2013.3 or later). There are two ways of doing this: module level via `scriptCategory` attribute from the add-on module, or designating the category for each script via either `script_name.category` attribute or as part of script decorator by defining the category argument. It is recommended that you name your script category the same as the add-on name.
+* You can define a script category to show the user where your add-on script will be used (shown in Input Gestures dialog). There are two ways of doing this: module level via `scriptCategory` attribute from the add-on module, or designating the category for each script via either `script_name.category` attribute or as part of script decorator by defining the category argument. It is recommended that you name your script category the same as the add-on name.
 * You can define the input help mode message for a script by either using `__doc__` attribute (commonly known as docstrings) or by passing in a short description to description argument of script decorator. Script description is also used in Input Gestures dialog to show the description for a script.
 * If you need to leave one or more scripts unassigned (for example, if a gesture conflicts with a global command), do not include the gesture binding for the script in the gestures dictionary or do not define gesture/gestures argument in script decorator. This helps minimize gesture conflicts and allows users to assign custom gestures for scripts.
 * If there are two objects, A and B and if B inherits from A and both contain same command for a script, you can assign "None" to script name in object B (subclass) to bypass a command when dealing with commands from object B. For example, if F10 is defined for both objects and F10 is not used in object B, you can assign object B's F10 command to "None" so F10 can be sent to the operating system. This is implemented in some NVDA core modules and in StationPlaylist Studio add-on.
@@ -1860,7 +1860,7 @@ Although Python does support threads, it can run one thing at a time due to glob
 
 Threads are useful if
 
-* You need to work on something while waiting for a result. For example, if a global plugin needs to access the internet for various tasks, a separate thread can be used for obtaining online information while NVDA is busy with something else. A module named concurrent.futures is designed to obtain results from background tasks via threads and is included in NVDA 2023.1.
+* You need to work on something while waiting for a result. For example, if a global plugin needs to access the internet for various tasks, a separate thread can be used for obtaining online information while NVDA is busy with something else. A module named concurrent.futures is designed to obtain results from background tasks via threads.
 * Monitor things in the background without interrupting NVDA. For example, an overlay class defined in an app module can use a thread to announce screen information as it changes in the background.
 * Run tasks periodically. For example, a speech synthesizer can use a timer thread to determine if a hardware synthesizer is ready or not.
 
@@ -1934,7 +1934,7 @@ Sometimes using relative imports will cause Python to raise "module not found" e
 
 NVDA offers several command-line options (switches) to change its operation. These include "--disable-addons" to disable add-ons at startup, "-s" to start in secure screen mode, and "--install-silent" to silently install NVDA. A complete list of available command-line options can be found inNVDA's user guide and any of these can be added while specifying NVDA's executable path or from Windows Run dialog.
 
-Starting with NVDA 2022.1, add-ons can also add their own command-line options. For example, an add-on can disable specific settings from the command line or enable experimental flags or behavior when specified in Run dialog. A notable add-on with command-line options is StationPlaylist, and add-on specific command-line options change how add-on settings are loaded and managed.
+Add-ons can also add their own command-line options. For example, an add-on can disable specific settings from the command line or enable experimental flags or behavior when specified in Run dialog. A notable add-on with command-line options is StationPlaylist, and add-on specific command-line options change how add-on settings are loaded and managed.
 
 #### Command-line options processing mechanics
 
