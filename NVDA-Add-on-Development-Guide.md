@@ -524,9 +524,9 @@ The following lists useful NVDA core modules and some methods and classes found 
 * Base object collection (baseObject.py): Contains useful base objects such as scriptable objects (see the chapter on NVDA objects and overlay objects for more information).
 * Braille input and output subsystem (braille.py, brailleInput.py): Controls braille output to and input from braille displays, needed by braille display driver add-ons.
 * Braille display detector (bdDetect.py): Enables braille display device detection, needed by braille display drivers as part of their global plugin module if the display supports automatic hardware detection.
-* Browse mode management (browseMod.py): Offers support for browse mode features such as single-letter navigation command definitions.
+* Browse mode management (browseMode.py): Offers support for browse mode features such as single-letter navigation command definitions.
 * Built-in modules (builtin.py): Allows access to builtin modules when working with add-ons.
-* Configuration (config): Manages configuration and profiles (profiles are available in 2013.3 or later).
+* Configuration (config): Manages configuration and profiles.
 * Content recognition engines (contentRecog packages): adds ability to use OCR and other methods to recognize content in various scenarios. NVDA offers built-in support for Windows OCR engine (Windows 10 and 11).
 * Controls and states collection (controlTypes): Includes enumerations and dictionaries on control types (roles) and possible states that a control can be in.
 * Core routines (core.py): Provides essential routines and features such as the main GUI loop.
@@ -556,7 +556,7 @@ The following lists useful NVDA core modules and some methods and classes found 
     - `NVDAObjects.behaviors`: a collection of behaviors for specific controls, such as edit fields with or without selection detection, terminals, tool tips, help balloons, a way to simulate table commands in various controls and others.
     - `NVDAObjects.IAccessible`: a collection of MSAA/IAccessible objects, such as working with SysListView32 list views and others.
     - `NVDAObjects.JAB`: a collection of classes used when interfacing with Java applications and Java Access Bridge.
-    - `NVDAObjects.UIA`: various classes for objects powered by UI Automation. Since 2016, it is also the home of a collection of controls used in legacy (not Chromium) Microsoft Edge and objects powered by EdgeHTML rendering engine.
+    - `NVDAObjects.UIA`: various classes for objects powered by UI Automation. It is also the home of a collection of controls used in legacy (not Chromium) Microsoft Edge and objects powered by EdgeHTML rendering engine.
     - `NVDAObjects.Window`: generic windows and other custom objects such as those found in Microsoft Excel.
 * Audio device and output management (nvwave.py): Provides support for playing wave sounds:
     - `nvwave.getOutputDeviceNames(): Lists available audio devices connected and active on the system.
@@ -573,7 +573,7 @@ The following lists useful NVDA core modules and some methods and classes found 
     - `tones.beep(pitch in hertz, duration in milliseconds, left channel volume, right channel volume)`: Plays a tone of specified pitch for specified duration. The first two arguments are mandatory, while the other two are optional.
 * User interface messages (ui.py): Includes various functions for speech and/or braille output, including:
     - `ui.message(message to be spoken/brailled, speech priority, optional braille message)`: Speaks or brailles the message (a string surrounded by quotes). Optionally, speech priority can be specified to interrupt what the speech synthesizer is saying when announcing the message, as well as output a different message on braille displays.
-    - `ui.browseableMessage(message to be shown, title, HTML or not)`: displays some text and an optional title in a web browser window. If you want to use HTML markup, set isHTML argument to True.
+    - `ui.browseableMessage(message to be shown, title, HTML or not, sanitize content, add copy button, add close button)`: displays some text and an optional title in a web browser window. If you want to use HTML markup, set isHTML argument to True. The sanitize content option prevents security issues while processing HTML content. A copy to clipboard button and/or a close button can be added.
 * UIA support (UIAHandler.py, UIA objects): Used for supporting UIA (User Interface Automation) controls.
 * Useful utility features (utils): Offers utilities such as display enumeration strings and scheduling tasks.
 * Virtual buffers (virtualBuffers): Handles virtual buffer documents such as web sites.
@@ -1056,7 +1056,7 @@ Less common events that are used in specific situations include:
 * appModule_loseFocus: opposite of appModule_gainFocus.
 * descriptionChange: the description for a control provided by the accessibility API has changed.
 * suggestionsOpened: used in controls where one can type something and suggestions will be shown based on entered text. The default implementation in NVDA plays a sound to indicate appearance of suggestions.
-* suggestionsClosed: opposite of suggestionsOpened. The suggestions events require NVDA 2017.3 and the object must inherit from `NVDAObjects.behaviors.EditableTextWithSuggestions` class.
+* suggestionsClosed: opposite of suggestionsOpened. The suggestions events require the object to derive from `NVDAObjects.behaviors.InputFieldWithSuggestions` class.
 
 ### Events within objects
 
