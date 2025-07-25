@@ -31,7 +31,7 @@ Please report your experiences with translations, and we will do our best to adj
 
 # NVDA Add-on Development Guide
 
-Latest version: June 2025 for NVDA 2025.1
+Latest version: July 2025 for NVDA 2025.2
 
 ---
 
@@ -47,6 +47,7 @@ Latest version: June 2025 for NVDA 2025.1
 - [Audience](#user-content-audience)
     - [Special note on Python version](#user-content-special-note-on-python-version)
     - [Special note on NVDA backward compatibility](#user-content-special-note-on-nvda-backward-compatibility)
+    - [Special note on experimental 64-bit NVDA](#user-content-special-note-on-experimental-64-bit-nvda)
     - [A special note for scripters of other screen readers](#user-content-a-special-note-for-scripters-of-other-screen-readers)
     - [A special note about Windows Store version of NVDA](#user-content-a-special-note-about-windows-store-version-of-nvda)
     - [A very important note about migrating custom extension code to development scratchpad](#user-content-a-very-important-note-about-migrating-custom-extension-code-to-development-scratchpad)
@@ -221,6 +222,10 @@ List of backwards incompatible NVDA releases and their highlights:
 
 Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of May 2025, 2025.1 is assumed). Exceptions will be documented in appropriate places.
 
+### Special note on experimental 64-bit NVDA
+
+Initially, NVDA was a 32-bit screen reader utilizing 32-bit x86 Python runtime. Throughout 2025, NV Access and contributors are working on 64-bit transition with a work in progress branch to house 64-bit NVDA code, targeting 2026.1 as the transition milestone. As of july 2025, 64-bit NVDA is experimental and is not ready for add-on compatibility testing.
+
 ### A special note for scripters of other screen readers
 
 Some of the concepts described in this document are the same across different screen readers, such as objects, windows, events, accessibility API and so on. However, there are important things to be aware of when writing or porting scripts:
@@ -318,9 +323,11 @@ To create an add-on for NVDA, please make sure your system meets the following r
 * NVDA:
     - A version of NVDA is available on your computer (either a portable or installed version will work, but we strongly recommend that you install a copy of NVDA on your development computer). Download NVDA from the [NV Access download page](https://www.nvaccess.org/download/).
     - Even better: we recommend installing the latest master (alpha) or beta development version to keep up to date with core API changes. You can download the latest snapshots at https://www.nvaccess.org/files/nvda/snapshots/.
+    - There is also an experimental 64-bit NVDA branch (not recommended for add-on compatibility testing at this time).
 * Python:
     - Python 3.11 series, version 3.11.9 or later (32-bit for Windows): https://www.python.org/downloads/release/python-3119/
-* SCons 4, version 4.8.1 or later for generating add-on packages: http://www.scons.org/
+    - Experimental: you can also try Python 3.11.9 64-bit for Windows to experiment with 64-bit compatibility.
+* SCons 4, version 4.9.0 or later for generating add-on packages: http://www.scons.org/
 * Markdown 3.7 or later for generating add-on documentation: https://pypi.python.org/pypi/Markdown/3.7/
 * Optionally, you can pip install both scons and markdown from the command prompt, specifying the version if you wish.
 * The GNU Gettext package for Windows for message localization support. You can choose one of the following options:
