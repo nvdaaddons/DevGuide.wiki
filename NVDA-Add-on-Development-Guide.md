@@ -31,7 +31,7 @@ Please report your experiences with translations, and we will do our best to adj
 
 # NVDA Add-on Development Guide
 
-Latest version: July 2025 for NVDA 2025.2
+Latest version: August 2025 for NVDA 2025.2/2025.3 (beta)/2026.1 (preview)
 
 ---
 
@@ -204,6 +204,7 @@ Until 2019, NVDA and add-ons were written primarily in Python 2, specifically 2.
 Subsequently, NVDA was upgraded to:
 
 * Python 3.11: NVDA 2024.1 (early 2024)
+* Python 3.13: NVDA 2026.1 (in development)
 
 Be sure to keep an eye on NVDA development and add-ons mailing lists, as well as relevant development documentation and notices regarding news on Python 3 and NVDA. This guide will use strictly Python 3 code.
 
@@ -219,12 +220,13 @@ List of backwards incompatible NVDA releases and their highlights:
 * 2023.1: new extension points
 * 2024.1: Python 3.11 upgrade, speech on demand mode for scripts
 * 2025.1: Windows Audio Session (WAS) API replaces WinMM for audio output, GUI MessageDialog API, remote access feature
+* 2026.1: Python 3.13 upgrade, 64-bit transition
 
-Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of May 2025, 2025.1 is assumed). Exceptions will be documented in appropriate places.
+Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of August 2025, 2025.1 is assumed with notes from upcoming releases). Exceptions will be documented in appropriate places.
 
-### Special note on experimental 64-bit NVDA
+### Special note on 64-bit NVDA
 
-Initially, NVDA was a 32-bit screen reader utilizing 32-bit x86 Python runtime. Throughout 2025, NV Access and contributors are working on 64-bit transition with a work in progress branch to house 64-bit NVDA code, targeting 2026.1 as the transition milestone. As of july 2025, 64-bit NVDA is experimental and is not ready for add-on compatibility testing.
+Initially, NVDA was a 32-bit screen reader utilizing 32-bit x86 Python runtime. Throughout 2025, NV Access and contributors are working on 64-bit transition with a work in progress branch to house 64-bit NVDA code, targeting 2026.1 as the transition milestone. As of August 2025, 64-bit transition is ongoing yet not ready for add-on compatibility testing.
 
 ### A special note for scripters of other screen readers
 
@@ -1242,7 +1244,7 @@ Q. My speech add-on does not work after installing NVDA 2025.1.
 
 If the add-on wants to know the audio output device at startup as part of nvwave.WavePlayer call, the path for obtaining this data has changed in NVDA 2025.1 from config.conf["speech"]["outputDevice"] to config.conf["audio"]["outputDevice"]. You can use one of the following workarounds:
 
-* Import versionInfo at the top of the module, then create a variable to record either "speech" or "audio" depending on version, then pass in this string variable when calling nvwave.WavePlayer's outputDevice parameter (config.conf[variable]["outputDevice"]).
+* Import buildVersion at the top of the module, then create a variable to record either "speech" or "audio" depending on version, then pass in this string variable when calling nvwave.WavePlayer's outputDevice parameter (config.conf[variable]["outputDevice"]).
 * Use dict.get method to obtain the output device (config.conf["speech"].get("outputDevice", config.conf["audio"]["outputDevice"]).
 * Do not specify outputDevice argument in nvwave.WavePlayer as NVDA itself will fetch the default audio output device.
 
@@ -2115,7 +2117,7 @@ If you write scripts for screen readers such as JAWS for Windows or Window-Eyes,
 | turn speak command keys on without opening a settings dialog | config.conf["keyboard"]["speakCommandKeys"] = True | The user should toggle this on via keyboard settings dialog. |
 | Is focus mode/forms mode active | obj.treeInterceptor.passThrough | If True, focus/forms mode is on while using browse mode documents. |
 | Is touchscreen support available | touchHandler.touchSupported() | If true, touch support is active and available. |
-| Get NVDA version | versionInfo.version | |
+| Get NVDA version | buildVersion.version | |
 | I wish to do something whenever configuration profiles are changed | config.post_configProfileSwitch | You need to register a function to listen to this action, then let this function do something when profiles are changed. |
 | Let me know if this is a snapshot build | __debug__ | If yes (True), this is a snapshot build, otherwise this is a release version. |
 | I need certain features in order for my code to work better | hasattr(module, something) | This allows you to check for existence of a feature/attribute you need, as it then allows you to support old and new code paths. |
