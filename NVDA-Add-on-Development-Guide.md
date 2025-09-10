@@ -31,7 +31,7 @@ Please report your experiences with translations, and we will do our best to adj
 
 # NVDA Add-on Development Guide
 
-Latest version: August 2025 for NVDA 2025.2/2025.3 (beta)/2026.1 (preview)
+Latest version: September 2025 for NVDA 2025.3/2026.1 (preview)
 
 ---
 
@@ -222,11 +222,11 @@ List of backwards incompatible NVDA releases and their highlights:
 * 2025.1: Windows Audio Session (WAS) API replaces WinMM for audio output, GUI MessageDialog API, remote access feature
 * 2026.1: Python 3.13 upgrade, 64-bit transition
 
-Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of August 2025, 2025.1 is assumed with notes from upcoming releases). Exceptions will be documented in appropriate places.
+Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of September 2025, 2025.1 is assumed with notes from upcoming releases). Exceptions will be documented in appropriate places.
 
 ### Special note on 64-bit NVDA
 
-Initially, NVDA was a 32-bit screen reader utilizing 32-bit x86 Python runtime. Throughout 2025, NV Access and contributors are working on 64-bit transition with a work in progress branch to house 64-bit NVDA code, targeting 2026.1 as the transition milestone. As of August 2025, 64-bit transition is ongoing yet not ready for add-on compatibility testing.
+Initially, NVDA was a 32-bit screen reader utilizing 32-bit x86 Python runtime. Throughout 2025, NV Access and contributors are working on 64-bit transition with a work in progress branch to house 64-bit NVDA code, targeting 2026.1 as the transition milestone. As of September 2025, 64-bit transition is ongoing yet not ready for add-on compatibility testing.
 
 ### A special note for scripters of other screen readers
 
