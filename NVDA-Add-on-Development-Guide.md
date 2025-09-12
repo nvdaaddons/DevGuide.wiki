@@ -1638,12 +1638,12 @@ Your add-on:
 	* The above statement applies to any part of the add-on that uses functionality provided by NVDA such as functions, classes, and modules.
 	* Third-party modules can be included as long as you have appropriate license to do so (such as permission from vendors of proprietary software and/or using modules with licenses compatible with GPL 2 such as 3-Clause BSD license).
 2. Must be written in Python 3.
-3. Must be compatible with latest base API release (as of May 2025, base API is 2025.1.
+3. Must be compatible with latest base API release (as of September 2025, base API is 2025.1.
 4. Messages to be presented to users should be made translatable (use _() Gettext function to make messages translatable). Be sure to accompany translatable messages with comments for translators (of the form: "`# Translators: description of message`", above the string containing the message).
 5. Add-ons to be registered on NV Access add-on store (see below for steps) must:
 	* Use major.minor.patch or a similar scheme of the form number.number.number.
 	* Minimum NVDA version must be 2019.1.
-	* Last tested version must be the latest alpha version or earlier (as of May 2025, 2025.1 is the latest tested version value possible for add-ons under development/testing and 2024.4.2 for stable add-on releases).
+	* Last tested version must be the latest alpha version or earlier (as of September 2025, 2026.1 is the latest tested version value possible for add-ons under development/testing and 2025.3 for stable add-on releases).
 	* Add-on URL must start with https.
 
 #### NV Access add-on store submission process
