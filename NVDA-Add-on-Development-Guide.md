@@ -31,7 +31,7 @@ Please report your experiences with translations, and we will do our best to adj
 
 # NVDA Add-on Development Guide
 
-Latest version: September 2025 for NVDA 2025.3/2026.1 (preview)
+Latest version: October 2025 for NVDA 2025.3/2026.1 (preview)
 
 ---
 
@@ -222,11 +222,11 @@ List of backwards incompatible NVDA releases and their highlights:
 * 2025.1: Windows Audio Session (WAS) API replaces WinMM for audio output, GUI MessageDialog API, remote access feature
 * 2026.1: Python 3.13 upgrade, 64-bit transition
 
-Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of September 2025, 2025.1 is assumed with notes from upcoming releases). Exceptions will be documented in appropriate places.
+Unless otherwise stated, this guide will assume latest backwards incompatible NVDA when giving code examples (as of October 2025, 2025.1 is assumed with notes from upcoming releases). Exceptions will be documented in appropriate places.
 
 ### Special note on 64-bit NVDA
 
-Initially, NVDA was a 32-bit screen reader utilizing 32-bit x86 Python runtime. Throughout 2025, NV Access and contributors are working on 64-bit transition with a work in progress branch to house 64-bit NVDA code, targeting 2026.1 as the transition milestone. As of September 2025, 64-bit transition is ongoing yet not ready for add-on compatibility testing.
+Initially, NVDA was a 32-bit screen reader utilizing 32-bit x86 Python runtime. Throughout 2025, NV Access and contributors are working on 64-bit transition with a work in progress branch to house 64-bit NVDA code, targeting 2026.1 as the transition milestone. As of October 2025, 64-bit transition is ongoing with limited add-on compatibility testing as alpha snapshots are 64-bit builds.
 
 ### A special note for scripters of other screen readers
 
@@ -325,12 +325,12 @@ To create an add-on for NVDA, please make sure your system meets the following r
 * NVDA:
     - A version of NVDA is available on your computer (either a portable or installed version will work, but we strongly recommend that you install a copy of NVDA on your development computer). Download NVDA from the [NV Access download page](https://www.nvaccess.org/download/).
     - Even better: we recommend installing the latest master (alpha) or beta development version to keep up to date with core API changes. You can download the latest snapshots at https://www.nvaccess.org/files/nvda/snapshots/.
-    - There is also an experimental 64-bit NVDA branch (not recommended for add-on compatibility testing at this time).
+    - As of October 2025, NVDA alpha snapshots are 64-bit builds.
 * Python:
-    - Python 3.11 series, version 3.11.9 or later (32-bit for Windows): https://www.python.org/downloads/release/python-3119/
-    - Experimental: you can also try Python 3.11.9 64-bit for Windows to experiment with 64-bit compatibility.
-* SCons 4, version 4.9.0 or later for generating add-on packages: http://www.scons.org/
-* Markdown 3.7 or later for generating add-on documentation: https://pypi.python.org/pypi/Markdown/3.7/
+    - Python 3.13 series, version 3.13.9 or later (64-bit for Windows): https://www.python.org/downloads/release/python-3139/
+    - Backward compatibility: you can also use Python 3.11.9 32-bit for Windows to test code with NVDA 2024.x and 2025.x.
+* SCons 4, version 4.9.1 or later for generating add-on packages: http://www.scons.org/
+* Markdown 3.8 or later for generating add-on documentation: https://pypi.python.org/pypi/Markdown/3.7/
 * Optionally, you can pip install both scons and markdown from the command prompt, specifying the version if you wish.
 * The GNU Gettext package for Windows for message localization support. You can choose one of the following options:
   * Manual Installation: Download the GNU Gettext package for Windows from http://gnuwin32.sourceforge.net/downlinks/gettext.php
@@ -1638,12 +1638,12 @@ Your add-on:
 	* The above statement applies to any part of the add-on that uses functionality provided by NVDA such as functions, classes, and modules.
 	* Third-party modules can be included as long as you have appropriate license to do so (such as permission from vendors of proprietary software and/or using modules with licenses compatible with GPL 2 such as 3-Clause BSD license).
 2. Must be written in Python 3.
-3. Must be compatible with latest base API release (as of September 2025, base API is 2025.1.
+3. Must be compatible with latest base API release (as of October 2025, base API is 2025.1.
 4. Messages to be presented to users should be made translatable (use _() Gettext function to make messages translatable). Be sure to accompany translatable messages with comments for translators (of the form: "`# Translators: description of message`", above the string containing the message).
 5. Add-ons to be registered on NV Access add-on store (see below for steps) must:
 	* Use major.minor.patch or a similar scheme of the form number.number.number.
 	* Minimum NVDA version must be 2019.1.
-	* Last tested version must be the latest alpha version or earlier (as of September 2025, 2026.1 is the latest tested version value possible for add-ons under development/testing and 2025.3 for stable add-on releases).
+	* Last tested version must be the latest alpha version or earlier (as of October 2025, 2026.1 is the latest tested version value possible for add-ons under development/testing and 2025.3 for stable add-on releases).
 	* Add-on URL must start with https.
 
 #### NV Access add-on store submission process
