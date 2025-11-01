@@ -330,7 +330,7 @@ To create an add-on for NVDA, please make sure your system meets the following r
     - Python 3.13 series, version 3.13.9 or later (64-bit for Windows): https://www.python.org/downloads/release/python-3139/
     - Backward compatibility: you can also use Python 3.11.9 32-bit for Windows to test code with NVDA 2024.x and 2025.x.
 * SCons 4, version 4.9.1 or later for generating add-on packages: http://www.scons.org/
-* Markdown 3.8 or later for generating add-on documentation: https://pypi.python.org/pypi/Markdown/3.7/
+* Markdown 3.8 or later for generating add-on documentation: https://pypi.python.org/pypi/Markdown/3.8/
 * Optionally, you can pip install both scons and markdown from the command prompt, specifying the version if you wish.
 * The GNU Gettext package for Windows for message localization support. You can choose one of the following options:
   * Manual Installation: Download the GNU Gettext package for Windows from http://gnuwin32.sourceforge.net/downlinks/gettext.php
