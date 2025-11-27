@@ -21,7 +21,7 @@ Please report your experiences with translations, and we will do our best to adj
 [NVDA GitHub page]: https://github.com/nvaccess/nvda
 [NVDA Developer Guide]: https://www.nvaccess.org/files/nvda/documentation/developerGuide.html
 [Design Overview]: https://github.com/nvaccess/nvda/wiki/DesignOverview
-[add-on template]: https://github.com/nvdaaddons/AddonTemplate/archive/master.zip
+[add-on template]: https://github.com/nvaccess/AddonTemplate/archive/master.zip
 [Python Console]: <https://www.nvaccess.org/files/nvda/documentation/developerGuide.html#PythonConsole> (Python Console in NVDA Developer Guide)
 [Using Win32 API]: http://www.zlotowicz.pl/nvda/winapi.mdwn (Using Win32 API in your add-on)
 [Git Bash]: https://www.atlassian.com/git/tutorials/git-bash
@@ -31,7 +31,7 @@ Please report your experiences with translations, and we will do our best to adj
 
 # NVDA Add-on Development Guide
 
-Latest version: October 2025 for NVDA 2025.3/2026.1 (preview)
+Latest version: November 2025 for NVDA 2025.3.2/2026.1 (preview)
 
 ---
 
@@ -330,7 +330,7 @@ To create an add-on for NVDA, please make sure your system meets the following r
     - Python 3.13 series, version 3.13.9 or later (64-bit for Windows): https://www.python.org/downloads/release/python-3139/
     - Backward compatibility: you can also use Python 3.11.9 32-bit for Windows to test code with NVDA 2024.x and 2025.x.
 * SCons 4, version 4.9.1 or later for generating add-on packages: http://www.scons.org/
-* Markdown 3.8 or later for generating add-on documentation: https://pypi.python.org/pypi/Markdown/3.8/
+* Markdown 3.8 or later for generating add-on documentation: https://pypi.python.org/pypi/Markdown/3.7/
 * Optionally, you can pip install both scons and markdown from the command prompt, specifying the version if you wish.
 * The GNU Gettext package for Windows for message localization support. You can choose one of the following options:
   * Manual Installation: Download the GNU Gettext package for Windows from http://gnuwin32.sourceforge.net/downlinks/gettext.php
@@ -345,7 +345,7 @@ To create an add-on for NVDA, please make sure your system meets the following r
 * If you are developing support for a program, speech synthesizer, or braille display, install the needed software and hardware.
 * Optional Items:
     - Git 2.49.0 or later if you wish to upload the add-on to a repository such as [Bitbucket] or [Github] (optional. See below). You can use various Git clients, such as [Git Bash], [Cygwin's Git][Git for Cygwin], and [TortoiseGit].
-    - The [NVDA Community Add-on Template][add-on template] for ease of add-on file and folder packaging and management (optional).
+    - The [NVDA Community Add-on Template][add-on template] (maintainer: NV Access) for ease of add-on file and folder packaging and management (optional).
 
 Note: if you're using Windows 10 Anniversary Update or later and wish to use Ubuntu on Windows (AKA [Windows Subsystem for Linux][WSL]), Python is already installed. You can then use Advanced Packaging Tool (APT) to obtain SCons and Gettext. You can then use pip to download and install Markdown.
 
